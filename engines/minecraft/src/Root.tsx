@@ -2,7 +2,6 @@ import React from "react";
 import { Composition } from "remotion";
 import { McPreview, McPreviewDefaults } from "./minecraft/McPreview";
 import { McShort, McShortDefaults, mcShortMetadata } from "./minecraft/McShort";
-import { TurbochargerReels, TurboDefaults, turboMetadata } from "./videos/turbo/TurbochargerReels";
 
 // McPreview: one still of a staged set (npm run mc -- mc-preview <set>.voxel.json).
 // McShort:   a whole short. base = the staged folder with plan.json + direction.json + voice.wav; its sets are the
@@ -12,7 +11,5 @@ export const Root: React.FC = () => (
   <>
     <Composition id="McPreview" component={McPreview} durationInFrames={60} fps={30} width={1080} height={1920} defaultProps={{ ...McPreviewDefaults, dir: "mc-preview/demo/demo-yard", camera: "wide" }} />
     <Composition id="McDemo" component={McShort} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ ...McShortDefaults, base: "mc-preview/demo/short", tail: 0 }} calculateMetadata={mcShortMetadata} />
-    {/* TurbochargerReels: run `python scripts/turbo_audio.py` first (voiceover, SFX, BGM into public/turbo/) */}
-    <Composition id="TurbochargerReels" component={TurbochargerReels} durationInFrames={1800} fps={30} width={1080} height={1920} defaultProps={TurboDefaults} calculateMetadata={turboMetadata} />
   </>
 );
