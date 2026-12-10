@@ -34,7 +34,7 @@ Title = start state → end state: "How a [primitive] Becomes a [object]" / "How
 - **One antagonist for the whole ladder** (the raiders, the nosy friend). It turns a list into a story.
 - **Escalation:** every attack is cleverer than the last. The final fix is the least obvious one.
 - Length: 160-200 words for 55-65 s, or 90-110 words for a 30-35 s version. Sentences ≤ 14 words.
-- The house rules still win: English, no captions in the video, VO with no pauses, jokes are researched real facts, recorded SFX only.
+- The house rules still win: English, no captions in the video, VO with no pauses, jokes are researched real facts, recorded SFX or the Motion Format SFX pack.
 
 ## Picture and camera (measured)
 - **ONE set that grows.** The object changes every 5-8 s, so retention comes from the transformation, not from cuts.

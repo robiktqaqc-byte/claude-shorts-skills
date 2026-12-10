@@ -15,11 +15,12 @@ The style reference is a channel studied privately. **Never upload, publish or s
 **Never say the channel's name in a voice-over or description.**
 
 ## User rules (non-negotiable)
-- No captions, labels or title cards in the video (captions are a separate green-screen clip).
+- No captions, labels or title cards inside the story (captions are a separate green-screen clip). Exception:
+  Motion Format template clips (hook, follow CTA, end screen) joined before or after the story; see `references/AUDIO.md`.
 - Language comes from the script preamble (`Language:` / `Bahasa:`); default English.
 - Voice: one steady tone, flowing without pauses.
 - Jokes are researched real facts.
-- Standard mix (single standard): music +3 dB, SFX -6 dB, voice unchanged. SFX = free recordings only.
+- Standard mix (single standard): music +3 dB, SFX -6 dB, voice unchanged. SFX = free recordings or the Motion Format SFX pack.
 - Review pass threshold: 8.5 per category. One light round for new projects, max 2 for full review.
 - Nobody is ever frozen: idle at all times, extras included.
 - Characters and mobs stay in the Shorts safe zone (top 8, right 16, bottom 25, left 4 %).

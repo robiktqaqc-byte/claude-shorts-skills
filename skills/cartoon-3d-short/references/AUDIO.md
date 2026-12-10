@@ -9,7 +9,7 @@ User rules for the mix, SFX and language are in SKILL.md; this file holds the ho
 
 ## Core Files (`templates/audio/ (copied into the project)`)
 - `timeline.py` — event table
-- `sfx_gen.py` — SFX event helpers (template copy: `templates/audio/`; `door_yank` + `effort` for a locked-door pull, timed to rail `tugAt().yanks`). **Only as timing and level scaffolding**: the sound itself is a free recording (see Rules)
+- `sfx_gen.py` — SFX event helpers (template copy: `templates/audio/`; `door_yank` + `effort` for a locked-door pull, timed to rail `tugAt().yanks`). **Only as timing and level scaffolding**: the sound itself is a free recording or a Motion Format effect (see Rules)
 - `sfx.py` — SFX placement
 - `music.py` — original score (procedural music is fine)
 - `instruments.py` — instrument definitions
@@ -32,7 +32,13 @@ Music +3 dB, SFX −6 dB, voice unchanged (one standard, set in SKILL.md; no per
 
 ## Rules
 - Lock picture's time constants BEFORE making sound. Any later timing change = re-run sound.
-- **SFX = free recordings only** (CC0 or CC-BY; user rule 2026-11-11). Send the list first (name, source, link, license, beat); download only after the user's OK. No synthetic SFX.
+- **SFX = free recordings (CC0 or CC-BY) or the Motion Format SFX pack** (user rule 2026-12-10). Send the list first
+  (name, source, link or pack file, license, beat); download only after the user's OK. No other synthetic SFX.
+- **Motion Format pack** (bought separately; installed locally as the `motion-format` skill in `~/.claude/skills/`):
+  34 synthesized effects in `assets/sfx-bonus/WAV/` (48 kHz) and 12 GSAP templates. Its license allows any video
+  but not redistribution: **never copy its files into this repo or a public project.** Use the WAV files like any
+  SFX (cue list, peak offset, standard mix). Template clips (hook, follow CTA, end screen) go only before or after
+  the story, never over it: render 9:16, scale to the final export size, join with ffmpeg concat.
 - Music: original score ducked under the voice. Sampled orchestra: `vsco-instruments` memory (`<ASSETS_DIR>/vsco2ce`, `inst_vsco.py`).
 - Generated SFX (Mirelo) only on request, listing the SFX first.
 - Voice: one steady tone.
