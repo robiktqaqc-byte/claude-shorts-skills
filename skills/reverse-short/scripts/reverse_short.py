@@ -239,7 +239,12 @@ def main():
     frames = grab_frames(video, shots, work / "frames")
     sheet = contact_sheet(frames, work / "contact_sheet.jpg")
 
-    words = None if args.no_whisper else transcribe(video, args.lang, args.whisper_model)
+    words = None
+    if not args.no_whisper:
+        try:
+            words = transcribe(video, args.lang, args.whisper_model)
+        except Exception as e:  # model download blocked, no GPU runtime, ...
+            print(f"faster-whisper failed ({type(e).__name__}: {str(e)[:120]}), using captions instead")
     if words is None:
         words = parse_vtt(work)
         if words is None:
