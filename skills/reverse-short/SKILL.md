@@ -40,7 +40,11 @@ make **new** videos from the formula. Never a copy of the video itself.
    the 3 variants, and which one you would make first and why.
 7. **Keep it (only if the user asks).** Save the formula as `references/formula-<name>.md` in the matching skill,
    in that file's language and format, with the source described generically ("a viral rail-history short,
-   1:06, ~22M views"). No frames.
+   1:06, ~22M views"). No frames. A formula no other skill can make goes in this skill's own `references/`.
+
+## Saved formulas
+- `references/formula-anime-process-montage.md`: 10-15 s wordless anime-style process montage (materials, steps,
+  satisfying payoff), 13 shots, with a shot sheet and per-shot prompts for an image/video generator.
 
 ## Several videos (a channel's hits)
 Run step 1 for each, then make one table: duration, words/s, avg shot, hook type, ending type, views/subs.
