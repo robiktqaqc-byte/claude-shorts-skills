@@ -11,17 +11,23 @@ One tool, two modes that feed each other:
 reference video --(A: break down)--> formula card --(B: make)--> shot sheet -> Gemini images -> MP4
 ```
 
-Split of work in mode B: **Gemini makes the images and the motion, Claude plans, checks and edits.** Claude has no
-video model, so it cannot invent motion; get the most from the user's subscriptions instead:
-- **Motion clips (best):** Google Flow (Veo) or the Gemini app, included in a Google AI Pro plan (Flow: a monthly
-  credit allowance; check the balance there). A shot with two keyframes uses *Frames to Video* (start + end frame),
-  so the clip matches the stills exactly. `build_prompts.py --clips` writes `CLIPS.md`, most important shot first.
-- **Flipbook shots (no video credits):** a few drawings of the same moment played like hand-drawn anime.
+Split of work in mode B: **Gemini or Flow makes the images (image models only), Claude plans, checks, animates
+and edits.** No AI video generator is needed; motion comes from the images, in this order of quality:
+- **Cel motion (default, no video credits):** the `anime-cel-motion` skill. Key drawings with optical-flow
+  in-betweens, a "cook" change spreading from one drawing to the next, cut-out props moved on eased paths, and
+  procedural fire, water, steam, smoke, embers, sizzle, drips, splashes, sparkles, speed lines and impact frames,
+  on twos like hand-drawn anime. Give a shot a `cel` block, render it with `cel_render.py`; assemble.py uses it.
+- **Flipbook shots:** a few drawings of the same moment played like hand-drawn anime (`"play": "flipbook"`).
 - **Stills only:** zoom, pan, dissolve, steam, sizzle and handheld drift. On their own they read as a slideshow, so
-  use this only for the shots that get neither a clip nor a flipbook.
+  use this only for short inserts.
+- **AI video clips (optional, only if the user wants them):** `build_prompts.py --clips` writes `CLIPS.md` for
+  Google Flow (Veo); a clip saved as `frames/<id>.mp4` replaces that shot's stills.
 Sound, backing music and the final look come from `finish.py` (generated here, nothing to license).
 
 Saved formulas (read the one that fits before mode B):
+- `anime-cel-motion/templates/lemang.shotsheet.json`: a 24-shot, ~25 s "hidden filling, nature cook" sheet
+  (raw ingredient in nature, prep one item per beat, filling hidden inside, fire mid-video, cook colour change, cut
+  open to reveal, first bite), every shot with cel motion. Its `targets` block sets the longer formula's checks.
 - `references/formula-anime-process-montage.md`: 10-15 s wordless anime-style process montage (materials, steps,
   one satisfying payoff), 13 shots. Built from two anime-style cooking Reels, with their comparison.
 
@@ -89,6 +95,8 @@ Setup: ffmpeg on PATH; `pip install yt-dlp faster-whisper pillow`. Scripts are i
        a wobbling pour). Cheapest motion there is.
      - One-way actions: 4-6 drawings, `"draw_fps": 4-8`, the last one held (yolk breaking, rice turning brown).
      - At least the PAYOFF and the CORE shots. A whole 10 s video needs about 25-35 images.
+   - **Cel** (`"cel": {...}`, preferred): see `anime-cel-motion/SKILL.md`. Every shot moves (2+ drawings, a layer
+     or an effect); about 1.5-2 images per shot.
 3. **Check and prompts.**
    ```
    python <S>/build_prompts.py <project>/shotsheet.json --frames <project>/frames
@@ -108,14 +116,12 @@ Setup: ffmpeg on PATH; `pip install yt-dlp faster-whisper pillow`. Scripts are i
    - If the style drifts, start a new chat and attach the anchor again.
 6. **Check the frames before animating:** same style as the anchor, same objects, no text or watermark, no broken
    hands, subject away from the bottom 25 % (Reels/Shorts UI). Ask for a regenerate of a bad frame by its file name.
-7. **Clips (real motion).** `python <S>/build_prompts.py <project>/shotsheet.json --frames <project>/frames --clips`
-   writes `CLIPS.md`: one video prompt per shot, PAYOFF and CORE first, then shots with a start and end frame, then
-   hand actions. In Google Flow use *Frames to Video* for two-frame shots and *Image to Video* for the rest, portrait
-   if offered, and save each clip as `<project>/frames/<id>.mp4`. Stop whenever the credits run out: shots without
-   a clip fall back to stills or flipbooks. Clips are fitted at up to 3x speed (a start-to-end clip ends on its end
-   frame); `clip_start` / `clip_speed` in the shot override it. After adding clips, rerun with `--frames` so done
-   clips are marked "skip".
-8. **Assemble** (about 4-5 s of render per second of video):
+7. **Motion.** Place the effects (`python <C>/cel_render.py <project>/shotsheet.json --regions`, with `<C>` =
+   `~/.claude/skills/anime-cel-motion/scripts`), then render the cel shots
+   (`python <C>/cel_render.py <project>/shotsheet.json --strip`) and check the strips (see anime-cel-motion).
+   Only if the user wants AI video: `build_prompts.py --clips` writes `CLIPS.md`; save each clip as
+   `<project>/frames/<id>.mp4` (fitted at up to 3x speed; `clip_start` / `clip_speed` override).
+8. **Assemble** (about 4-5 s of render per second of video; it uses `cels/<id>.mp4` for every shot that has one):
    ```
    python <S>/assemble.py <project>/shotsheet.json --out <project>/out/<slug>.mp4
    ```

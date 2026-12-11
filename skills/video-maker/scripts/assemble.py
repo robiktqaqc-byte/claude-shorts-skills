@@ -2,6 +2,9 @@
 """Build one vertical MP4 from a shot sheet, using a video clip or stills for each shot.
 
 For each shot, in this order:
+  0. a cel clip <cels>/<id>.mp4 made by anime-cel-motion/scripts/cel_render.py from the shot's "cel" block
+     (drawings + in-betweens + cut-out layers + fire/water/steam effects, no AI video): played at 1x from its
+     start, with the camera and transitions below added on top.
   1. a video clip <frames>/<id>.mp4 (.mov/.webm/.m4v), e.g. made in Google Flow (Veo) from the shot's keyframes:
      real motion. Cover-fitted and fitted to the shot at up to 3x speed: a start-to-end clip (shot with 2+
      keyframes) uses its last part, so the shot ends on the end frame; a one-image clip uses its middle part.
@@ -80,6 +83,7 @@ def main():
     ap.add_argument("shotsheet", help="shot sheet JSON")
     ap.add_argument("--frames", default=None, help="folder with clips/keyframes (default: frames/ next to the sheet)")
     ap.add_argument("--out", default="out/montage.mp4", help="output MP4")
+    ap.add_argument("--cels", default=None, help="folder with cel_render.py clips (default: cels/ next to the sheet)")
     ap.add_argument("--placeholders", action="store_true", help="draw labelled cards for missing shots")
     ap.add_argument("--no-life", action="store_true", help="no steam, sizzle or handheld drift on stills")
     ap.add_argument("--calm", action="store_true", help="gentle zooms and pans instead of the dynamic camera")
@@ -99,6 +103,7 @@ def main():
     W, H = (int(v) for v in sheet.get("size", "1080x1920").lower().split("x"))
     fps = int(sheet.get("fps", 30))
     frames_dir = Path(args.frames) if args.frames else sheet_path.with_name("frames")
+    cels_dir = Path(args.cels) if args.cels else sheet_path.with_name("cels")
     SW, SH = int(W * HEADROOM), int(H * HEADROOM)
     life = not args.no_life
     dynamic = not args.calm
@@ -134,10 +139,15 @@ def main():
 
     # find a clip or the stills for every shot
     shots = sheet["shots"]
-    missing, images, clips = [], [], []
+    missing, images, clips, is_cel = [], [], [], []
     for i, shot in enumerate(shots):
-        clip = next((frames_dir / f"{shot['id']}{e}" for e in VIDEO_EXTS if (frames_dir / f"{shot['id']}{e}").exists()),
-                    None)
+        cel = cels_dir / f"{shot['id']}.mp4"
+        is_cel.append(cel.exists())
+        clip = cel if cel.exists() else next(
+            (frames_dir / f"{shot['id']}{e}" for e in VIDEO_EXTS if (frames_dir / f"{shot['id']}{e}").exists()), None)
+        if "cel" in shot and not cel.exists():
+            print(f"shot {shot['id']} has a 'cel' block but no {cel}: run anime-cel-motion/scripts/cel_render.py "
+                  "first (using its stills for now)")
         clips.append(clip)
         row = []
         if clip is None:
@@ -154,7 +164,8 @@ def main():
     if missing:
         sys.exit(f"missing keyframes in {frames_dir}: {', '.join(missing)}\n(use --placeholders to test timing)")
     n_clips = sum(c is not None for c in clips)
-    print(f"{n_clips} shot(s) from video clips, {len(shots) - n_clips} from stills"
+    print(f"{sum(is_cel)} shot(s) from cel clips, {n_clips - sum(is_cel)} from video clips, "
+          f"{len(shots) - n_clips} from stills"
           + (" with life layers" if life and n_clips < len(shots) else ""))
 
     # which life layers each still shot gets
@@ -296,6 +307,8 @@ def main():
         dur = shot["dur"]
         if clips[i] is not None:
             frames = clip_frames(i)
+            if is_cel[i]:  # rendered for this shot: real time from the start
+                return Image.frombytes("RGB", (SW, SH), frames[min(int(max(lt, 0.0) * fps), len(frames) - 1)])
             clip_len = len(frames) / fps
             # default: at most 3x faster (more reads as a timelapse); a start-to-end clip (2+ keyframes)
             # uses its last part so the shot ends on the end frame, a one-image clip its middle part
