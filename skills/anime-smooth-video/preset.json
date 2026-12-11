@@ -81,5 +81,10 @@
     "x264_preset": "slow",
     "audio_kbps": 160,
     "hevc_crf": 26
+  },
+  "drive": {
+    "folder": "",
+    "about": "Google Drive folder where Claude saves every final video (empty = do not upload)",
+    "max_upload_mb": 7.0
   }
 }
