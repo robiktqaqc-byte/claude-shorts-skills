@@ -4,7 +4,7 @@
 
 [![check](https://github.com/fahniazz/claude-shorts-skills/actions/workflows/check.yml/badge.svg)](https://github.com/fahniazz/claude-shorts-skills/actions/workflows/check.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/fahniazz/claude-shorts-skills?style=social)](https://github.com/fahniazz/claude-shorts-skills/stargazers)
 
-Five [Claude Code](https://claude.com/claude-code) skills for making vertical short videos (YouTube Shorts, TikTok, Reels) on your own PC: animated 3D story shorts, word-synced captions, Minecraft short scripts, code-driven Minecraft story videos, and breakdowns of other shorts to learn their formula. The repo also includes the [Minecraft render engine](engines/minecraft) those videos use. No AI video generator: the picture is rendered with three.js inside [Remotion](https://www.remotion.dev/).
+Six [Claude Code](https://claude.com/claude-code) skills for making vertical short videos (YouTube Shorts, TikTok, Reels) on your own PC: animated 3D story shorts, word-synced captions, Minecraft short scripts, code-driven Minecraft story videos, breakdowns of other shorts to learn their formula, and wordless anime-style process montages. The repo also includes the [Minecraft render engine](engines/minecraft) those videos use. No AI video generator: the picture is rendered with three.js inside [Remotion](https://www.remotion.dev/).
 
 ## Made with these skills
 
@@ -53,6 +53,7 @@ Every frame is rendered on a home PC with three.js inside Remotion; no AI video 
 | [`minecraft-shorts`](skills/minecraft-shorts) | Minecraft short scripts in English and Indonesian with two formulas ("What happens if...?" and the "how you built X" evolution ladder), an in-game test list and a Replay Mod shot list. |
 | [`minecraft-story`](skills/minecraft-story) | 2:15 "In this world / In this town" Minecraft story videos, built code-first: formula analysis, script and originality check, then one of two render paths. Default path (R): the whole video renders in Remotion with the [Minecraft engine](engines/minecraft), so no game runs: VO lock, a one-world shotlist, parallel build agents, per-section keying with a numeric staging gate, review, sound, 2K 60 fps. Optional path (P1): takes in the game over RCON + Scarpet, recorded with ReplayMod, with per-agent file ownership enforced by a `PreToolUse` hook. Docs are in Indonesian. |
 | [`reverse-short`](skills/reverse-short) | Breaks down a short from a link or file: measures cuts, pace and the first 3 seconds, pulls one still per shot, then writes a beat map, hook and retention analysis, a reusable formula card and new variants for the other skills. |
+| [`anime-process-montage`](skills/anime-process-montage) | 10-15 s wordless anime-style process shorts (cooking, crafts...): a 13-shot sheet checked against the formula, copy-paste Gemini image prompts per keyframe, and a script that animates the stills into a vertical MP4 with zooms, pans and morph dissolves. |
 
 ## Minecraft engine
 

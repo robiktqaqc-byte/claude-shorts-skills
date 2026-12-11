@@ -2,7 +2,7 @@
 
 [English](README.md) · **Bahasa Indonesia**
 
-Lima *skill* [Claude Code](https://claude.com/claude-code) untuk bikin video pendek vertikal (YouTube Shorts, TikTok, Reels) langsung di PC sendiri:
+Enam *skill* [Claude Code](https://claude.com/claude-code) untuk bikin video pendek vertikal (YouTube Shorts, TikTok, Reels) langsung di PC sendiri:
 
 | Skill | Gunanya |
 |---|---|
@@ -11,6 +11,7 @@ Lima *skill* [Claude Code](https://claude.com/claude-code) untuk bikin video pen
 | [`minecraft-shorts`](skills/minecraft-shorts) | Naskah short Minecraft (Inggris & Indonesia) dengan formula "Apa jadinya kalau...?" dan "cara kamu menemukan X". |
 | [`minecraft-story`](skills/minecraft-story) | Video cerita Minecraft 2:15 "In this world / In this town", dibangun lewat kode dan beberapa agent sekaligus. |
 | [`reverse-short`](skills/reverse-short) | Bedah short orang lain dari link atau file: ukur cut, tempo, dan 3 detik pertama, ambil satu gambar per shot, lalu tulis beat map, analisis hook dan retensi, kartu formula, dan variasi baru untuk skill lain. |
+| [`anime-process-montage`](skills/anime-process-montage) | Short proses gaya anime 10–15 detik tanpa kata (masak, kerajinan...): lembar 13 shot yang dicek sesuai formula, prompt gambar Gemini per frame siap salin, dan script yang menggerakkan gambar jadi MP4 vertikal dengan zoom, geser, dan morph. |
 
 Repo ini juga berisi [**engine Minecraft**](engines/minecraft) yang dipakai video-video Minecraft itu (renderer three.js di Remotion). Engine-nya **tanpa tekstur Minecraft**: kamu ekstrak sendiri dari Minecraft Java milikmu (`python -I tools/mc_extract.py --jar <file .jar>`), dan teksturnya tetap di PC-mu. Cara pakainya ada di [README engine](engines/minecraft/README.md).
 
