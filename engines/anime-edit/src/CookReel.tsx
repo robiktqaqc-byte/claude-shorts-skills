@@ -96,6 +96,25 @@ export const CookReel: React.FC<{edit: Edit}> = ({edit}) => {
           pointerEvents: 'none',
         }}
       />
+      {edit.watermark ? (
+        <AbsoluteFill style={{pointerEvents: 'none'}}>
+          <div
+            style={{
+              position: 'absolute',
+              left: `${edit.watermark.x * 100}%`,
+              top: `${edit.watermark.y * 100}%`,
+              fontFamily: '"DejaVu Sans", "Helvetica Neue", Arial, sans-serif',
+              fontWeight: 700,
+              fontSize: edit.watermark.size,
+              letterSpacing: edit.watermark.size * 0.04,
+              color: `rgba(255, 255, 255, ${edit.watermark.opacity})`,
+              textShadow: '0 2px 6px rgba(0,0,0,0.55), 0 0 2px rgba(0,0,0,0.6)',
+            }}
+          >
+            {edit.watermark.text}
+          </div>
+        </AbsoluteFill>
+      ) : null}
       {edit.audio ? <Audio src={staticFile(edit.audio)} /> : null}
     </AbsoluteFill>
   );

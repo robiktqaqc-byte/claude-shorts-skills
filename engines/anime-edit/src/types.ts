@@ -29,6 +29,8 @@ export type Edit = {
   /** frames of a whip on each side of the cut */
   whipFrames: number;
   audio?: string;
+  /** account name on every frame, inside the Reels/Shorts safe area */
+  watermark?: {text: string; x: number; y: number; size: number; opacity: number};
   grade: {saturate: number; contrast: number; warmth: number; vignette: number};
   shots: Shot[];
 };

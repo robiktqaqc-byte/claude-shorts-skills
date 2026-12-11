@@ -7,7 +7,7 @@ Steps (each can be skipped):
                  ("morph") and whips ("whip"), the grade
   2. foley       foley.py: cooking sounds per shot + room/fire bed -> audio/mix.wav (+ stems)
   3. Remotion    engines/anime-edit renders out/<name>.mp4 (H.264, 1080x1920, smooth eased camera, motion-blurred
-                 whips, warm grade, vignette, the mix)
+                 whips, warm grade, vignette, the sheet's "watermark" (account name), the mix)
   4. AE          ae_export.py writes out/<name>_ae.jsx: the same edit as an editable After Effects comp
 
 The Remotion project is found at $ANIME_EDIT_DIR, else engines/anime-edit in this repo. Its node_modules are
@@ -140,6 +140,13 @@ def build_edit(sheet, project, fps, placeholders, audio_rel):
             "shots": shots}
     if audio_rel:
         edit["audio"] = audio_rel
+    wm = sheet.get("watermark")
+    if wm:
+        if isinstance(wm, str):
+            wm = {"text": wm}
+        # top left, clear of the Reels/Shorts buttons (right side) and caption area (bottom 25 %)
+        edit["watermark"] = {"text": wm["text"], "x": wm.get("x", 0.06), "y": wm.get("y", 0.075),
+                             "size": wm.get("size", round(w * 0.036)), "opacity": wm.get("opacity", 0.82)}
     return edit, missing
 
 

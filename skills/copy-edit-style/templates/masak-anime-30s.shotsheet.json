@@ -435,22 +435,27 @@
      {
       "type": "fire",
       "region": [
-       0.28,
-       0.4,
-       0.72,
-       0.58
+       0.3,
+       0.36,
+       0.7,
+       0.56
       ],
       "fade": [
        [
         0,
-        0.3
+        0
        ],
        [
-        0.4,
-        1.2
+        0.3,
+        0.6
+       ],
+       [
+        0.7,
+        1.0
        ]
       ],
-      "light": 0.12
+      "light": 0.15,
+      "style": "soft"
      },
      {
       "type": "embers",
@@ -496,7 +501,8 @@
        0.58,
        0.83
       ],
-      "light": 0.1
+      "light": 0.1,
+      "style": "soft"
      },
      {
       "type": "embers",
@@ -1037,5 +1043,6 @@
    "what": "finished dish image",
    "for": "24a"
   }
- ]
+ ],
+ "watermark": "FDANmfryu"
 }

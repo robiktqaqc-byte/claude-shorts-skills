@@ -36,8 +36,14 @@ dengan senyum kecil, dipakai di shot 26. Gambar acuannya ikut tersimpan di skill
    bahan pertama kena api.
 7. **Suara:** tanpa narasi dan tanpa musik; suara masak saja. Bunyi paling keras: korek/api menyala (±11,5 dtk)
    dan desis/tuang (18-20 dtk).
-8. **Gambar:** anime lukis tangan, cat air dan gouache, hangat, kilap di makanan, uap terlihat. Tangan si koki
+8. **Watermark:** nama akun `FDANmfryu` di setiap video, kiri atas (di luar tombol Reels dan area caption),
+   putih 82 % dengan bayangan halus.
+9. **Gambar:** anime lukis tangan, cat air dan gouache, hangat, kilap di makanan, uap terlihat. Tangan si koki
    (lengan sesuai baju karakter), wajah hanya di shot 10, 11, 26. 9:16, tanpa teks.
+
+**Catatan isi mangkuk:** tampilan hidangan di gambar pengguna (shot 24) boleh berbeda dari langkah masak
+(shot 17-22). Perubahannya selalu disembunyikan di whip 22→23 (mangkuk diangkat keluar frame), jangan di cut
+dengan framing sama. Supaya sama persis, tulis topping dan saus di shot 17-22 dari gambar pengguna.
 
 ## Peran setiap shot
 | Shot | Detik | Peran (isi dengan menu baru) | Sudut | Gerak / transisi |

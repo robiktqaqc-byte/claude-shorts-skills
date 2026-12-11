@@ -3,8 +3,8 @@
 
 The comp has every shot as a layer at the same frames (cel clips or stills), cover-fitted, with its eased camera
 move baked into anchor/position/scale keyframes (the same curve Remotion uses), dissolves as opacity keyframes,
-whips as fast position moves with layer motion blur on, a WARM GRADE adjustment layer, a VIGNETTE solid, a comp
-marker per shot, and the audio: mix.wav on, the stems (sfx.wav, bed.wav) off. Effects a given After Effects
+whips as fast position moves with layer motion blur on, a WARM GRADE adjustment layer, a VIGNETTE solid, the
+WATERMARK text layer, a comp marker per shot, and the audio: mix.wav on, the stems (sfx.wav, bed.wav) off. Effects a given After Effects
 version or language does not know are skipped, never an error.
 
 Run it in After Effects: File > Scripts > Run Script File. Each file is looked for at its absolute path, then
@@ -109,6 +109,22 @@ JSX = r"""// Built by copy-edit-style (ae_export.py). After Effects: File > Scri
         m.property("ADBE Mask Feather").setValue([D.w * 0.35, D.w * 0.35]);
         vig.property("ADBE Transform Group").property("ADBE Opacity").setValue(D.grade.vignette * 100);
     } catch (err) {}
+    if (D.wm) {
+        try {
+            var T = comp.layers.addText(D.wm.text);
+            T.name = "WATERMARK";
+            var td = T.property("ADBE Text Properties").property("ADBE Text Document");
+            var doc = td.value;
+            doc.fontSize = D.wm.size; doc.fillColor = [1, 1, 1]; doc.applyFill = true;
+            doc.justification = ParagraphJustification.LEFT_JUSTIFY;
+            try { doc.fauxBold = true; } catch (err) {}
+            td.setValue(doc);
+            var r = T.sourceRectAtTime(0, false);
+            T.property("ADBE Transform Group").property("ADBE Position").setValue([D.wm.x * D.w - r.left, D.wm.y * D.h - r.top]);
+            T.property("ADBE Transform Group").property("ADBE Opacity").setValue(D.wm.opacity * 100);
+            fx(T, "ADBE Drop Shadow", {"Opacity": 140, "Distance": 2, "Softness": 6});
+        } catch (err) {}
+    }
     for (var a = 0; a < D.audio.length; a++) {
         var it = importRel(D.audio[a][0]);
         if (!it) { continue; }
@@ -208,7 +224,7 @@ def main():
              if (project / rel).is_file()]
     data = {"name": E.get("title", "video")[:60], "w": E["width"], "h": E["height"], "fps": fps,
             "duration": E["durationInFrames"] / fps, "root": project.as_posix(), "grade": E["grade"],
-            "shots": shots, "audio": audio}
+            "shots": shots, "audio": audio, "wm": E.get("watermark")}
     out = Path(args.out) if args.out else project / "out" / f"{project.name}_ae.jsx"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(JSX.replace("__DATA__", json.dumps(data)), encoding="utf-8")
