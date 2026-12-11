@@ -2,8 +2,10 @@
 """Build one vertical MP4 from a shot sheet, using a video clip or stills for each shot.
 
 For each shot, in this order:
-  1. a video clip <frames>/<id>.mp4 (.mov/.webm/.m4v), e.g. made in Gemini (Veo) from the shot's keyframe:
-     real motion. Cover-fitted, trimmed to the shot's duration ("clip_start" and "clip_speed" in the shot adjust it).
+  1. a video clip <frames>/<id>.mp4 (.mov/.webm/.m4v), e.g. made in Google Flow (Veo) from the shot's keyframes:
+     real motion. Cover-fitted and fitted to the shot at up to 3x speed: a start-to-end clip (shot with 2+
+     keyframes) uses its last part, so the shot ends on the end frame; a one-image clip uses its middle part.
+     "clip_start" (seconds into the clip) and "clip_speed" override this.
   2. otherwise its stills <frames>/<id><a|b|c>.png (.jpg/.jpeg/.webp), animated:
      motion      push_in, pull_out, pan_left, pan_right, tilt_up, tilt_down, still, shake
      keyframes   several stills in one shot dissolve into each other
@@ -232,7 +234,14 @@ def main():
         dur = shot["dur"]
         if clips[i] is not None:
             frames = clip_frames(i)
-            ct = shot.get("clip_start", 0.0) + max(lt, 0.0) * shot.get("clip_speed", 1.0)
+            clip_len = len(frames) / fps
+            # default: at most 3x faster (more reads as a timelapse); a start-to-end clip (2+ keyframes)
+            # uses its last part so the shot ends on the end frame, a one-image clip its middle part
+            to_end = len(shot["keyframes"]) > 1
+            speed = shot.get("clip_speed", min(3.0, max(1.0, clip_len / dur)))
+            spare = max(0.0, clip_len - dur * speed)
+            start = shot.get("clip_start", spare if to_end else spare / 2)
+            ct = start + max(lt, 0.0) * speed
             return Image.frombytes("RGB", (W, H), frames[min(int(ct * fps), len(frames) - 1)])
         kfs = images[i]
         seg = dur / len(kfs)

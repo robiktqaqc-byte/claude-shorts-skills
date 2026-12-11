@@ -11,12 +11,15 @@ One tool, two modes that feed each other:
 reference video --(A: break down)--> formula card --(B: make)--> shot sheet -> Gemini images -> MP4
 ```
 
-Split of work in mode B: **Gemini makes the images, Claude plans, checks and edits the video.** Claude has no
-video model, so it cannot invent motion. Real motion comes from **flipbook shots**: a few drawings of the same
-moment played like hand-drawn anime (the free path: only image runs). Optional: a clip from any photo-to-video tool
-per shot (`frames/<id>.mp4`), usually paid. Stills that are neither only zoom, pan and dissolve, with steam, sizzle
-and handheld drift on top: on their own that reads as a slideshow. Sound and music are not in scope yet
-(`assemble.py --audio` can mux a finished track).
+Split of work in mode B: **Gemini makes the images and the motion, Claude plans, checks and edits.** Claude has no
+video model, so it cannot invent motion; get the most from the user's subscriptions instead:
+- **Motion clips (best):** Google Flow (Veo) or the Gemini app, included in a Google AI Pro plan (Flow: a monthly
+  credit allowance; check the balance there). A shot with two keyframes uses *Frames to Video* (start + end frame),
+  so the clip matches the stills exactly. `build_prompts.py --clips` writes `CLIPS.md`, most important shot first.
+- **Flipbook shots (no video credits):** a few drawings of the same moment played like hand-drawn anime.
+- **Stills only:** zoom, pan, dissolve, steam, sizzle and handheld drift. On their own they read as a slideshow, so
+  use this only for the shots that get neither a clip nor a flipbook.
+Sound and music are not in scope yet (`assemble.py --audio` can mux a finished track).
 
 Saved formulas (read the one that fits before mode B):
 - `references/formula-anime-process-montage.md`: 10-15 s wordless anime-style process montage (materials, steps,
@@ -99,9 +102,13 @@ Setup: ffmpeg on PATH; `pip install yt-dlp faster-whisper pillow`. Scripts are i
    - If the style drifts, start a new chat and attach the anchor again.
 6. **Check the frames before animating:** same style as the anchor, same objects, no text or watermark, no broken
    hands, subject away from the bottom 25 % (Reels/Shorts UI). Ask for a regenerate of a bad frame by its file name.
-7. **Clips (optional, usually paid).** Any photo-to-video tool: attach the shot's `a` image, use its *video
-   prompt* from `PROMPTS.md`, save as `<project>/frames/<id>.mp4`. A shot with a clip uses it (`clip_start` /
-   `clip_speed` pick the part). Flipbook shots need no clip.
+7. **Clips (real motion).** `python <S>/build_prompts.py <project>/shotsheet.json --frames <project>/frames --clips`
+   writes `CLIPS.md`: one video prompt per shot, PAYOFF and CORE first, then shots with a start and end frame, then
+   hand actions. In Google Flow use *Frames to Video* for two-frame shots and *Image to Video* for the rest, portrait
+   if offered, and save each clip as `<project>/frames/<id>.mp4`. Stop whenever the credits run out: shots without
+   a clip fall back to stills or flipbooks. Clips are fitted at up to 3x speed (a start-to-end clip ends on its end
+   frame); `clip_start` / `clip_speed` in the shot override it. After adding clips, rerun with `--frames` so done
+   clips are marked "skip".
 8. **Assemble** (about 4-5 s of render per second of video):
    ```
    python <S>/assemble.py <project>/shotsheet.json --out <project>/out/<slug>.mp4

@@ -134,17 +134,55 @@ def prompt_text(sheet, shot, k):
 
 def video_prompt(sheet, shot):
     kfs = shot["keyframes"]
-    secs = max(4, math.ceil(shot["dur"] * 2))
-    lines = ["Animate the attached image into a short video. Keep the art style, the framing, the colors and every "
-             "object exactly as in the image.",
-             f"Action: {kfs[0]}."]
+    lines = []
     if len(kfs) > 1:
-        lines.append("It ends looking like this: " + " Then: ".join(k.rstrip(".") for k in kfs[1:]) + ".")
+        lines.append(f"Start frame: {keyframe_name(shot, 0)}. End frame: {keyframe_name(shot, len(kfs) - 1)}.")
+    lines.append("Keep the art style, the framing, the colors and every object exactly as in the "
+                 + ("frames." if len(kfs) > 1 else "image."))
+    lines.append(f"Action: {kfs[0].rstrip('.')}"
+                 + ("; then " + "; then ".join(k[0].lower() + k[1:].rstrip(".") for k in kfs[1:]) if len(kfs) > 1 else "")
+                 + ".")
     lines.append("Real-time, natural motion of the hands and the food; steam and heat move gently. "
                  + ("The camera shakes slightly with each hit." if shot.get("motion") == "shake"
                     else "The camera stays still."))
-    lines.append(f"About {secs} seconds. No new objects, no faces, no text, no cuts.")
+    lines.append("No new objects, no faces, no text, no cuts, no music.")
     return "\n".join(lines)
+
+
+def clip_priority(shot):
+    beat = shot["beat"].upper()
+    if "PAYOFF" in beat:
+        return 0
+    if "CORE" in beat:
+        return 1
+    if len(shot["keyframes"]) > 1:
+        return 2
+    if shot.get("motion") == "shake" or "ACTION" in beat:
+        return 3
+    return 4
+
+
+def build_clips(sheet, have=None):
+    have = have or set()
+    shots = sorted(sheet["shots"], key=clip_priority)
+    md = [f"# Video clips: {sheet.get('title', 'untitled')}", "",
+          "Make these in **Google Flow** (Veo, Fast model is enough) or the Gemini app, most important first. "
+          "A shot with two images uses **Frames to Video** (start + end frame); a shot with one image uses "
+          "**image to video**. Portrait 9:16 if offered (a landscape clip is cropped to the centre). Save each "
+          "clip as `frames/<id>.mp4`. Shots without a clip fall back to their stills, so stop whenever the "
+          "credits run out.", ""]
+    for n, shot in enumerate(shots, 1):
+        name = f"{shot['id']}.mp4"
+        if name in have:
+            md += [f"{n}. `frames/{name}`: already made, skip.", ""]
+            continue
+        mode = "Frames to Video" if len(shot["keyframes"]) > 1 else "Image to Video"
+        frames = ", ".join(f"`{keyframe_name(shot, k)}`" for k in
+                           ((0, len(shot["keyframes"]) - 1) if len(shot["keyframes"]) > 1 else (0,)))
+        md.append(f"{n}. **Shot {shot['id']} · {shot['beat']} · {shot['dur']} s in the video** · {mode} · "
+                  f"frames {frames} · save as `frames/{name}`")
+        md += ["```", video_prompt(sheet, shot), "```", ""]
+    return "\n".join(md)
 
 
 def build(sheet, have=None):
@@ -194,7 +232,9 @@ def main():
     ap.add_argument("shotsheet", help="shot sheet JSON (see templates/shotsheet.example.json)")
     ap.add_argument("--out", default=None, help="output file (default: PROMPTS.md next to the shot sheet)")
     ap.add_argument("--check-only", action="store_true", help="only run the formula checks")
-    ap.add_argument("--frames", default=None, help="frames folder: images already in it are marked 'skip'")
+    ap.add_argument("--frames", default=None, help="frames folder: images/clips already in it are marked 'skip'")
+    ap.add_argument("--clips", action="store_true",
+                    help="also write CLIPS.md: video prompts per shot, most important first (Google Flow / Veo)")
     args = ap.parse_args()
 
     path = Path(args.shotsheet)
@@ -214,13 +254,18 @@ def main():
     out = Path(args.out) if args.out else path.with_name("PROMPTS.md")
     have = set()
     if args.frames and Path(args.frames).is_dir():
-        have = {p.stem + ".png" for p in Path(args.frames).iterdir()
-                if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp")}
+        files = list(Path(args.frames).iterdir())
+        have = {p.stem + ".png" for p in files if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp")}
+        have |= {p.stem + ".mp4" for p in files if p.suffix.lower() in (".mp4", ".mov", ".webm", ".m4v")}
     todo = n_kf - sum(1 for s in sheet["shots"] for k in range(len(s["keyframes"])) if keyframe_name(s, k) in have)
     if have:
         print(f"{n_kf - todo} images already in {args.frames}, {todo} still to make")
     out.write_text(build(sheet, have), encoding="utf-8")
     print("wrote", out)
+    if args.clips:
+        clips_out = out.with_name("CLIPS.md")
+        clips_out.write_text(build_clips(sheet, have), encoding="utf-8")
+        print("wrote", clips_out)
 
 
 if __name__ == "__main__":
