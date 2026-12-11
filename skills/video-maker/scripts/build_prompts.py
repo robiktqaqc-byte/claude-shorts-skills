@@ -64,8 +64,9 @@ def check(sheet):
         end = t + s["dur"]
         if i < n - 1 and end < 3.0:
             cuts_first3 += 1
-            if s.get("transition", "cut") != "cut":
-                out.append(("WARN", f"shot {s['id']} ends at {end:.1f} s with a morph; use hard cuts in the first 3 s"))
+            if s.get("transition", "cut") == "morph":
+                out.append(("WARN", f"shot {s['id']} ends at {end:.1f} s with a morph; in the first 3 s use cut, "
+                                    "whip, zoom or flash"))
         if s["dur"] > 1.6 and "CORE" not in s["beat"].upper():
             out.append(("WARN", f"shot {s['id']} is {s['dur']} s; only CORE shots should go past 1.6 s"))
         t = end

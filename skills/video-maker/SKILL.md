@@ -19,7 +19,7 @@ video model, so it cannot invent motion; get the most from the user's subscripti
 - **Flipbook shots (no video credits):** a few drawings of the same moment played like hand-drawn anime.
 - **Stills only:** zoom, pan, dissolve, steam, sizzle and handheld drift. On their own they read as a slideshow, so
   use this only for the shots that get neither a clip nor a flipbook.
-Sound and music are not in scope yet (`assemble.py --audio` can mux a finished track).
+Sound, backing music and the final look come from `finish.py` (generated here, nothing to license).
 
 Saved formulas (read the one that fits before mode B):
 - `references/formula-anime-process-montage.md`: 10-15 s wordless anime-style process montage (materials, steps,
@@ -74,7 +74,13 @@ Setup: ffmpeg on PATH; `pip install yt-dlp faster-whisper pillow`. Scripts are i
      cooked, yolk whole then broken); these dissolve into each other.
    - `motion`: `push_in` default, `shake` for chopping/hitting, `pan_*`/`tilt_*` for pouring or tossing,
      `pull_out` for a reveal, `still` for a short insert.
-   - `transition`: `cut` everywhere in the first 3 s; `morph` is allowed after that, mostly around CORE shots.
+   - `transition`: `cut` (with a small punch-in), `whip` (whip pan + motion blur), `zoom` (zoom-through),
+     `flash` (white flash, good right before the PAYOFF) or `morph` (dissolve, only after 3 s). Mix them: a video
+     with only cuts or only morphs feels flat.
+   - `focus`: `[x, y]` (0-1) of what matters in the frame (the yolk, the knife); the dynamic camera pushes and
+     crash-zooms toward it. Default `[0.5, 0.45]`.
+   - The camera is dynamic by default (punch-ins on hits, rolls, pans, a crash zoom in the PAYOFF, directions that
+     alternate shot to shot, also on clips). `assemble.py --calm` gives the old gentle zooms.
    - `continuity`: every object that comes back (wok, counter, hands, plate), described once, exactly. A line is
      added to a prompt when its name appears in that shot.
    - **Flipbook** (`"play": "flipbook"`) for every shot where something visibly moves. Each `keyframes` entry is one
@@ -113,7 +119,16 @@ Setup: ffmpeg on PATH; `pip install yt-dlp faster-whisper pillow`. Scripts are i
    ```
    python <S>/assemble.py <project>/shotsheet.json --out <project>/out/<slug>.mp4
    ```
-9. **QA with mode A** on our own render, and compare with the formula's target numbers:
+9. **Finish: sound, backing track, look.**
+   ```
+   python <S>/finish.py <project>/out/<slug>.mp4 <project>/shotsheet.json --out <project>/out/<slug>_final.mp4
+   ```
+   Sound effects follow the shot sheet (whoosh on whip/zoom, shimmer on flash, sizzle, hits on `shake` shots,
+   pour, rustle, egg crack, riser + chime on the PAYOFF), plus a relaxed lo-fi track (`--bpm`, `--seed`,
+   `--music-db`; `--music <file>` for the user's own track) and a warm grade with soft glow, vignette and grain
+   (`--no-grade` to skip). Loudness about -14 LUFS. Stems `sfx.wav`, `music.wav` and `mix.wav` are saved next to
+   it for After Effects, Premiere or CapCut.
+10. **QA with mode A** on our own render, and compare with the formula's target numbers:
    ```
    python <S>/reverse_short.py <project>/out/<slug>.mp4 --no-whisper --out <project>/qa
    ```
@@ -123,6 +138,7 @@ Setup: ffmpeg on PATH; `pip install yt-dlp faster-whisper pillow`. Scripts are i
 ## Files
 - `scripts/reverse_short.py`: mode A measuring (download, cuts, words, stills, timeline, `measure.md`).
 - `scripts/build_prompts.py`: shot sheet -> formula check + `PROMPTS.md`.
+- `scripts/finish.py`: sound effects + lo-fi backing track + warm grade -> final MP4 and stems.
 - `scripts/assemble.py`: clips and/or keyframes -> MP4 (`--placeholders` to test timing, `--audio` to add a track).
 - `references/breakdown-template.md`: the breakdown sections for mode A.
 - `references/formula-*.md`: saved formulas.

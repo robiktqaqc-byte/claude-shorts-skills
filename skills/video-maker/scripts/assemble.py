@@ -14,7 +14,11 @@ For each shot, in this order:
                  add "loop": true to cycle them (chopping, stirring, bubbling oil)
      life layers rising steam, oil sizzle sparks and a slight handheld drift, picked from the keyframe text
                  (or set "fx": ["steam", "sizzle"] / [] in the shot); --no-life turns them off
-  transition "cut" (hard cut) or "morph" (0.25 s dissolve) into the next shot.
+  camera     dynamic by default: each shot gets a camera move from its beat and motion (punch-in on hits,
+             push with a slight roll, pans, a crash zoom onto "focus" [x, y] (0-1) in the PAYOFF), directions
+             alternate shot to shot, clips get it too. --calm goes back to gentle zooms and pans.
+  transition into the next shot: "cut" (with a small punch-in when dynamic), "morph" (0.25 s dissolve),
+             "whip" (whip pan with motion blur), "zoom" (zoom-through), "flash" (white flash).
 
 --placeholders draws labelled cards for shots with no clip and no stills, to check timing first.
 
@@ -37,7 +41,8 @@ EXTS = (".png", ".jpg", ".jpeg", ".webp")
 VIDEO_EXTS = (".mp4", ".mov", ".webm", ".m4v")
 MORPH = 0.25       # seconds of dissolve between shots with transition "morph"
 KF_FADE = 0.25     # seconds of dissolve between keyframes inside a shot
-HEADROOM = 1.25    # stills are pre-scaled to this x output size, so zooms stay sharp
+HEADROOM = 1.25    # stills and clips are pre-scaled to this x output size, so zooms stay sharp
+WHIP, ZOOMT, FLASH = 0.18, 0.20, 0.12   # transition lengths in seconds
 STEAM_WORDS = ("steam", "sizzl", "hot oil", "boil", "wok", "pan", "smok")
 SIZZLE_WORDS = ("oil", "sizzl", "fried", "fry", "frying")
 
@@ -77,6 +82,7 @@ def main():
     ap.add_argument("--out", default="out/montage.mp4", help="output MP4")
     ap.add_argument("--placeholders", action="store_true", help="draw labelled cards for missing shots")
     ap.add_argument("--no-life", action="store_true", help="no steam, sizzle or handheld drift on stills")
+    ap.add_argument("--calm", action="store_true", help="gentle zooms and pans instead of the dynamic camera")
     ap.add_argument("--audio", default=None, help="optional audio file to mux in (cut to the video length)")
     ap.add_argument("--crf", type=int, default=18, help="x264 quality (lower = better, bigger)")
     args = ap.parse_args()
@@ -95,6 +101,11 @@ def main():
     frames_dir = Path(args.frames) if args.frames else sheet_path.with_name("frames")
     SW, SH = int(W * HEADROOM), int(H * HEADROOM)
     life = not args.no_life
+    dynamic = not args.calm
+    try:
+        import numpy as np
+    except ImportError:
+        np = None
 
     def font(size):
         try:
@@ -176,7 +187,7 @@ def main():
 
     def add_life(img, i, lt):
         fx = fxs[i]
-        if not fx:
+        if not fx or clips[i] is not None:  # clips have their own steam
             return img
         base = img.convert("RGBA")
         rng = random.Random(i * 7919)
@@ -213,9 +224,9 @@ def main():
             for k in [k for k in clip_cache if k < i - 1]:
                 del clip_cache[k]
             r = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", str(clips[i]), "-an", "-vf",
-                                f"fps={fps},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}",
+                                f"fps={fps},scale={SW}:{SH}:force_original_aspect_ratio=increase,crop={SW}:{SH}",
                                 "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True)
-            n = W * H * 3
+            n = SW * SH * 3
             frames = [r.stdout[o:o + n] for o in range(0, len(r.stdout) - n + 1, n)]
             if not frames:
                 sys.exit(f"could not read video clip {clips[i]}")
@@ -229,7 +240,58 @@ def main():
     total = t
     n_frames = round(total * fps)
 
-    def render_shot(i, lt):
+    def camera(i, lt):
+        """Dynamic camera: zoom, roll (degrees) and view centre (0-1 of the source) for shot i at time lt."""
+        shot = shots[i]
+        dur = shot["dur"]
+        p = min(max(lt / dur, 0.0), 1.0)
+        e = ease(p)
+        eo = 1 - (1 - p) ** 3
+        d = 1 if i % 2 == 0 else -1
+        beat = shot.get("beat", "").upper()
+        motion = shot.get("motion", "push_in")
+        fx, fy = shot.get("focus", [0.5, 0.45])
+        cx, cy = 0.5, 0.5
+        if "PAYOFF" in beat:  # crash zoom onto the focus, then hold
+            q = ease(min(1.0, p / 0.45))
+            z, rot = 1.08 + 0.42 * q, d * (-1.5 + 1.5 * q)
+            cx, cy = 0.5 + (fx - 0.5) * q, 0.5 + (fy - 0.5) * q
+        elif motion == "shake":  # punch-in on the hit, then a decaying shake
+            amp = math.exp(-lt * 8.0)
+            r = random.Random(i * 1000 + int(lt * 30))
+            z = 1.35 - 0.20 * eo
+            rot = d * 1.0 + amp * r.uniform(-1.5, 1.5)
+            cx, cy = fx + amp * r.uniform(-0.02, 0.02), fy + amp * r.uniform(-0.02, 0.02)
+        elif motion == "pull_out" or "RESULT" in beat:
+            z, rot = 1.32 - 0.24 * e, d * (1.5 - 1.5 * e)
+            cx, cy = fx + (0.5 - fx) * e, fy + (0.5 - fy) * e
+        elif motion in ("pan_left", "pan_right", "tilt_up", "tilt_down"):
+            s = 1 if motion in ("pan_right", "tilt_down") else -1
+            z, rot = 1.22, d * 1.0
+            if motion.startswith("pan"):
+                cx, cy = 0.5 + s * (-0.07 + 0.14 * e), fy
+            else:
+                cx, cy = fx, 0.5 + s * (-0.06 + 0.12 * e)
+        elif "DETAIL" in beat:
+            z, rot = 1.35 + 0.08 * e, d * 0.8
+            cx, cy = fx, fy
+        elif "CORE" in beat:  # a slow orbit feel: push and roll through
+            z, rot = 1.12 + 0.18 * e, d * (-2.0 + 4.0 * e)
+            cx, cy = 0.5 + (fx - 0.5) * e, 0.5 + (fy - 0.5) * e
+        elif motion == "still":
+            z, rot = 1.2 + 0.03 * math.sin(lt * 2.0), d * 0.6
+            cx, cy = fx, fy
+        else:  # push_in
+            z, rot = 1.05 + 0.17 * e, d * 1.5 * e
+            cx, cy = 0.5 + (fx - 0.5) * e, 0.5 + (fy - 0.5) * e
+        # handheld
+        cx += 0.006 * math.sin(lt * 1.9 + i)
+        cy += 0.006 * math.sin(lt * 1.4 + 2 * i)
+        rot += 0.3 * math.sin(lt * 1.2 + i)
+        return z, rot, cx, cy
+
+    def source(i, lt):
+        """The shot's picture at time lt, at source size (SW x SH), before the camera."""
         shot = shots[i]
         dur = shot["dur"]
         if clips[i] is not None:
@@ -242,7 +304,7 @@ def main():
             spare = max(0.0, clip_len - dur * speed)
             start = shot.get("clip_start", spare if to_end else spare / 2)
             ct = start + max(lt, 0.0) * speed
-            return Image.frombytes("RGB", (W, H), frames[min(int(ct * fps), len(frames) - 1)])
+            return Image.frombytes("RGB", (SW, SH), frames[min(int(ct * fps), len(frames) - 1)])
         kfs = images[i]
         seg = dur / len(kfs)
         flip = shot.get("play") == "flipbook"
@@ -250,33 +312,90 @@ def main():
             rate = shot.get("draw_fps", len(kfs) / dur)
             n = int(max(lt, 0.0) * rate)
             k = n % len(kfs) if shot.get("loop") else min(n, len(kfs) - 1)
-            img = kfs[k]
-        else:
-            # which keyframe, with a dissolve around each keyframe boundary
-            pos = min(max(lt, 0.0), dur - 1e-6) / seg
-            k = int(pos)
-            img = kfs[k]
+            return kfs[k]
+        # which keyframe, with a dissolve around each keyframe boundary
+        k = int(min(max(lt, 0.0), dur - 1e-6) / seg)
+        img = kfs[k]
         fade = min(KF_FADE, seg * 0.6)
-        if not flip and k + 1 < len(kfs):
+        if k + 1 < len(kfs):
             into_next = (k + 1) * seg - lt
             if into_next < fade / 2:
                 img = Image.blend(img, kfs[k + 1], 0.5 - into_next / fade)
-        if not flip and k > 0:
+        if k > 0:
             since = lt - k * seg
             if since < fade / 2:
                 img = Image.blend(kfs[k - 1], img, 0.5 + since / fade)
-        z, dx, dy = motion_at(shot.get("motion", "push_in"), lt / dur, max(lt, 0.0), i * 1000)
-        if life:  # a little room, then a slow handheld drift
-            z *= 1.03
-            dx = max(-1.0, min(1.0, dx + 0.35 * math.sin(lt * 1.7 + i)))
-            dy = max(-1.0, min(1.0, dy + 0.35 * math.sin(lt * 1.3 + 2 * i)))
-        # output pixel (x, y) -> source pixel
+        return img
+
+    def render_shot(i, lt, ez=1.0, ex=0.0):
+        """Shot i at time lt through the camera; ez / ex add zoom and sideways travel for transitions."""
+        shot = shots[i]
+        img = source(i, lt)
+        if dynamic:
+            z, rot, fx, fy = camera(i, max(lt, 0.0))
+        else:
+            z, dx, dy = motion_at(shot.get("motion", "push_in"), lt / shot["dur"], max(lt, 0.0), i * 1000)
+            rot, fx, fy = 0.0, 0.5, 0.5
+            if life:  # a little room, then a slow handheld drift
+                z *= 1.03
+                m = (1 - 1 / z) / 2
+                fx = 0.5 + m * max(-1.0, min(1.0, dx + 0.35 * math.sin(lt * 1.7 + i)))
+                fy = 0.5 + m * max(-1.0, min(1.0, dy + 0.35 * math.sin(lt * 1.3 + 2 * i)))
+            else:
+                m = (1 - 1 / z) / 2
+                fx, fy = 0.5 + m * dx, 0.5 + m * dy
+        z *= ez
+        th = math.radians(rot)
+        c, s = abs(math.cos(th)), abs(math.sin(th))
+        z = max(z, (W / 2 * c + H / 2 * s) / (W / 2), (W / 2 * s + H / 2 * c) / (H / 2))  # no empty corners
         a = HEADROOM / z
-        mx, my = (SW - W * a) / 2, (SH - H * a) / 2
-        cx = mx + dx * mx
-        cy = my + dy * my
-        frame = img.transform((W, H), Image.AFFINE, (a, 0, cx, 0, a, cy), resample=Image.BICUBIC)
+        hx, hy = a * (W / 2 * c + H / 2 * s), a * (W / 2 * s + H / 2 * c)
+        cxs = min(max((fx + ex) * SW, hx), SW - hx)
+        cys = min(max(fy * SH, hy), SH - hy)
+        cs, sn = math.cos(th), math.sin(th)
+        data = (a * cs, -a * sn, cxs - a * cs * W / 2 + a * sn * H / 2,
+                a * sn, a * cs, cys - a * sn * W / 2 - a * cs * H / 2)
+        frame = img.transform((W, H), Image.AFFINE, data, resample=Image.BICUBIC)
         return add_life(frame, i, max(lt, 0.0))
+
+    def motion_blur(img, amount):
+        """Horizontal motion blur, amount 0-1 (needs numpy; otherwise unchanged)."""
+        if np is None or amount < 0.05:
+            return img
+        arr = np.asarray(img, dtype=np.float32)
+        length = int(amount * W * 0.12)
+        acc = np.zeros_like(arr)
+        steps = 7
+        for k in range(steps):
+            acc += np.roll(arr, int(length * (k / (steps - 1) - 0.5)), axis=1)
+        return Image.fromarray((acc / steps).astype(np.uint8))
+
+    def zoom_blur(i, lt, ez, amount):
+        """Average of a few slightly different zooms: a cheap radial blur."""
+        if amount < 0.05:
+            return render_shot(i, lt, ez)
+        frames = [render_shot(i, lt, ez * (1 + 0.04 * amount * k)) for k in range(3)]
+        out = Image.blend(frames[0], frames[1], 0.5)
+        return Image.blend(out, frames[2], 1 / 3)
+
+    def transition_frame(kind, a_i, b_i, t, b, n):
+        """Frame at time t inside the transition of kind from shot a_i to b_i around boundary b."""
+        w = {"whip": WHIP, "zoom": ZOOMT, "flash": FLASH}[kind]
+        p = (t - (b - w / 2)) / w
+        first = p < 0.5
+        q = p * 2 if first else (p - 0.5) * 2
+        i, lt = (a_i, t - starts[a_i]) if first else (b_i, t - starts[b_i])
+        if kind == "whip":
+            d = 1 if n % 2 == 0 else -1
+            if first:
+                return motion_blur(render_shot(i, lt, 1.0, d * 0.05 * ease(q)), ease(q))
+            return motion_blur(render_shot(i, lt, 1.0, -d * 0.05 * (1 - ease(q))), 1 - ease(q))
+        if kind == "zoom":
+            if first:
+                return zoom_blur(i, lt, 1 + 0.5 * q * q, q)
+            return zoom_blur(i, lt, 1 + 0.4 * (1 - q) ** 2, 1 - q)
+        white = Image.new("RGB", (W, H), (255, 250, 240))
+        return Image.blend(render_shot(i, lt), white, 0.85 * (q if first else 1 - q))
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -288,21 +407,32 @@ def main():
             "-movflags", "+faststart", str(out)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
 
+    WINDOWS = {"whip": WHIP, "zoom": ZOOMT, "flash": FLASH}
     i = 0
     for f in range(n_frames):
         t = (f + 0.5) / fps
         while i + 1 < len(shots) and t >= starts[i + 1]:
             i += 1
-        frame = render_shot(i, t - starts[i])
-        # morph windows around shot boundaries
-        if i + 1 < len(shots) and shots[i].get("transition", "cut") == "morph":
-            to_end = starts[i + 1] - t
-            if to_end < MORPH / 2:
-                frame = Image.blend(frame, render_shot(i + 1, t - starts[i + 1]), 0.5 - to_end / MORPH)
-        if i > 0 and shots[i - 1].get("transition", "cut") == "morph":
+        nxt = shots[i].get("transition", "cut") if i + 1 < len(shots) else None
+        prv = shots[i - 1].get("transition", "cut") if i > 0 else None
+        if nxt in WINDOWS and starts[i + 1] - t < WINDOWS[nxt] / 2:
+            frame = transition_frame(nxt, i, i + 1, t, starts[i + 1], i)
+        elif prv in WINDOWS and t - starts[i] < WINDOWS[prv] / 2:
+            frame = transition_frame(prv, i - 1, i, t, starts[i], i - 1)
+        else:
             since = t - starts[i]
-            if since < MORPH / 2:
-                frame = Image.blend(render_shot(i - 1, t - starts[i - 1]), frame, 0.5 + since / MORPH)
+            punch = 1.0
+            if dynamic and prv == "cut" and since < 0.15:  # a small punch-in on every hard cut
+                punch = 1 + 0.07 * (1 - ease(since / 0.15))
+            frame = render_shot(i, since, punch)
+            # morph windows around shot boundaries
+            if nxt == "morph":
+                to_end = starts[i + 1] - t
+                if to_end < MORPH / 2:
+                    frame = Image.blend(frame, render_shot(i + 1, t - starts[i + 1]), 0.5 - to_end / MORPH)
+            if prv == "morph":
+                if since < MORPH / 2:
+                    frame = Image.blend(render_shot(i - 1, t - starts[i - 1]), frame, 0.5 + since / MORPH)
         proc.stdin.write(frame.tobytes())
         if f % fps == 0:
             print(f"\r{f / fps:4.1f} / {total:.1f} s", end="", flush=True)
