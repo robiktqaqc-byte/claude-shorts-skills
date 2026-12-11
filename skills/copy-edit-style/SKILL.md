@@ -1,6 +1,6 @@
 ---
 name: copy-edit-style
-description: Copy the EDIT of a reference short (cut times, jump cuts, shot-size ladder, camera moves, transitions carried by motion, rhythm, sound) onto a NEW video with the user's own topic and own character, never its story or picture. Measures the reference cut by cut, writes an edit card, maps every cut to the new content, writes ONE Gemini message that makes all images, then takes the user's Gemini images unnamed and in any order, names and checks them, and animates and assembles the video with anime-cel-motion and video-maker. Use when the user says "tiru gaya edit", "tiru cut to cut", "transisinya sama", "yang ditiru cara membuatnya", "pakai karakter saya", "konsep dan style-nya saja", or sends a reference video plus a character to put in it. Not for: a story/beat breakdown only (video-maker mode A), or joining finished images with no reference (anime-smooth-video).
+description: Make anime cooking Reels from ONE image with a saved, locked template ("masak anime 30 detik", 26 shots, cut times, jump cuts, shot-size ladder, locked camera, foley only): the user gives the finished dish (plus their character), Claude writes ONE Gemini message for every image, takes the images back unnamed, names and checks them, then animates and assembles the MP4 with anime-cel-motion and video-maker. Also copies the edit of a NEW reference cut by cut (cut_map.py) onto the user's own content and character, never its story. Use when the user sends one food image for a video, says "project baru", "buat video dari gambar ini", "pakai template", "tiru gaya edit", "tiru cut to cut", "transisinya sama", "pakai karakter saya". Not for: a story breakdown only (video-maker mode A), or joining finished images (anime-smooth-video).
 ---
 
 # Copy edit style (cut to cut, own content, own character)
@@ -16,6 +16,21 @@ The user wants the **feel** of a reference video: where it cuts, how it moves, h
 - Decide defaults yourself and say them in one line (setting, length, where the character appears). Ask only
   what changes the result and cannot be guessed, one question at a time.
 - Reply in the user's language, short.
+
+## 0. New project from ONE image (default: the saved template)
+No reference needed: the concept, style and edit are saved in `references/template-masak-anime-30s.md` and
+`templates/masak-anime-30s.shotsheet.json` (cut times, angles, moves, transitions; worked example: chicken
+noodles in a warung).
+1. Read the image: dish, visible ingredients, serving bowl/plate, table and place, light, palette. Copy it to
+   `<project>/frames/24a.<ext>` (the hero hold). A character image (or a frame of their character clip) goes to
+   `<project>/ref/character.png`; describe it in the `the cook` continuity line. No character: follow the
+   template's no-character line.
+2. Copy the template sheet to `<project>/shotsheet.json`. Keep every `id`, `dur`, `angle`, `motion`,
+   `transition`; rewrite `keyframes`, `hands`, `continuity`, `style.light`/`palette`, `promise`, `payoff` with this
+   dish's real steps, one per role in the template table. Set every prop and the place from the image, so the
+   last shot does not jump to another place. Check with `build_prompts.py --check-only`.
+3. `batch_prompt.py` → send the user `PROMPT-BATCH.md` with one line: attach the image(s), paste, type `lanjut`.
+4. Then steps 5-6 below. Sections 1-4 are only for a NEW reference style (then save it as a new template).
 
 ## 1. Measure the reference
 ```
@@ -79,5 +94,7 @@ anime-cel-motion and video-maker as usual (`cel_render.py --regions`, `cel_rende
 the reference card. Send the MP4 and the timeline.
 
 ## Files
+- `references/template-masak-anime-30s.md`: the saved concept, edit rules and the role of each of the 26 shots.
+- `templates/masak-anime-30s.shotsheet.json`: the template sheet (worked example), cel effects included.
 - `scripts/cut_map.py`: hard cuts, jump cuts, motion runs + strips, per shot (`cut_map.md`, `cut_map.json`).
 - `scripts/batch_prompt.py`: shot sheet -> one Gemini message for every image still missing.

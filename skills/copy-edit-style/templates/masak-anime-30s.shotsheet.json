@@ -1,0 +1,1063 @@
+{
+ "title": "Template: anime cooking Reel, 30 s, cut for cut (example filled with chicken noodles in a warung)",
+ "size": "1080x1920",
+ "fps": 30,
+ "note": "Template 'masak-anime-30s' (references/template-masak-anime-30s.md). Keep every id, dur, angle, motion and transition; rewrite keyframes, hands, continuity, style.palette/light and promise/payoff for the new dish, from the user's one image. The user's image goes in frames/24a (the hero hold). 'the cook' = the user's character from ref/character.png; without one, keep hands only and replace shots 10, 11 and 26 per the template doc. Assemble with --calm, finish with --no-music.",
+ "targets": {
+  "shots": [
+   24,
+   28
+  ],
+  "seconds": [
+   27,
+   33
+  ],
+  "avg": [
+   1.0,
+   1.4
+  ],
+  "max_shot": 3.4
+ },
+ "promise": "pale chicken coated in dark sweet soy (09) turns into a glossy caramel glaze in the wok (17)",
+ "payoff": "the finished bowl on the red warung table (24, the user's image), then the cook lifts the noodles and winks (26)",
+ "style": {
+  "look": "hand-painted anime illustration, detailed watercolor and gouache rendering, thin soft outlines, warm saturated colors, glossy highlights on food, soft glowing steam wisps, cozy and nostalgic",
+  "light": "warm late-afternoon sunlight coming through the warung window from the back right, soft bokeh outside, warm firelight in the stove shots",
+  "palette": "faded red-painted wood, warm cream, egg-noodle yellow, soy-caramel brown, chili red, fresh leafy green, iced-tea amber, charcoal orange",
+  "negative": "text, letters, logo, watermark, brand names, extra fingers, deformed hands, blurry, 3D render, photo"
+ },
+ "continuity": [
+  "the cook: <the user's character, described from ref/character.png: age, hair, glasses, facial hair, outfit>",
+  "hands: the cook's light-brown hands, olive-green jacket sleeves pushed up to the forearm",
+  "table: a worn wooden table painted faded red, the paint chipped at the edges, a window with warm sunlight behind",
+  "chopping board: a thick round wooden chopping board",
+  "basin: a dented aluminium basin",
+  "stove: a clay charcoal stove (anglo) in the warung kitchen corner, black charcoal inside",
+  "wok: a black iron wok with two loop handles",
+  "pot: a dented aluminium pot with a black handle",
+  "bowl: a wide white ceramic bowl with a thick rim, sitting on a white saucer",
+  "wooden bowl: a round wooden bowl",
+  "noodles: thin wavy yellow egg noodles",
+  "chicken: chicken thigh pieces",
+  "bok choy: caisim greens with long pale-green stems and dark-green leaves",
+  "sambal: dark red chunky chili sambal",
+  "spoon: a silver spoon with an engraved handle",
+  "iced tea: a tall glass of amber iced tea with ice cubes and a white straw",
+  "soy: thick dark sweet soy sauce in a small clay jar"
+ ],
+ "shots": [
+  {
+   "id": "01",
+   "beat": "HOOK",
+   "dur": 1.1,
+   "motion": "push_in",
+   "transition": "cut",
+   "angle": "first-person view looking down into the basin",
+   "hands": "two hands holding raw chicken in water",
+   "keyframes": [
+    "Two hands holding raw pale chicken thighs in the basin of clear water on the table, the warung window glowing behind"
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "cel": {
+    "on": 2,
+    "fx": [
+     {
+      "type": "ripple",
+      "at": [
+       0.5,
+       0.6
+      ],
+      "t": [
+       0.0,
+       1.1
+      ]
+     },
+     {
+      "type": "shimmer",
+      "region": [
+       0.2,
+       0.45,
+       0.8,
+       0.75
+      ],
+      "period": 0.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "02",
+   "beat": "SETUP (jump cut)",
+   "dur": 0.9,
+   "motion": "still",
+   "transition": "cut",
+   "angle": "first-person view looking down into the basin",
+   "hands": "two hands rubbing the chicken with a lime half",
+   "keyframes": [
+    "Same framing as before: two hands rubbing the chicken in the basin with a lime half and coarse salt"
+   ],
+   "cel": {
+    "on": 2,
+    "fx": [
+     {
+      "type": "splash",
+      "at": [
+       0.5,
+       0.58
+      ],
+      "t": [
+       0.1,
+       0.8
+      ],
+      "count": 10
+     }
+    ]
+   }
+  },
+  {
+   "id": "03",
+   "beat": "SETUP (insert)",
+   "dur": 0.6,
+   "motion": "still",
+   "transition": "cut",
+   "angle": "close-up",
+   "hands": "two hands patting with a cloth",
+   "keyframes": [
+    "A white cloth pressed over the chicken pieces on the chopping board, patting them dry"
+   ],
+   "cel": {
+    "on": 2,
+    "fx": [
+     {
+      "type": "impact",
+      "t": [
+       0.1,
+       0.15
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "beat": "SETUP",
+   "dur": 1.6,
+   "motion": "push_in",
+   "transition": "cut",
+   "angle": "low side angle",
+   "hands": "one hand pressing the chicken, the other holding a knife",
+   "keyframes": [
+    "Side view at table level: a knife cutting the chicken thighs into small chunks on the chopping board, the warung window behind",
+    "The same view, the knife further along, a row of cut chunks"
+   ],
+   "cel": {
+    "tween": "hold",
+    "draw_fps": 6,
+    "loop": true,
+    "on": 2
+   }
+  },
+  {
+   "id": "05",
+   "beat": "ESCALATION (jump cut)",
+   "dur": 0.35,
+   "motion": "still",
+   "transition": "cut",
+   "angle": "top-down",
+   "hands": "one hand dropping garlic",
+   "keyframes": [
+    "An empty wooden bowl on the table, sliced garlic and shallots dropping into it"
+   ],
+   "cel": {
+    "on": 2,
+    "fx": [
+     {
+      "type": "splash",
+      "at": [
+       0.5,
+       0.55
+      ],
+      "t": [
+       0.0,
+       0.3
+      ],
+      "color": [
+       245,
+       235,
+       210
+      ],
+      "count": 10
+     }
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "beat": "ESCALATION (jump cut)",
+   "dur": 0.35,
+   "motion": "still",
+   "transition": "cut",
+   "angle": "top-down",
+   "hands": "one hand tipping the jar of soy",
+   "keyframes": [
+    "Same framing: the wooden bowl with garlic and shallots, dark soy pouring in a glossy ribbon"
+   ],
+   "cel": {
+    "on": 1,
+    "fx": [
+     {
+      "type": "shimmer",
+      "region": [
+       0.4,
+       0.2,
+       0.6,
+       0.55
+      ],
+      "period": 0.4,
+      "angle": 80
+     }
+    ]
+   }
+  },
+  {
+   "id": "07",
+   "beat": "ESCALATION (jump cut)",
+   "dur": 0.35,
+   "motion": "still",
+   "transition": "cut",
+   "angle": "top-down",
+   "hands": "fingers sprinkling",
+   "keyframes": [
+    "Same framing: pepper, coriander seeds and chili flakes sprinkled into the dark sauce in the wooden bowl"
+   ],
+   "cel": {
+    "on": 2,
+    "fx": [
+     {
+      "type": "splash",
+      "at": [
+       0.5,
+       0.5
+      ],
+      "t": [
+       0.0,
+       0.3
+      ],
+      "color": [
+       150,
+       60,
+       40
+      ],
+      "count": 14
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "beat": "ESCALATION",
+   "dur": 1.25,
+   "motion": "still",
+   "transition": "cut",
+   "angle": "top-down",
+   "hands": "one hand stirring with a wooden spoon",
+   "keyframes": [
+    "Same framing: a wooden spoon stirring the dark sauce with garlic and spices in the wooden bowl",
+    "The spoon a quarter turn further, the sauce swirling glossy"
+   ],
+   "cel": {
+    "tween": "hold",
+    "draw_fps": 6,
+    "loop": true,
+    "on": 2,
+    "fx": [
+     {
+      "type": "shimmer",
+      "region": [
+       0.3,
+       0.35,
+       0.7,
+       0.65
+      ],
+      "period": 0.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "beat": "PROMISE",
+   "dur": 1.5,
+   "motion": "push_in",
+   "transition": "cut",
+   "angle": "macro close-up",
+   "hands": "one hand holding a brush",
+   "keyframes": [
+    "Macro: raw pale chicken chunks on the board, a brush starting to paint them with the dark sauce",
+    "The same chicken chunks now fully painted glossy dark brown"
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "cel": {
+    "tween": "cook",
+    "spread": "left",
+    "region": [
+     0.1,
+     0.3,
+     0.9,
+     0.8
+    ],
+    "times": [
+     0.1,
+     1.4
+    ],
+    "on": 2,
+    "fx": [
+     {
+      "type": "shimmer",
+      "region": [
+       0.1,
+       0.3,
+       0.9,
+       0.8
+      ],
+      "period": 0.9
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "beat": "STAKES (fire)",
+   "dur": 1.1,
+   "motion": "still",
+   "transition": "cut",
+   "angle": "wide shot",
+   "hands": "the cook, face visible in three-quarter view, crouching and laying split logs",
+   "keyframes": [
+    "Wide shot of the warung kitchen corner: the cook crouching beside the stove, laying black charcoal into it, the wok waiting on a shelf, warm window light"
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "cel": {
+    "on": 2,
+    "fx": [
+     {
+      "type": "sparkle",
+      "points": [
+       [
+        0.8,
+        0.2
+       ]
+      ],
+      "period": 1.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "beat": "STAKES (jump cut)",
+   "dur": 1.2,
+   "motion": "still",
+   "transition": "cut",
+   "angle": "wide shot",
+   "hands": "the cook, face visible in three-quarter view, adding a log",
+   "keyframes": [
+    "Same wide framing: the stove now full of charcoal, the cook adding the last piece"
+   ],
+   "cel": {
+    "on": 2,
+    "fx": [
+     {
+      "type": "impact",
+      "t": [
+       0.2,
+       0.25
+      ]
+     },
+     {
+      "type": "sparkle",
+      "points": [
+       [
+        0.8,
+        0.2
+       ]
+      ],
+      "period": 1.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "12",
+   "beat": "STAKES (match)",
+   "dur": 1.2,
+   "motion": "still",
+   "transition": "cut",
+   "angle": "medium close-up",
+   "hands": "two hands striking a wooden match",
+   "keyframes": [
+    "Two hands holding a matchbox beside the stove, a match about to strike",
+    "The match flaring with a bright orange flame"
+   ],
+   "cel": {
+    "tween": "hold",
+    "times": [
+     0,
+     0.6
+    ],
+    "on": 2,
+    "fx": [
+     {
+      "type": "impact",
+      "t": [
+       0.58,
+       0.64
+      ]
+     },
+     {
+      "type": "sparkle",
+      "points": [
+       [
+        0.55,
+        0.4
+       ]
+      ],
+      "t": [
+       0.6,
+       1.2
+      ],
+      "period": 0.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "13",
+   "beat": "STAKES (fire catches)",
+   "dur": 0.7,
+   "motion": "push_in",
+   "transition": "cut",
+   "angle": "close-up",
+   "hands": "one hand holding the lit match into the kindling",
+   "keyframes": [
+    "The lit match held to the charcoal in the stove, a bamboo fan beside it, the charcoal catching with glowing orange edges and small flames"
+   ],
+   "cel": {
+    "on": 2,
+    "fx": [
+     {
+      "type": "fire",
+      "region": [
+       0.2,
+       0.45,
+       0.8,
+       0.85
+      ],
+      "fade": [
+       [
+        0,
+        0.3
+       ],
+       [
+        0.4,
+        1.2
+       ]
+      ],
+      "light": 0.12
+     },
+     {
+      "type": "embers",
+      "region": [
+       0.3,
+       0.4,
+       0.7,
+       0.7
+      ],
+      "density": 1.5
+     }
+    ]
+   }
+  },
+  {
+   "id": "14",
+   "beat": "CORE (on the fire)",
+   "dur": 3.3,
+   "motion": "still",
+   "transition": "cut",
+   "angle": "wide shot",
+   "hands": "one hand tipping the wooden bowl",
+   "keyframes": [
+    "Wide: the wok on the stove, the charcoal glowing below, oil shimmering, the warung window behind",
+    "Same wide framing: the dark sauced chicken tipped from the wooden bowl into the wok, a burst of steam",
+    "Same wide framing: the chicken in the wok, steam rising, the charcoal glowing"
+   ],
+   "cel": {
+    "tween": "flow",
+    "times": [
+     0.0,
+     1.2,
+     2.4
+    ],
+    "ease": 0.6,
+    "on": 2,
+    "fx": [
+     {
+      "type": "fire",
+      "region": [
+       0.1,
+       0.65,
+       0.9,
+       0.95
+      ],
+      "light": 0.12
+     },
+     {
+      "type": "embers",
+      "region": [
+       0.2,
+       0.55,
+       0.8,
+       0.8
+      ]
+     },
+     {
+      "type": "steam",
+      "region": [
+       0.3,
+       0.25,
+       0.7,
+       0.5
+      ],
+      "fade": [
+       [
+        1.0,
+        0
+       ],
+       [
+        1.4,
+        1
+       ]
+      ],
+      "density": 1.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "15",
+   "beat": "ESCALATION",
+   "dur": 1.4,
+   "motion": "still",
+   "transition": "cut",
+   "angle": "medium shot",
+   "hands": "one hand stirring with a wooden spatula",
+   "keyframes": [
+    "Medium: the wok and the pot of boiling water side by side over two stoves, a wooden spatula stirring the chicken",
+    "Same framing, the spatula turning the chicken over"
+   ],
+   "cel": {
+    "tween": "hold",
+    "draw_fps": 6,
+    "loop": true,
+    "on": 2,
+    "fx": [
+     {
+      "type": "fire",
+      "region": [
+       0.0,
+       0.75,
+       1.0,
+       1.0
+      ],
+      "light": 0.12
+     },
+     {
+      "type": "sizzle",
+      "region": [
+       0.1,
+       0.35,
+       0.5,
+       0.6
+      ]
+     },
+     {
+      "type": "steam",
+      "region": [
+       0.55,
+       0.15,
+       0.95,
+       0.4
+      ],
+      "density": 1.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "16",
+   "beat": "ESCALATION (jump cut)",
+   "dur": 1.1,
+   "motion": "still",
+   "transition": "cut",
+   "angle": "medium shot",
+   "hands": "one hand dropping noodles",
+   "keyframes": [
+    "Same framing: a hand dropping a bundle of yellow noodles into the boiling pot beside the wok"
+   ],
+   "cel": {
+    "on": 2,
+    "fx": [
+     {
+      "type": "fire",
+      "region": [
+       0.0,
+       0.75,
+       1.0,
+       1.0
+      ],
+      "light": 0.12
+     },
+     {
+      "type": "ripple",
+      "at": [
+       0.75,
+       0.5
+      ],
+      "t": [
+       0.1,
+       1.0
+      ]
+     },
+     {
+      "type": "steam",
+      "region": [
+       0.55,
+       0.15,
+       0.95,
+       0.4
+      ],
+      "density": 1.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "17",
+   "beat": "CORE (macro cut-in)",
+   "dur": 1.7,
+   "motion": "pan_right",
+   "transition": "cut",
+   "angle": "macro close-up",
+   "hands": "one hand holding a wooden spatula",
+   "keyframes": [
+    "Macro of the chicken in the wok, the spatula pushing through a thin dark sauce",
+    "The same macro, the sauce reduced to a thick sticky caramel-brown glaze, shining"
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "cel": {
+    "tween": "cook",
+    "spread": "edges",
+    "region": [
+     0.0,
+     0.25,
+     1.0,
+     0.8
+    ],
+    "times": [
+     0.1,
+     1.6
+    ],
+    "on": 2,
+    "fx": [
+     {
+      "type": "sizzle",
+      "region": [
+       0.0,
+       0.3,
+       1.0,
+       0.75
+      ],
+      "density": 1.0
+     },
+     {
+      "type": "shimmer",
+      "region": [
+       0.0,
+       0.3,
+       1.0,
+       0.75
+      ],
+      "period": 0.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "18",
+   "beat": "CORE (pour)",
+   "dur": 1.0,
+   "motion": "still",
+   "transition": "cut",
+   "angle": "top-down macro",
+   "hands": "one hand tipping a small cup",
+   "keyframes": [
+    "Top-down macro into the bowl: golden chicken oil poured from a small cup into the empty bowl, pooling"
+   ],
+   "cel": {
+    "on": 1,
+    "fx": [
+     {
+      "type": "shimmer",
+      "region": [
+       0.35,
+       0.3,
+       0.65,
+       0.7
+      ],
+      "period": 0.5
+     },
+     {
+      "type": "ripple",
+      "at": [
+       0.5,
+       0.6
+      ],
+      "t": [
+       0.2,
+       1.0
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "19",
+   "beat": "ESCALATION",
+   "dur": 1.0,
+   "motion": "still",
+   "transition": "cut",
+   "angle": "medium close-up",
+   "hands": "one hand holding chopsticks",
+   "keyframes": [
+    "The bowl on the table, hot noodles dropped onto the oil, chopsticks tossing them",
+    "Same framing, the noodles tossed glossy and coated"
+   ],
+   "cel": {
+    "tween": "flow",
+    "ease": 0.6,
+    "on": 2,
+    "fx": [
+     {
+      "type": "steam",
+      "region": [
+       0.3,
+       0.15,
+       0.7,
+       0.45
+      ],
+      "density": 1.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "20",
+   "beat": "DETAIL (jump cut)",
+   "dur": 0.9,
+   "motion": "still",
+   "transition": "cut",
+   "angle": "medium close-up",
+   "hands": "one hand holding a spoon",
+   "keyframes": [
+    "Same framing: a big spoon of the glossy caramel chicken and bok choy now on the noodles in the bowl"
+   ],
+   "cel": {
+    "on": 2,
+    "fx": [
+     {
+      "type": "steam",
+      "region": [
+       0.3,
+       0.15,
+       0.7,
+       0.45
+      ]
+     },
+     {
+      "type": "shimmer",
+      "region": [
+       0.35,
+       0.35,
+       0.65,
+       0.6
+      ],
+      "period": 0.7
+     }
+    ]
+   }
+  },
+  {
+   "id": "21",
+   "beat": "DETAIL (garnish)",
+   "dur": 1.2,
+   "motion": "still",
+   "transition": "cut",
+   "angle": "medium close-up",
+   "hands": "fingers sprinkling",
+   "keyframes": [
+    "Same framing: green onions and fried shallots falling onto the chicken in the bowl, a spoon of sambal laid on the rim"
+   ],
+   "cel": {
+    "on": 2,
+    "fx": [
+     {
+      "type": "splash",
+      "at": [
+       0.5,
+       0.35
+      ],
+      "t": [
+       0.0,
+       1.0
+      ],
+      "color": [
+       120,
+       190,
+       80
+      ],
+      "count": 16
+     },
+     {
+      "type": "splash",
+      "at": [
+       0.55,
+       0.38
+      ],
+      "t": [
+       0.3,
+       1.1
+      ],
+      "color": [
+       215,
+       150,
+       60
+      ],
+      "count": 10
+     }
+    ]
+   }
+  },
+  {
+   "id": "22",
+   "beat": "RESULT (carried)",
+   "dur": 0.7,
+   "motion": "tilt_up",
+   "transition": "whip",
+   "angle": "medium close-up",
+   "hands": "two hands lifting the bowl",
+   "keyframes": [
+    "Same framing: two hands lifting the finished bowl on its saucer up and out of the top of the frame, steam trailing"
+   ],
+   "cel": {
+    "on": 2,
+    "fx": [
+     {
+      "type": "steam",
+      "region": [
+       0.3,
+       0.0,
+       0.7,
+       0.35
+      ],
+      "density": 1.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "23",
+   "beat": "RESULT (lands)",
+   "dur": 2.0,
+   "motion": "still",
+   "transition": "morph",
+   "angle": "45 degree medium shot",
+   "hands": "two hands setting the bowl down",
+   "keyframes": [
+    "Low angle at table level: the bowl on its saucer coming down onto the table by the window",
+    "Same framing: the bowl set down, a hand sliding the iced tea in beside it"
+   ],
+   "cel": {
+    "tween": "flow",
+    "ease": 0.6,
+    "times": [
+     0.0,
+     1.2
+    ],
+    "on": 2,
+    "fx": [
+     {
+      "type": "steam",
+      "region": [
+       0.3,
+       0.2,
+       0.7,
+       0.45
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "24",
+   "beat": "RESULT (move to top-down)",
+   "dur": 1.2,
+   "motion": "pull_out",
+   "transition": "cut",
+   "angle": "45 degree high angle",
+   "hands": "none",
+   "keyframes": [
+    "The finished bowl of chicken noodles on the table, seen from above at 45 degrees, spoon with sambal, iced tea, steam"
+   ],
+   "cel": {
+    "on": 2,
+    "fx": [
+     {
+      "type": "steam",
+      "region": [
+       0.3,
+       0.3,
+       0.7,
+       0.5
+      ]
+     },
+     {
+      "type": "sparkle",
+      "points": [
+       [
+        0.45,
+        0.45
+       ],
+       [
+        0.57,
+        0.5
+       ]
+      ],
+      "period": 0.9
+     }
+    ]
+   }
+  },
+  {
+   "id": "25",
+   "beat": "RESULT (hold)",
+   "dur": 1.5,
+   "motion": "push_in",
+   "transition": "cut",
+   "angle": "45 degree high angle",
+   "hands": "one hand picking up the spoon",
+   "keyframes": [
+    "A hand reaching in and picking up the spoon"
+   ],
+   "cel": {
+    "on": 2,
+    "fx": [
+     {
+      "type": "steam",
+      "region": [
+       0.3,
+       0.3,
+       0.7,
+       0.5
+      ]
+     },
+     {
+      "type": "sparkle",
+      "points": [
+       [
+        0.5,
+        0.47
+       ]
+      ],
+      "period": 0.8
+     }
+    ]
+   },
+   "same_as_prev": true
+  },
+  {
+   "id": "26",
+   "beat": "PAYOFF (character)",
+   "dur": 1.6,
+   "motion": "push_in",
+   "transition": "cut",
+   "angle": "eye level medium close-up",
+   "hands": "the cook, face visible, holding the bowl and chopsticks",
+   "keyframes": [
+    "The cook sitting at the table in the warung with the bowl, lifting a long pull of glossy noodles with chopsticks, steam rising",
+    "The cook looking straight at the camera over the noodles, a cheerful wink and a small smile"
+   ],
+   "focus": [
+    0.5,
+    0.38
+   ],
+   "cel": {
+    "tween": "hold",
+    "times": [
+     0,
+     0.8
+    ],
+    "on": 2,
+    "fx": [
+     {
+      "type": "steam",
+      "region": [
+       0.35,
+       0.35,
+       0.65,
+       0.6
+      ],
+      "density": 1.3
+     },
+     {
+      "type": "sparkle",
+      "points": [
+       [
+        0.62,
+        0.3
+       ]
+      ],
+      "t": [
+       0.8,
+       1.6
+      ],
+      "period": 0.5
+     }
+    ]
+   }
+  }
+ ],
+ "refs": [
+  {
+   "file": "ref/character.png",
+   "what": "character image",
+   "for": "the cook"
+  },
+  {
+   "file": "frames/24a.jpg",
+   "what": "finished dish image",
+   "for": "24a"
+  }
+ ]
+}
