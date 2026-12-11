@@ -105,6 +105,7 @@ simpan di preset salinan pribadinya (bukan di repo publik).
 - Di file yang masuk repo publik, sebut gayanya `painted-anime`/anime lukis tangan, bukan nama studio.
 
 ## File
+- `README.md`: konsep dan cara kerja lengkap (untuk manusia).
 - `preset.json`: tampilan dan bahasa kamera rumah (dikunci).
 - `scripts/smooth_video.py`: gambar → plan + storyboard → MP4 + timeline (+ `.jsx` dengan `--ae`).
 - `scripts/sound.py`: efek suara per cue + suara transisi + musik orisinal → MP4 final + stem.

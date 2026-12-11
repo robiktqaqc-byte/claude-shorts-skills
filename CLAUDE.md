@@ -26,3 +26,4 @@ Public MIT repo of Claude Code skills for vertical shorts. People install them b
 - For a change that touches more than one skill or file: explore, plan, and get approval before editing.
 - Check your work before reporting it (`/check`, plus `--help` on any script you touched).
 - When Claude gets something wrong in this repo, add one short rule to this file so it does not happen again. Keep this file short.
+- Video from images: cinematography is required (a camera move per shot, a focus point, motivated transitions); a flat slideshow is a failure. Ask whether the user wants image prompts or only the edit before building.
