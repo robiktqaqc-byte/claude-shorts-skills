@@ -49,7 +49,8 @@ JSX = r"""// Built by anime-smooth-video (ae_export.py). After Effects: File > S
     function importFile(path) {
         // the absolute path first, then the same file name next to this script or in its frames/ folder
         var name = path.split("/").pop();
-        var tries = [path, here.fsName + "/" + name, here.fsName + "/frames/" + name];
+        var tries = [path, here.fsName + "/" + path, here.fsName + "/" + name, here.fsName + "/frames/" + name,
+                     here.fsName + "/audio/" + name];
         var f = null;
         for (var t = 0; t < tries.length; t++) {
             var c = new File(tries[t]);
