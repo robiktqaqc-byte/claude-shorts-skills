@@ -182,6 +182,8 @@ def main():
     ap.add_argument("--no-foley", action="store_true", help="no sound (or keep an existing audio/mix.wav)")
     ap.add_argument("--no-ae", action="store_true", help="do not write the After Effects script")
     ap.add_argument("--crf", type=int, default=18, help="H.264 quality (lower = better, bigger)")
+    ap.add_argument("--no-light", action="store_true",
+                    help="do not write the light copy out/<name>_fb.mp4 (same size and fps, ~40 %% of the bytes)")
     args = ap.parse_args()
 
     sheet_path = Path(args.shotsheet).resolve()
@@ -223,6 +225,19 @@ def main():
     if not args.no_ae:
         subprocess.run([sys.executable, str(HERE / "ae_export.py"), str(edit_path), "--project", str(project),
                         "--out", str(out.with_name(out.stem + "_ae.jsx"))], check=True)
+    if not args.no_light:
+        # The copy to send and upload: Facebook/Instagram re-encode every upload, so the full file looks no better
+        # there and only downloads slower. Same size, fps, sound and watermark.
+        ffmpeg = shutil.which("ffmpeg")
+        if ffmpeg:
+            light = out.with_name(out.stem + "_fb.mp4")
+            subprocess.run([ffmpeg, "-loglevel", "error", "-y", "-i", str(out), "-c:v", "libx264", "-preset", "slow",
+                            "-tune", "animation", "-crf", "23", "-maxrate", "5M", "-bufsize", "10M",
+                            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart",
+                            str(light)], check=True)
+            print(f"light copy: {light} ({light.stat().st_size / 1e6:.1f} MB)")
+        else:
+            print("ffmpeg not found: no light copy")
     print("done:", out)
 
 

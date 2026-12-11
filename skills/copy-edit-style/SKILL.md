@@ -112,7 +112,7 @@ Every video gets **smooth motion, cooking SFX, a Remotion edit and an After Effe
      fades, whips with motion blur, grade, vignette, watermark text layer, markers, audio with stems).
    `--placeholders` renders a timing test before the images exist.
 3. **QA:** `cut_map.py out/<project>.mp4` and compare the cut times with the template; look at frames at every
-   whip and dissolve (no black or empty frame anywhere). Send the MP4; send the `.jsx` with `frames/`, `cels/` and `audio/` zipped for After Effects.
+   whip and dissolve (no black or empty frame anywhere). Send the light copy `out/<project>_fb.mp4` (written by `render.py`: same size, fps and sound, ~15 MB instead of ~40 MB; Facebook re-encodes uploads anyway) and keep the full MP4 as the master; send the `.jsx` with `frames/`, `cels/` and `audio/` zipped for After Effects.
 
 ## Files
 - `references/character.jpg`: the user's fixed cook (reference for Gemini).
