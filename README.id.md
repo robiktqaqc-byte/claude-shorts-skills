@@ -2,7 +2,7 @@
 
 [English](README.md) · **Bahasa Indonesia**
 
-Empat *skill* [Claude Code](https://claude.com/claude-code) untuk bikin video pendek vertikal (YouTube Shorts, TikTok, Reels) langsung di PC sendiri:
+Lima *skill* [Claude Code](https://claude.com/claude-code) untuk bikin video pendek vertikal (YouTube Shorts, TikTok, Reels) langsung di PC sendiri:
 
 | Skill | Gunanya |
 |---|---|
@@ -10,6 +10,7 @@ Empat *skill* [Claude Code](https://claude.com/claude-code) untuk bikin video pe
 | [`captions`](skills/captions) | Caption yang pas dengan suara narasi, sebagai klip green screen terpisah untuk After Effects / CapCut. |
 | [`minecraft-shorts`](skills/minecraft-shorts) | Naskah short Minecraft (Inggris & Indonesia) dengan formula "Apa jadinya kalau...?" dan "cara kamu menemukan X". |
 | [`minecraft-story`](skills/minecraft-story) | Video cerita Minecraft 2:15 "In this world / In this town", dibangun lewat kode dan beberapa agent sekaligus. |
+| [`video-maker`](skills/video-maker) | Alat pembuat video dengan dua mode. Bedah video referensi dari link atau file (cut, tempo, 3 detik pertama, timeline per 0,5 detik, beat map, analisis hook dan retensi, kartu formula, dan variasi), lalu buat video baru dari formulanya: lembar 13 shot, prompt gambar Gemini per frame siap salin, dan script yang menggerakkan gambar jadi MP4 vertikal dengan zoom, geser, dan morph. Sudah termasuk formula montase proses gaya anime tanpa kata. |
 
 Repo ini juga berisi [**engine Minecraft**](engines/minecraft) yang dipakai video-video Minecraft itu (renderer three.js di Remotion). Engine-nya **tanpa tekstur Minecraft**: kamu ekstrak sendiri dari Minecraft Java milikmu (`python -I tools/mc_extract.py --jar <file .jar>`), dan teksturnya tetap di PC-mu. Cara pakainya ada di [README engine](engines/minecraft/README.md).
 
