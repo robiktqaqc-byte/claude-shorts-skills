@@ -1,0 +1,85 @@
+{
+  "name": "painted-anime",
+  "about": "The house look for every video. Change a value here only when the user wants the look itself to change; for one video, use the command-line flags or the plan.",
+  "size": "1080x1920",
+  "fps": 30,
+  "timing": {
+    "seconds_per_image": 0.5,
+    "hook_seconds": 0.65,
+    "before_payoff_seconds": 0.75,
+    "payoff_seconds": 1.4,
+    "hold": 0.3
+  },
+  "transitions": {
+    "morph_max_jump": 0.06,
+    "hook_cuts_until": 3.0,
+    "cycle": [
+      "cut",
+      "dissolve",
+      "zoom",
+      "cut",
+      "dissolve"
+    ],
+    "before_payoff": "flash",
+    "after_pan": "whip",
+    "whip_seconds": 0.2,
+    "zoom_seconds": 0.28,
+    "flash_seconds": 0.22,
+    "dissolve_light": 0.12
+  },
+  "camera": {
+    "hook_move": "pull_out",
+    "payoff_move": "crash_in",
+    "long_shot_moves": [
+      "push_in",
+      "push_pan"
+    ],
+    "cycle": [
+      "push_in",
+      "pan_right",
+      "tilt_down",
+      "push_pan",
+      "pan_left",
+      "orbit",
+      "tilt_up",
+      "push_in"
+    ],
+    "max_zoom": 1.32,
+    "punch_on_cut": 0.05,
+    "handheld_px": 3.0,
+    "handheld_roll_deg": 0.2,
+    "depth_of_field": 0.65,
+    "dof_blur_px": 7
+  },
+  "grade": {
+    "saturation": 1.08,
+    "warmth": 0.04,
+    "lift_shadows": 0.03,
+    "glow": 0.18,
+    "glow_radius": 18,
+    "vignette": 0.35,
+    "grain": 5
+  },
+  "audio": {
+    "fade_in": 0.4,
+    "fade_out": 1.2,
+    "loudness_lufs": -14
+  },
+  "handle": {
+    "text": "",
+    "about": "account name drawn on every video, e.g. @yourname (empty = none); --handle overrides",
+    "x": 60,
+    "y": 270,
+    "size": 38,
+    "opacity": 0.85
+  },
+  "delivery": {
+    "about": "upload copy: same resolution and frame rate, only smaller (compress.py)",
+    "crf": 23,
+    "maxrate_kbps": 4500,
+    "bufsize_kbps": 9000,
+    "x264_preset": "slow",
+    "audio_kbps": 160,
+    "hevc_crf": 26
+  }
+}
