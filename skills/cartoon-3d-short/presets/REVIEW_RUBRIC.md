@@ -1,6 +1,6 @@
-# Review rubric (cartoon 3D shorts, Minecraft mode first)
+# Review rubric (cartoon 3D shorts)
 
-The rubric the Mob Farm hook was judged on (r3-r11, 2026-11-13). Use it for every review of a draft clip.
+The rubric first tuned on an 11-round review loop (r3-r11, 2026-11-13). Use it for every review of a draft clip.
 
 ## Reviewer setup
 - **Reviewer:** one fresh `general-purpose` reviewer with model `fable`. It has never seen earlier versions and
@@ -22,7 +22,7 @@ The rubric the Mob Farm hook was judged on (r3-r11, 2026-11-13). Use it for ever
 | # | Category | 10 means |
 |---|----------|----------|
 | 1 | Camera | Fast but smooth, with an expoOut or backOut feel. No jerks, no pops and no sweep through a wall. Hard cuts only where intended. Never static. |
-| 2 | Mobs alive | Every mob idles, walks with sway, reacts to the hero and is staggered (never in sync). Spawns land on their words. |
+| 2 | Cast alive | Every background character idles, reacts to the hero and is staggered (never in sync). Entrances land on their words. |
 | 3 | Hero acting | Lively and never frozen. Anticipation and overshoot on every move. Expressions read at Shorts size. The face is never covered by a tool or prop. |
 | 4 | Word-sync | Each word's picture shows what is said at that moment. Impacts land on their word (±2 frames). No spoilers. |
 | 5 | Framing & safe zone | No character cut by the frame (except a deliberate close-up). Heads clear of the Shorts UI: top 8 %, right 16 %, bottom 25 %, left 4 %. Nothing hides behind the set. |
@@ -46,8 +46,8 @@ The rubric the Mob Farm hook was judged on (r3-r11, 2026-11-13). Use it for ever
   - who scores: one fable reviewer, using this rubric;
   - what gets fixed: categories below 8.5 get fixed once, from the reviewer's ranked fixes;
   - after that: show the user the table and the clip, with **no re-review loop**.
-- **Why one round:** the plans start from the presets (expressions/, acting_presets.json, mob_presets.json,
-  camera_recipes.json), which already carry the fixes from the Mob Farm loop. The 11-round loop scored 8.03 at r8,
+- **Why one round:** the plans start from the expression presets, which already carry the fixes from the first
+  loop. The 11-round loop scored 8.03 at r8,
   7.6 at r10 and 8.49 at r11, so more rounds cost a lot and gave little.
 - **The full loop** (a fresh reviewer each round until it passes) runs only when the user asks for it.
 - **Lessons:** when a round finds a fix that would help any short, fold it back into the presets and their `notes`,

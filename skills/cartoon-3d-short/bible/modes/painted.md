@@ -6,7 +6,7 @@ description: Painted look (templates rail, bridge, palace): ink, lens, bloom, gr
 # Mode: painted (rail / bridge / palace)
 
 Black ink lines on a hand-painted 3D world, lit 2D cards with their own plum ink. This is the original look.
-Other modes: `pbr.md` (court, diorama), `minecraft.md` (voxel).
+Other mode: `pbr.md` (court, diorama).
 
 ## Composer order
 `ink → lens pre → lens main → bloom → NEUTRAL tone map → grade` (MSAA 4). Every pixel parameter scales with output height / 1920.

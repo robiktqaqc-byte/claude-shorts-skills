@@ -29,23 +29,6 @@ jobs:
             echo "Found a hardcoded personal path"; exit 1
           fi
 
-  typecheck:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: engines/minecraft
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "24"
-          cache: npm
-          cache-dependency-path: engines/minecraft/package-lock.json
-      - name: Install (no install scripts)
-        run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: TypeScript typecheck (engine + director)
-        run: npm run typecheck
-
   links:
     runs-on: ubuntu-latest
     steps:
@@ -62,5 +45,4 @@ jobs:
             './README.md'
             './README.id.md'
             './CONTRIBUTING.md'
-            './engines/minecraft/README.md'
             './skills/*/README.md'

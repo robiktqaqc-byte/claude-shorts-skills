@@ -4,7 +4,7 @@
 
 [![check](https://github.com/fahniazz/claude-shorts-skills/actions/workflows/check.yml/badge.svg)](https://github.com/fahniazz/claude-shorts-skills/actions/workflows/check.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/fahniazz/claude-shorts-skills?style=social)](https://github.com/fahniazz/claude-shorts-skills/stargazers)
 
-Four [Claude Code](https://claude.com/claude-code) skills for making vertical short videos (YouTube Shorts, TikTok, Reels) on your own PC: animated 3D story shorts, word-synced captions, Minecraft short scripts, and code-driven Minecraft story videos. The repo also includes the [Minecraft render engine](engines/minecraft) those videos use. No AI video generator: the picture is rendered with three.js inside [Remotion](https://www.remotion.dev/).
+[Claude Code](https://claude.com/claude-code) skills for making vertical short videos (YouTube Shorts, TikTok, Reels): animated 3D story shorts, 3D educational reels with two original looks, and word-synced captions. No AI video generator: the picture is rendered with three.js inside [Remotion](https://www.remotion.dev/).
 
 ## Made with these skills
 
@@ -14,50 +14,23 @@ Four [Claude Code](https://claude.com/claude-code) skills for making vertical sh
   <a href="https://www.youtube.com/shorts/JcwlOpPGPBg"><img src="docs/demo/saved-by-the-stink.gif" width="190" alt="Saved by the Stink"></a>
   <a href="https://www.youtube.com/shorts/D0rqckAfzV8"><img src="docs/demo/invented-lighthouse.gif" width="190" alt="How You Invented the Lighthouse"></a>
 </p>
-<p align="center">
-  <a href="https://www.youtube.com/shorts/ZavYvrUcA8Q"><img src="docs/demo/mc-upgrade-rumah.gif" width="190" alt="Upgrade Rumah Minecraft Sampai Kebablasan (1.8M views)"></a>
-  <a href="https://www.youtube.com/shorts/XpcNSQ6TjC8"><img src="docs/demo/mc-jatuh-1000-block.gif" width="190" alt="JATUH 1000 Block di minecraft TANPA WATER BUCKET (1.1M views)"></a>
-  <a href="https://www.youtube.com/shorts/eViAtHJ07Bk"><img src="docs/demo/mc-babies-are-mined.gif" width="190" alt="In This Town, Babies Are Mined, Not Born (298K views)"></a>
-  <a href="https://www.youtube.com/shorts/d7sj_vHCgCc"><img src="docs/demo/mc-menghentikan-petir.gif" width="190" alt="Cara Menghentikan Petir di minecraft (145K views)"></a>
-</p>
-<p align="center"><i>Top row: cartoon 3D shorts. Bottom row: Minecraft shorts. Click a clip to watch the full short on YouTube.</i></p>
+<p align="center"><i>Cartoon 3D shorts. Click a clip to watch the full short on YouTube.</i></p>
 
 Every frame is rendered on a home PC with three.js inside Remotion; no AI video generator, no stock footage.
-
-### Most viewed
-
-| Views | Short | Channel |
-|---:|---|---|
-| **1.8M** | [Upgrade Rumah Minecraft Sampai Kebablasan](https://www.youtube.com/shorts/ZavYvrUcA8Q) | iFanz (Indonesian) |
-| **1.1M** | [JATUH 1000 Block di minecraft TANPA WATER BUCKET](https://www.youtube.com/shorts/XpcNSQ6TjC8) | iFanz (Indonesian) |
-| **708K** | [Bagaimana Kamu Menemukan Mob Farm di Minecraft](https://www.youtube.com/shorts/8Be9LLauxv8) | iFanz (Indonesian) |
-| **298K** | [In This Town, Babies Are Mined, Not Born](https://www.youtube.com/shorts/eViAtHJ07Bk) | RubyBlocked (English) |
-| **145K** | [Cara Menghentikan Petir di minecraft](https://www.youtube.com/shorts/d7sj_vHCgCc) | iFanz (Indonesian) |
-
-<sub>YouTube view counts on 3 December 2026.</sub>
 
 ### More videos made with these skills
 
 | Channel | Videos |
 |---|---|
 | [UntoldAnimation](https://www.youtube.com/@UntoldAnimationYT) (English, `cartoon-3d-short`) | [Why Perfect Escape Tunnels Collapse](https://www.youtube.com/shorts/WZYyPAWdEp4) · [The Ships That Climbed a Hill](https://www.youtube.com/shorts/Gdv81sMPrAI) · [The Plumber Who Held the Door for the Mona Lisa Thief](https://www.youtube.com/shorts/pZ3_YFUlHmw) · [Stopped by Thin Air](https://www.youtube.com/shorts/dZ-4eEUPRvQ) · [The Thief Who Died On Time](https://www.youtube.com/shorts/RD29XwYLITE) · [The Thief Who Cried Wolf](https://www.youtube.com/shorts/xkngcssRhjw) |
-| [RubyBlocked](https://www.youtube.com/@RubyBlocked) (English, Minecraft) | [In This Town, Babies Are Mined, Not Born](https://www.youtube.com/shorts/eViAtHJ07Bk) · [In This Town, Forgotten Blocks Vanish](https://www.youtube.com/shorts/eRC9rXeqTPQ) (`minecraft-story`) · [How You Invented the Cobblestone Generator](https://www.youtube.com/shorts/pE9Wfs5ZrcA) · [How You Invented the Mob Farm](https://www.youtube.com/shorts/CXSxaww4vPU) |
-| [iFanz](https://www.youtube.com/@iFanzYT) (Indonesian, Minecraft) | [Upgrade Rumah Minecraft Sampai Kebablasan](https://www.youtube.com/shorts/ZavYvrUcA8Q) · [JATUH 1000 Block di minecraft TANPA WATER BUCKET](https://www.youtube.com/shorts/XpcNSQ6TjC8) · [Bagaimana Kamu Menemukan Mob Farm di Minecraft](https://www.youtube.com/shorts/8Be9LLauxv8) · [Cara Menghentikan Petir di minecraft](https://www.youtube.com/shorts/d7sj_vHCgCc) |
 
 ## The skills
 
 | Skill | What it does |
 |---|---|
-| [`cartoon-3d-short`](skills/cartoon-3d-short) | 55-70 s vertical cartoon story shorts: 2D characters in a 3D world. Script formulas, voice-over, shot plan, camera, acting presets, sound mix, QA review agents and the final render. Looks: painted, PBR, paper diorama, Minecraft voxel. |
+| [`cartoon-3d-short`](skills/cartoon-3d-short) | 55-70 s vertical cartoon story shorts: 2D characters in a 3D world. Script formulas, voice-over, shot plan, camera, acting presets, sound mix, QA review agents and the final render. Looks: painted, PBR, paper diorama. |
+| [`edu-reels-3d`](skills/edu-reels-3d) | 20-60 s 3D educational reels (1080x1920, 30 fps) with two original looks: `preset_explorer_world` (clean stylized explainer) and `preset_shinobi_world` (anime-style cel shading, energy flows). Smooth frame-based camera, one focus per beat, labels inside the safe zone. |
 | [`captions`](skills/captions) | Word-synced captions as a separate green-screen (and optional ProRes 4444 alpha) clip for After Effects, timed to the narration and kept clear of the Shorts UI. |
-| [`minecraft-shorts`](skills/minecraft-shorts) | Minecraft short scripts in English and Indonesian with two formulas ("What happens if...?" and the "how you built X" evolution ladder), an in-game test list and a Replay Mod shot list. |
-| [`minecraft-story`](skills/minecraft-story) | 2:15 "In this world / In this town" Minecraft story videos, built code-first: formula analysis, script and originality check, then one of two render paths. Default path (R): the whole video renders in Remotion with the [Minecraft engine](engines/minecraft), so no game runs: VO lock, a one-world shotlist, parallel build agents, per-section keying with a numeric staging gate, review, sound, 2K 60 fps. Optional path (P1): takes in the game over RCON + Scarpet, recorded with ReplayMod, with per-agent file ownership enforced by a `PreToolUse` hook. Docs are in Indonesian. |
-
-## Minecraft engine
-
-[`engines/minecraft`](engines/minecraft) is the voxel renderer behind the Minecraft videos above: blocks, mobs, 70+ acting moves, cameras, water/lava, particles and the post look, drawn with three.js in Remotion. It comes with a set validator/stager, a numeric keying gate and a small demo.
-
-**It ships without any Minecraft textures.** You extract them from your own copy of Minecraft Java Edition (`python -I tools/mc_extract.py --jar <your .jar>`), and they stay on your PC. Quick start and requirements are in [its README](engines/minecraft/README.md).
 
 ## Install
 
@@ -68,13 +41,12 @@ Step-by-step guide for beginners (Windows): [README.id.md](README.id.md) (Indone
    ```bash
    cp -r skills/* ~/.claude/skills/
    ```
-   For `minecraft-story`, also install its sub-agents with `node ~/.claude/skills/minecraft-story/scripts/install.mjs` and start a new Claude Code session.
 3. Install the tools the video skills use: Node 20+, [Remotion](https://www.remotion.dev/) with `@remotion/three`, Python 3 and ffmpeg.
 4. In Claude Code, ask for example: *"Use the cartoon short skill and make a short about the first elevator brake."*
 
 ### macOS
 
-> Tested on macOS (Apple Silicon / M1 Pro, arm64) across `cartoon-3d-short`, `captions`, `minecraft-story` and `engines/minecraft`. Linux is not tested yet — reports welcome in [issue #5](https://github.com/fahniazz/claude-shorts-skills/issues/5).
+> Tested on macOS (Apple Silicon / M1 Pro, arm64) across `cartoon-3d-short` and `captions`. Linux is not tested yet — reports welcome in [issue #5](https://github.com/fahniazz/claude-shorts-skills/issues/5).
 
 In Terminal:
 
@@ -90,7 +62,6 @@ curl -fsSL https://claude.ai/install.sh | bash
 # 3. + 4. Get the skills and copy them into Claude's folder
 git clone https://github.com/fahniazz/claude-shorts-skills
 mkdir -p ~/.claude/skills && cp -r claude-shorts-skills/skills/* ~/.claude/skills/
-node ~/.claude/skills/minecraft-story/scripts/install.mjs   # only for minecraft-story
 
 # 5. A Remotion project to render in
 npx create-video@latest

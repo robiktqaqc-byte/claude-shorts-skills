@@ -1,5 +1,5 @@
 {
-  "note": "one layer set per emotion; `layers.face.v3` equals toon.ts EXPR_FACES[expr] (test: minecraft-presets.test.ts)",
+  "note": "one layer set per emotion; `layers.face.v3` equals toon.ts EXPR_FACES[expr]",
   "emotions": {
     "determined": "working, committing to a risky move (digging, before a jump)",
     "fear": "looking at a danger before acting (on the rim, looking down into the pit)",
