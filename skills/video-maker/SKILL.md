@@ -19,7 +19,7 @@ video model, so it cannot invent motion; get the most from the user's subscripti
 - **Flipbook shots (no video credits):** a few drawings of the same moment played like hand-drawn anime.
 - **Stills only:** zoom, pan, dissolve, steam, sizzle and handheld drift. On their own they read as a slideshow, so
   use this only for the shots that get neither a clip nor a flipbook.
-Sound and music are not in scope yet (`assemble.py --audio` can mux a finished track).
+Sound, backing music and the final look come from `finish.py` (generated here, nothing to license).
 
 Saved formulas (read the one that fits before mode B):
 - `references/formula-anime-process-montage.md`: 10-15 s wordless anime-style process montage (materials, steps,
@@ -119,7 +119,16 @@ Setup: ffmpeg on PATH; `pip install yt-dlp faster-whisper pillow`. Scripts are i
    ```
    python <S>/assemble.py <project>/shotsheet.json --out <project>/out/<slug>.mp4
    ```
-9. **QA with mode A** on our own render, and compare with the formula's target numbers:
+9. **Finish: sound, backing track, look.**
+   ```
+   python <S>/finish.py <project>/out/<slug>.mp4 <project>/shotsheet.json --out <project>/out/<slug>_final.mp4
+   ```
+   Sound effects follow the shot sheet (whoosh on whip/zoom, shimmer on flash, sizzle, hits on `shake` shots,
+   pour, rustle, egg crack, riser + chime on the PAYOFF), plus a relaxed lo-fi track (`--bpm`, `--seed`,
+   `--music-db`; `--music <file>` for the user's own track) and a warm grade with soft glow, vignette and grain
+   (`--no-grade` to skip). Loudness about -14 LUFS. Stems `sfx.wav`, `music.wav` and `mix.wav` are saved next to
+   it for After Effects, Premiere or CapCut.
+10. **QA with mode A** on our own render, and compare with the formula's target numbers:
    ```
    python <S>/reverse_short.py <project>/out/<slug>.mp4 --no-whisper --out <project>/qa
    ```
@@ -129,6 +138,7 @@ Setup: ffmpeg on PATH; `pip install yt-dlp faster-whisper pillow`. Scripts are i
 ## Files
 - `scripts/reverse_short.py`: mode A measuring (download, cuts, words, stills, timeline, `measure.md`).
 - `scripts/build_prompts.py`: shot sheet -> formula check + `PROMPTS.md`.
+- `scripts/finish.py`: sound effects + lo-fi backing track + warm grade -> final MP4 and stems.
 - `scripts/assemble.py`: clips and/or keyframes -> MP4 (`--placeholders` to test timing, `--audio` to add a track).
 - `references/breakdown-template.md`: the breakdown sections for mode A.
 - `references/formula-*.md`: saved formulas.
