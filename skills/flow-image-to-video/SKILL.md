@@ -89,8 +89,31 @@ memilih model atau durasi, jadi untuk hemat selalu arahkan ke Flow.
 
 Jangan pernah mengubah dua hal sekaligus: kalau berhasil, kita tidak tahu yang mana yang memperbaiki.
 
-## 6. Setelah klip jadi (gratis, di sini)
-- Potong ke durasi tepat: `ffmpeg -i in.mp4 -t 3 -c:v libx264 -c:a aac out.mp4`
+## 6. Bedah klip yang jadi sebelum dipakai (gratis, di sini)
+Klip dari Flow sering bagus di awal lalu rusak di akhir. Lihat dulu, jangan langsung dipakai utuh:
+
+```
+ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of compact in.mp4
+ffmpeg -v error -y -i in.mp4 -vf "fps=2,scale=270:-2,tile=8x2" -frames:v 1 sheet.jpg
+ffmpeg -hide_banner -i in.mp4 -af ebur128 -f null - 2>&1 | grep -E "^\s+I:" | tail -1
+```
+
+Periksa di `sheet.jpg`: gaya tetap, subjek tidak meleleh, objek tidak hilang atau melayang, aksi tidak berulang.
+Laporkan ke user per detik (mis. "0-4 dtk bagus, 5 dtk sumpit keluar frame, 7 dtk mi melayang lalu hilang") dan
+ambil potongan terbaik. Pelajaran dari klip nyata (cat air, 8 dtk, 9:16, 2026-12):
+- **Detik 0-4 paling stabil**; setelah ~5 dtk model mulai mengarang (objek keluar frame, mi melayang tanpa
+  sumpit lalu lenyap). Untuk klip 3 detik, ambil dari awal. Kalau Flow hanya memberi 8 dtk, tetap potong.
+- Gerakan "lift" diulang model (angkat, turun, angkat). Untuk loop Reels itu justru berguna.
+- **Suara Flow pelan** (sekitar -26 LUFS). Naikkan ke standar Reels -14 LUFS saat memotong:
+
+```
+ffmpeg -i in.mp4 -t 3 -af "loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=out:st=2.7:d=0.3" -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k out.mp4
+```
+
+Kalau bagian rusaknya muncul sebelum durasi yang dibutuhkan, jangan generate ulang dengan prompt yang sama:
+pakai tabel di langkah 5 (biasanya: kurangi aksi, "static camera").
+
+## 7. Setelah klip bersih
 - Gabung beberapa klip jadi satu Reels: skill `anime-smooth-video` (transisi sinematik) atau `video-maker`
   (`assemble.py`, `finish.py` untuk suara dan musik).
 - Teks yang ikut suara: skill `captions`.
