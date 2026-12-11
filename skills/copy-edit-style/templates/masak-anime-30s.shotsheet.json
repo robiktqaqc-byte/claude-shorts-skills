@@ -2,7 +2,7 @@
  "title": "Template: anime cooking Reel, 30 s, cut for cut (example filled with chicken noodles in a warung)",
  "size": "1080x1920",
  "fps": 30,
- "note": "Template 'masak-anime-30s' (references/template-masak-anime-30s.md). Keep every id, dur, angle, motion and transition; rewrite keyframes, hands, continuity, style.palette/light and promise/payoff for the new dish, from the user's one image. The user's image goes in frames/24a (the hero hold). 'the cook' is the user's fixed character (always the cook in every project; description in continuity). Attach a still of the character as ref/character.png (a frame of their character clip). Assemble with --calm, finish with --no-music.",
+ "note": "Template 'masak-anime-30s' (references/template-masak-anime-30s.md). Keep every id, dur, angle, motion and transition; rewrite keyframes, hands, continuity, style.palette/light and promise/payoff for the new dish, from the user's one image. The user's image goes in frames/24a (the hero hold). 'the cook' is the user's fixed character (always the cook in every project; description in continuity). Its reference image ships with the skill: copy references/character.jpg to ref/character.jpg. Assemble with --calm, finish with --no-music.",
  "targets": {
   "shots": [
    24,
@@ -1050,7 +1050,7 @@
  ],
  "refs": [
   {
-   "file": "ref/character.png",
+   "file": "ref/character.jpg",
    "what": "character image",
    "for": "the cook"
   },

@@ -11,9 +11,9 @@ Di setiap project, yang memasak selalu karakter pengguna. Deskripsinya (dipakai 
 > Tangannya cokelat muda, lengan jaket digulung sampai lengan bawah.
 
 Gaya karakternya sama dengan template (anime lukis cat air yang hangat). Gerak khasnya: **mengedip ke kamera**
-dengan senyum kecil, dipakai di shot 26. Gambar acuannya `ref/character.png`: satu frame dari klip karakter
-pengguna, wajah menghadap kamera dan mata terbuka. Kalau project belum punya file itu, minta klip atau gambar
-karakternya sekali.
+dengan senyum kecil, dipakai di shot 26. Gambar acuannya ikut tersimpan di skill:
+[`character.jpg`](character.jpg) (wajah menghadap kamera, mata terbuka). Claude menyalinnya ke
+`<project>/ref/character.jpg`, dan pengguna melampirkannya di Gemini. Tidak perlu meminta klip lagi.
 
 ## Project baru: alurnya
 1. Pengguna memberi **1 gambar**: hidangan jadi (menu + gaya + tempat). Kokinya selalu karakter di atas.

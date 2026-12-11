@@ -23,9 +23,8 @@ No reference needed: the concept, style and edit are saved in `references/templa
 noodles in a warung).
 1. Read the image: dish, visible ingredients, serving bowl/plate, table and place, light, palette. Copy it to
    `<project>/frames/24a.<ext>` (the hero hold). The cook is ALWAYS the user's fixed character, already
-   described in the template's `the cook` line (see the template doc): keep it word for word. Its reference is
-   `<project>/ref/character.png`, a frame of their character clip (face to camera, eyes open); if the project has
-   none, ask for the clip or image once. Another character only if the user asks.
+   described in the template's `the cook` line (see the template doc): keep it word for word. Its reference image ships
+   with the skill: copy `references/character.jpg` to `<project>/ref/character.jpg` (never ask for it again). Another character only if the user asks.
 2. Copy the template sheet to `<project>/shotsheet.json`. Keep every `id`, `dur`, `angle`, `motion`,
    `transition`; rewrite `keyframes`, `hands`, `continuity`, `style.light`/`palette`, `promise`, `payoff` with this
    dish's real steps, one per role in the template table. Set every prop and the place from the image, so the
@@ -95,6 +94,7 @@ anime-cel-motion and video-maker as usual (`cel_render.py --regions`, `cel_rende
 the reference card. Send the MP4 and the timeline.
 
 ## Files
+- `references/character.jpg`: the user's fixed cook (reference for Gemini).
 - `references/template-masak-anime-30s.md`: the saved concept, edit rules and the role of each of the 26 shots.
 - `templates/masak-anime-30s.shotsheet.json`: the template sheet (worked example), cel effects included.
 - `scripts/cut_map.py`: hard cuts, jump cuts, motion runs + strips, per shot (`cut_map.md`, `cut_map.json`).
