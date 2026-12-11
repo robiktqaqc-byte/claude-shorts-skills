@@ -56,6 +56,7 @@ Every frame is rendered on a home PC with three.js inside Remotion; no AI video 
 | [`video-maker`](skills/video-maker) | A video-making tool in two modes. Break down a reference short from a link or file (cuts, pace, first 3 seconds, a 0.5 s timeline, beat map, hook and retention analysis, a reusable formula card and variants), then make a new video from the formula: a 13-shot sheet, copy-paste Gemini image prompts per keyframe, and a script that animates the stills into a vertical MP4 with zooms, pans and morph dissolves. Ships with a wordless anime-style process-montage formula. |
 | [`anime-cel-motion`](skills/anime-cel-motion) | Animates Gemini or Flow still images the way an anime compositing desk does, with no AI video generator: optical-flow in-betweens between key drawings, a "cook" change that spreads from one drawing to the next (browning, charring, sauce), cut-out props on flat green moved on eased paths with smear and contact shadow, and procedural toon fire, flowing water, ripples, steam, smoke, embers, oil sizzle, drips, splashes, heat haze, gloss, sparkles, speed lines and impact frames, on twos. Renders one clip per shot for `video-maker`, which adds the camera, transitions, sound and music. Ships with a 24-shot example sheet. |
 | [`flow-image-to-video`](skills/flow-image-to-video) | One image becomes a 3-8 s AI clip in Google Flow (Veo / Omni) on the first try: Claude reads the image, crops it to 9:16 or 16:9 around the subject (`prep_frame.py`), writes one copy-paste prompt (locked style, one action, one camera move, audio, a no-list), gives the cheapest Flow settings, and fixes a failed clip by changing one thing. Docs are in Indonesian. |
+| [`copy-edit-style`](skills/copy-edit-style) | Anime cooking Reels from one image with a saved 30 s template (26 shots, cut times, jump cuts, locked camera, foley only): you give the finished dish and your character, Claude writes one Gemini message for all images and makes the video. It also copies the edit of a reference short (cut times, jump cuts, shot-size ladder, camera moves, transitions carried by motion, rhythm) onto a new video with your own topic and character, not its story. `cut_map.py` measures every hard cut, jump cut and motion run (also for anime held on twos), Claude writes an edit card and a shot sheet with the same cuts, `batch_prompt.py` writes one Gemini message for all the images, and you send the images back unnamed: Claude names, checks, animates (`anime-cel-motion`) and assembles them (`video-maker`). |
 
 ## Minecraft engine
 
@@ -72,7 +73,7 @@ Step-by-step guide for beginners (Windows): [README.id.md](README.id.md) (Indone
    ```bash
    cp -r skills/* ~/.claude/skills/
    ```
-   In a Claude Code cloud session (web or phone) there is no `~/.claude/skills/`: this repo's `.claude/skills/` links `anime-cel-motion`, `anime-smooth-video`, `captions`, `flow-image-to-video` and `video-maker`, so they load whenever a session opens this repo.
+   In a Claude Code cloud session (web or phone) there is no `~/.claude/skills/`: this repo's `.claude/skills/` links `anime-cel-motion`, `anime-smooth-video`, `captions`, `copy-edit-style`, `flow-image-to-video` and `video-maker`, so they load whenever a session opens this repo.
    For `minecraft-story`, also install its sub-agents with `node ~/.claude/skills/minecraft-story/scripts/install.mjs` and start a new Claude Code session.
 3. Install the tools the video skills use: Node 20+, [Remotion](https://www.remotion.dev/) with `@remotion/three`, Python 3 and ffmpeg.
 4. In Claude Code, ask for example: *"Use the cartoon short skill and make a short about the first elevator brake."*
@@ -130,6 +131,7 @@ Nobody has rendered a full short on Linux yet, so treat this as a starting point
 | `PYTHON` | Optional Python executable called by Node QA/render scripts (defaults to `python` on Windows, `python3` on macOS/Linux). |
 | `ELEVENLABS_API_KEY` | Optional AI voice (`templates/scripts/eleven_voice.py`). Put it in your project's `.env`; never commit it. |
 | `HF_CACHE_DIR` | Optional cache folder for the faster-whisper model used for word timings. |
+| `ANIME_EDIT_DIR` | Optional path to `engines/anime-edit` (the Remotion edit `copy-edit-style` renders with) when the skill is installed outside this repo. |
 | `<ASSETS_DIR>` | In the docs, the folder where you keep your own asset kits (for example [Kenney](https://kenney.nl/) CC0 models). |
 
 ## Rules the skills follow
