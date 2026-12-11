@@ -11,11 +11,12 @@ One tool, two modes that feed each other:
 reference video --(A: break down)--> formula card --(B: make)--> shot sheet -> Gemini images -> MP4
 ```
 
-Split of work in mode B: **Gemini makes the images and the motion clips, Claude plans, checks and edits the video.**
-Claude cannot generate real motion (hands stirring, yolk flowing) from stills: it has no video model. From stills
-alone `assemble.py` can only zoom, pan, dissolve and add steam/sizzle/handheld drift, which still reads as a
-slideshow. For a living video, each shot needs a clip from Gemini's photo-to-video (Veo). Sound and music are not in
-scope yet (`assemble.py --audio` can mux a finished track).
+Split of work in mode B: **Gemini makes the images, Claude plans, checks and edits the video.** Claude has no
+video model, so it cannot invent motion. Real motion comes from **flipbook shots**: a few drawings of the same
+moment played like hand-drawn anime (the free path: only image runs). Optional: a clip from any photo-to-video tool
+per shot (`frames/<id>.mp4`), usually paid. Stills that are neither only zoom, pan and dissolve, with steam, sizzle
+and handheld drift on top: on their own that reads as a slideshow. Sound and music are not in scope yet
+(`assemble.py --audio` can mux a finished track).
 
 Saved formulas (read the one that fits before mode B):
 - `references/formula-anime-process-montage.md`: 10-15 s wordless anime-style process montage (materials, steps,
@@ -73,11 +74,19 @@ Setup: ffmpeg on PATH; `pip install yt-dlp faster-whisper pillow`. Scripts are i
    - `transition`: `cut` everywhere in the first 3 s; `morph` is allowed after that, mostly around CORE shots.
    - `continuity`: every object that comes back (wok, counter, hands, plate), described once, exactly. A line is
      added to a prompt when its name appears in that shot.
+   - **Flipbook** (`"play": "flipbook"`) for every shot where something visibly moves. Each `keyframes` entry is one
+     drawing, a small step after the previous one.
+     - Repeated actions: 2-3 drawings with `"loop": true`, `"draw_fps": 6-8` (knife up/down, pestle, bubbling oil,
+       a wobbling pour). Cheapest motion there is.
+     - One-way actions: 4-6 drawings, `"draw_fps": 4-8`, the last one held (yolk breaking, rice turning brown).
+     - At least the PAYOFF and the CORE shots. A whole 10 s video needs about 25-35 images.
 3. **Check and prompts.**
    ```
-   python <S>/build_prompts.py <project>/shotsheet.json
+   python <S>/build_prompts.py <project>/shotsheet.json --frames <project>/frames
    ```
-   Fix every WARN or say why it stays. It writes `<project>/PROMPTS.md`.
+   Fix every WARN or say why it stays. It writes `<project>/PROMPTS.md`; with `--frames`, images that already
+   exist are marked "skip", so a revision only asks for the new drawings (rename reused images to their new letter
+   first). If a new drawing must match an existing image of another letter, add that image to its "attach" line.
 4. **Timing preview (optional, before spending Gemini runs).**
    ```
    python <S>/assemble.py <project>/shotsheet.json --placeholders --out <project>/out/timing.mp4
@@ -90,10 +99,9 @@ Setup: ffmpeg on PATH; `pip install yt-dlp faster-whisper pillow`. Scripts are i
    - If the style drifts, start a new chat and attach the anchor again.
 6. **Check the frames before animating:** same style as the anchor, same objects, no text or watermark, no broken
    hands, subject away from the bottom 25 % (Reels/Shorts UI). Ask for a regenerate of a bad frame by its file name.
-7. **Clips (for real motion).** For each shot, use its *video prompt* from `PROMPTS.md` in Gemini
-   (photo-to-video), attach the shot's `a` image and save the clip as `<project>/frames/<id>.mp4`. Start with CORE
-   and PAYOFF shots if runs are limited. A shot with a clip uses it (`clip_start` / `clip_speed` in the shot pick
-   the part); a shot without one falls back to its stills with life layers (`--no-life` turns them off).
+7. **Clips (optional, usually paid).** Any photo-to-video tool: attach the shot's `a` image, use its *video
+   prompt* from `PROMPTS.md`, save as `<project>/frames/<id>.mp4`. A shot with a clip uses it (`clip_start` /
+   `clip_speed` pick the part). Flipbook shots need no clip.
 8. **Assemble** (about 4-5 s of render per second of video):
    ```
    python <S>/assemble.py <project>/shotsheet.json --out <project>/out/<slug>.mp4

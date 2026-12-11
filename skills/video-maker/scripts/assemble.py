@@ -7,6 +7,9 @@ For each shot, in this order:
   2. otherwise its stills <frames>/<id><a|b|c>.png (.jpg/.jpeg/.webp), animated:
      motion      push_in, pull_out, pan_left, pan_right, tilt_up, tilt_down, still, shake
      keyframes   several stills in one shot dissolve into each other
+     flipbook    "play": "flipbook": the stills are drawings played like hand-drawn anime (no dissolve), at
+                 "draw_fps" drawings per second (default: spread over the shot), holding the last one;
+                 add "loop": true to cycle them (chopping, stirring, bubbling oil)
      life layers rising steam, oil sizzle sparks and a slight handheld drift, picked from the keyframe text
                  (or set "fx": ["steam", "sizzle"] / [] in the shot); --no-life turns them off
   transition "cut" (hard cut) or "morph" (0.25 s dissolve) into the next shot.
@@ -27,7 +30,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-LETTERS = "abcdefgh"
+LETTERS = "abcdefghijkl"
 EXTS = (".png", ".jpg", ".jpeg", ".webp")
 VIDEO_EXTS = (".mp4", ".mov", ".webm", ".m4v")
 MORPH = 0.25       # seconds of dissolve between shots with transition "morph"
@@ -233,16 +236,23 @@ def main():
             return Image.frombytes("RGB", (W, H), frames[min(int(ct * fps), len(frames) - 1)])
         kfs = images[i]
         seg = dur / len(kfs)
-        # which keyframe, with a dissolve around each keyframe boundary
-        pos = min(max(lt, 0.0), dur - 1e-6) / seg
-        k = int(pos)
-        img = kfs[k]
+        flip = shot.get("play") == "flipbook"
+        if flip:  # hand-drawn animation: hard switches between drawings
+            rate = shot.get("draw_fps", len(kfs) / dur)
+            n = int(max(lt, 0.0) * rate)
+            k = n % len(kfs) if shot.get("loop") else min(n, len(kfs) - 1)
+            img = kfs[k]
+        else:
+            # which keyframe, with a dissolve around each keyframe boundary
+            pos = min(max(lt, 0.0), dur - 1e-6) / seg
+            k = int(pos)
+            img = kfs[k]
         fade = min(KF_FADE, seg * 0.6)
-        if k + 1 < len(kfs):
+        if not flip and k + 1 < len(kfs):
             into_next = (k + 1) * seg - lt
             if into_next < fade / 2:
                 img = Image.blend(img, kfs[k + 1], 0.5 - into_next / fade)
-        if k > 0:
+        if not flip and k > 0:
             since = lt - k * seg
             if since < fade / 2:
                 img = Image.blend(kfs[k - 1], img, 0.5 + since / fade)

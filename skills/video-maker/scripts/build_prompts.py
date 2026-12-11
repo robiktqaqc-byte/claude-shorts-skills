@@ -14,7 +14,7 @@ import math
 import sys
 from pathlib import Path
 
-LETTERS = "abcdefgh"
+LETTERS = "abcdefghijkl"
 
 
 def keyframe_name(shot, k):
@@ -36,8 +36,14 @@ def check(sheet):
                 out.append(("ERROR", f"shot {s.get('id', '?')}: missing '{key}'"))
         if not s.get("keyframes"):
             out.append(("ERROR", f"shot {s.get('id', '?')}: needs at least one keyframe"))
+        elif s.get("play") == "flipbook":
+            if len(s["keyframes"]) < 2:
+                out.append(("WARN", f"shot {s['id']}: a flipbook needs 2+ drawings"))
+            if len(s["keyframes"]) > len(LETTERS):
+                out.append(("ERROR", f"shot {s['id']}: at most {len(LETTERS)} drawings"))
         elif len(s["keyframes"]) > 3:
-            out.append(("WARN", f"shot {s['id']}: {len(s['keyframes'])} keyframes; 1-3 reads best"))
+            out.append(("WARN", f"shot {s['id']}: {len(s['keyframes'])} keyframes; 1-3 reads best "
+                                "(or make it a flipbook)"))
     if any(o[0] == "ERROR" for o in out):
         return out
 
@@ -92,8 +98,18 @@ def prompt_text(sheet, shot, k):
     ratio = "vertical 9:16 portrait" if h > w else "horizontal 16:9"
     cont = continuity_for(sheet, " ".join([desc, shot.get("hands", ""), shot.get("angle", "")]))
     lines = []
+    flip = shot.get("play") == "flipbook"
     if k == 0:
         lines.append(f"Create a {ratio} image.")
+    elif flip:
+        prev = keyframe_name(shot, k - 1)
+        n = len(shot["keyframes"])
+        lines.append(f"Create a {ratio} image: drawing {k + 1} of {n} of a short hand-drawn animation, a fraction "
+                     f"of a second after the attached image {prev}. Keep EXACTLY the same framing, camera, background, "
+                     "objects, colors and lighting, pixel for pixel where nothing moves. Move only what is described "
+                     "below, by a small step.")
+        if shot.get("loop") and k == n - 1:
+            lines.append(f"This is the last drawing of a loop: it must lead smoothly back to {keyframe_name(shot, 0)}.")
     else:
         prev = keyframe_name(shot, k - 1)
         lines.append(f"Create a {ratio} image that is the NEXT MOMENT of the attached image {prev}: keep exactly "
@@ -131,23 +147,33 @@ def video_prompt(sheet, shot):
     return "\n".join(lines)
 
 
-def build(sheet):
+def build(sheet, have=None):
+    have = have or set()
     first = sheet["shots"][0]
     anchor = keyframe_name(first, 0)
     md = [f"# Prompts: {sheet.get('title', 'untitled')}", "",
           "Generate in this order in Gemini. Save each image under `frames/` with the exact file name given.",
           f"`{anchor}` is the **style anchor**: generate it first, regenerate until you love it, then attach it to "
           "every later prompt. Start a new chat if the style drifts, attaching the anchor again.", "",
-          "**Motion (makes the video alive):** after the images, use each shot's *video prompt* in Gemini "
-          "(photo-to-video): attach that shot's `a` image and save the clip as `frames/<id>.mp4`. A shot with a clip "
-          "uses it; a shot without one is animated from its stills. Start with the CORE and PAYOFF shots.", "",
+          "**Motion:** flipbook shots get real movement from a few drawings (free: only image runs). Optional: a "
+          "shot's *video prompt* in a photo-to-video tool, saved as `frames/<id>.mp4`; a shot with a clip uses it.",
+          "",
           f"Promise: {sheet.get('promise', '-')}  ", f"Payoff: {sheet.get('payoff', '-')}", ""]
     t = 0.0
     for shot in sheet["shots"]:
         md.append(f"## Shot {shot['id']} · {shot['beat']} · {t:.1f}-{t + shot['dur']:.1f} s · "
                   f"motion {shot.get('motion', 'push_in')} · then {shot.get('transition', 'cut')}")
+        if shot.get("play") == "flipbook":
+            md.append(f"Flipbook: {len(shot['keyframes'])} drawings"
+                      + (", looped" if shot.get("loop") else "")
+                      + f" at {shot.get('draw_fps', 'even spacing')} per second. Make each drawing from the previous "
+                        "one, so only the moving part changes.")
+            md.append("")
         for k in range(len(shot["keyframes"])):
             name = keyframe_name(shot, k)
+            if name in have:
+                md += [f"`frames/{name}`: already made, skip.", ""]
+                continue
             attach = []
             if name != anchor:
                 attach.append(f"`{anchor}` (style anchor)")
@@ -155,9 +181,10 @@ def build(sheet):
                 attach.append(f"`{keyframe_name(shot, k - 1)}` (previous moment)")
             md.append(f"**Save as `frames/{name}`**" + (f" · attach {', '.join(attach)}" if attach else ""))
             md += ["```", prompt_text(sheet, shot, k), "```", ""]
-        md.append(f"**Video prompt (Gemini photo-to-video), save as `frames/{shot['id']}.mp4`** · attach "
-                  f"`{keyframe_name(shot, 0)}`")
-        md += ["```", video_prompt(sheet, shot), "```", ""]
+        if shot.get("play") != "flipbook":
+            md.append(f"**Video prompt (optional, paid in most tools; photo-to-video), save as "
+                      f"`frames/{shot['id']}.mp4`** · attach `{keyframe_name(shot, 0)}`")
+            md += ["```", video_prompt(sheet, shot), "```", ""]
         t += shot["dur"]
     return "\n".join(md)
 
@@ -167,6 +194,7 @@ def main():
     ap.add_argument("shotsheet", help="shot sheet JSON (see templates/shotsheet.example.json)")
     ap.add_argument("--out", default=None, help="output file (default: PROMPTS.md next to the shot sheet)")
     ap.add_argument("--check-only", action="store_true", help="only run the formula checks")
+    ap.add_argument("--frames", default=None, help="frames folder: images already in it are marked 'skip'")
     args = ap.parse_args()
 
     path = Path(args.shotsheet)
@@ -184,7 +212,14 @@ def main():
     if args.check_only:
         return
     out = Path(args.out) if args.out else path.with_name("PROMPTS.md")
-    out.write_text(build(sheet), encoding="utf-8")
+    have = set()
+    if args.frames and Path(args.frames).is_dir():
+        have = {p.stem + ".png" for p in Path(args.frames).iterdir()
+                if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp")}
+    todo = n_kf - sum(1 for s in sheet["shots"] for k in range(len(s["keyframes"])) if keyframe_name(s, k) in have)
+    if have:
+        print(f"{n_kf - todo} images already in {args.frames}, {todo} still to make")
+    out.write_text(build(sheet, have), encoding="utf-8")
     print("wrote", out)
 
 
