@@ -24,10 +24,12 @@ make **new** videos from the formula. Never a copy of the video itself.
    ```
    Use `--lang id` for Indonesian, `--out <folder>` to choose the work folder, and `--scene 0.2` if it misses cuts
    (a fast edit) or `0.4` if it finds too many (camera moves). It writes `measure.md`, `meta.json`, `shots.json`,
-   `words.json`, `frames/` and `contact_sheet.jpg`.
+   `words.json`, `frames/`, `contact_sheet.jpg` and `timeline.jpg` (one frame every 0.5 s).
    If a site blocks the download, ask the user for the file and pass its path.
 2. **Look.** Read `measure.md` and `words.json`, then look at `contact_sheet.jpg` (and single frames for the
-   hook and the ending). Check the cut count against what you see: a zoom or a flash can read as a cut.
+   hook and the ending). Check the cut count against `timeline.jpg`: a zoom or a flash can read as a cut, and
+   AI-generated videos often morph from one step to the next, so a "shot" longer than 3 s is usually several
+   steps. Count beats from the timeline, not from `shots.json`.
 3. **Break down.** Copy `references/TEMPLATE.md` to `reverse/<slug>/BREAKDOWN.md` and fill every section:
    numbers, beat map with times, hook, retention devices, picture, sound, packaging, why it works.
    Every claim points at a time in the video or a number from `measure.md`. If something is a guess, say so.

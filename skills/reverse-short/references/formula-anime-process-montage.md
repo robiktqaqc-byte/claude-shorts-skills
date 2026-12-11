@@ -82,6 +82,19 @@ prompt (tulis warna dan bentuknya). Pakai merek nyata hanya jika memang bagian d
 | Rumah kayu mini | papan kecil, lem, kuas, cat, atap jerami | atap dipasang | lampu kecil di dalam menyala |
 | Mi rebus warung malam | mi, telur, kornet, cabai rawit, sawi | telur dipecah ke kuah | kuning telur pecah di atas mi |
 
+## 5b. Pelajaran dari video pembanding
+
+Pembanding: an anime-style fried-rice Reel (15 s, 4:3, ~41K views, ±16 langkah dengan transisi morph, dibuka dengan
+karakter di dapur, ditutup dengan meja cozy dekat jendela, tanpa payoff; analisis 2026-12-11). Views-nya jauh lebih
+rendah. Hipotesis (bukan bukti, akunnya berbeda):
+- **Frame 0 = bahan, bukan karakter.** Karakter kecil di dapur belum menunjukkan makanannya.
+- **Wajib janji → bayar.** Tanpa momen memuaskan di akhir, tidak ada alasan menonton ulang.
+- **Jangan akhiri dengan gambar diam.** Shot cozy (jendela, meja, uap) boleh, tapi maksimal 1 dtk dan **sebelum**
+  payoff, atau payoff-nya terjadi di dalam shot cozy itu.
+- **Boleh diambil:** pola "satu bahan per ketukan" dengan framing pisau yang sama di papan potong (untuk ESKALASI);
+  karakter boleh muncul di tengah/akhir (mis. suapan pertama); transisi morph halus boleh setelah detik 3, tapi hook
+  (0-3 dtk) tetap pakai cut keras.
+
 ## 6. Suara (BELUM, nanti)
 
 Catatan dari sumber, untuk dipakai saat bagian ini dikerjakan:

@@ -8,6 +8,7 @@ OUTSIDE the repo:
   words.json       word timings (faster-whisper) or caption lines (yt-dlp auto-subs) as a fallback
   frames/          one still per shot (for looking only, never commit or republish)
   contact_sheet.jpg  all shot stills in one image (needs Pillow)
+  timeline.jpg     one frame every 0.5 s (catches morphs/dissolves the cut detector misses)
   measure.md       the numbers as a table, ready to paste into BREAKDOWN.md
 
 The analysis itself (beats, hook, why it works, variants) is done by Claude from these files.
@@ -124,6 +125,14 @@ def contact_sheet(frames, out, cols=6):
     return True
 
 
+def timeline(video, duration, out, step=0.5, cols=6):
+    """One frame every `step` seconds in a grid: shows morphs and dissolves that cut detection misses."""
+    rows = max(1, -(-int(duration / step + 0.999) // cols))
+    run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(video), "-vf",
+         f"fps={1 / step},scale=320:-2,tile={cols}x{rows}:padding=4", "-frames:v", "1", str(out)], check=False)
+    return out.exists()
+
+
 def transcribe(video, lang, model_size):
     try:
         from faster_whisper import WhisperModel
@@ -238,6 +247,10 @@ def main():
     print(f"{len(shots)} shots")
     frames = grab_frames(video, shots, work / "frames")
     sheet = contact_sheet(frames, work / "contact_sheet.jpg")
+    strip = timeline(video, info["duration"], work / "timeline.jpg")
+    long_shots = [s for s in shots if s["len"] > 3.0]
+    if long_shots:
+        print(f"{len(long_shots)} shot(s) longer than 3 s: check timeline.jpg for morphs/dissolves the cut detector missed")
 
     words = None
     if not args.no_whisper:
@@ -258,7 +271,7 @@ def main():
 
     print("\nwrote:", work)
     for name in ("measure.md", "meta.json", "shots.json", "words.json" if words else None, "frames/",
-                 "contact_sheet.jpg" if sheet else None, video.name):
+                 "contact_sheet.jpg" if sheet else None, "timeline.jpg" if strip else None, video.name):
         if name:
             print("  ", name)
     print("\n" + (work / "measure.md").read_text(encoding="utf-8").split("## Shot list")[0])
