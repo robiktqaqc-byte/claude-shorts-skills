@@ -142,7 +142,7 @@ def main():
         drawings = [load_rgb(find(f"{sid}{LETTERS[k]}")) for k in range(len(shot.get("keyframes", [])) or 1)]
 
         if args.regions:
-            img = drawings[0].copy()
+            img = np.ascontiguousarray(np.clip(drawings[0], 0, 255).astype(np.uint8))
             for e in cel.get("fx", []):
                 r = e.get("region")
                 if r:
@@ -153,7 +153,7 @@ def main():
                 for p in e.get("points", []) + ([e["at"]] if "at" in e else []):
                     cv2.circle(img, (int(p[0] * W), int(p[1] * H)), 14, (0, 255, 255), 4)
             p = out_dir / f"{sid}_regions.jpg"
-            cv2.imwrite(str(p), cv2.cvtColor(np.clip(img, 0, 255).astype(np.uint8), cv2.COLOR_RGB2BGR))
+            cv2.imwrite(str(p), cv2.cvtColor(img, cv2.COLOR_RGB2BGR))
             print("wrote", p)
             continue
 
