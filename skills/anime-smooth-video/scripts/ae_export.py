@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Timeline JSON (from smooth_video.py) -> an After Effects script (.jsx) that builds the same video as an editable comp.
 
-The comp has: every image as a layer with the same timing and eased cross-fades, a CAMERA null with the slow push-in
-and sway, a GRADE adjustment layer (warm photo filter, saturation, glow, grain), a VIGNETTE layer, comp markers that
+The comp has: every image as a layer with the same timing and cross-fades, each layer carrying its shot's camera move
+baked into position/scale/rotation keyframes (10 a second) plus a handheld wiggle, a GRADE adjustment layer (warm photo filter, saturation, glow, grain), a VIGNETTE layer, comp markers that
 name each transition, and the rendered MP4 from smooth_video.py as a switched-off REFERENCE layer (it has the real
 optical-flow morphs; switch it on to use them, or keep the layers to edit). Effects that a given After Effects version
 or language does not know are skipped, never an error.
@@ -61,19 +61,6 @@ JSX = r"""// Built by anime-smooth-video (ae_export.py). After Effects: File > S
         return item;
     }
 
-    // camera: slow push-in with a gentle sway, all image layers are parented to it
-    var cam = comp.layers.addNull(D.duration);
-    cam.name = "CAMERA push-in";
-    cam.property("ADBE Transform Group").property("ADBE Anchor Point").setValue([50, 50]);
-    var cpos = cam.property("ADBE Transform Group").property("ADBE Position");
-    var cscl = cam.property("ADBE Transform Group").property("ADBE Scale");
-    cpos.setValueAtTime(0, [D.w / 2, D.h / 2]);
-    cpos.setValueAtTime(D.duration / 2, [D.w / 2 - D.sway_px, D.h / 2]);
-    cpos.setValueAtTime(D.duration, [D.w / 2, D.h / 2]);
-    cscl.setValueAtTime(0, [100, 100]);
-    cscl.setValueAtTime(D.duration, [100 * (1 + D.push_in), 100 * (1 + D.push_in)]);
-    setEase(cpos); setEase(cscl);
-
     var missing = [];
     for (var i = 0; i < D.layers.length; i++) {
         var L = D.layers[i];
@@ -83,10 +70,17 @@ JSX = r"""// Built by anime-smooth-video (ae_export.py). After Effects: File > S
         lay.name = (i + 1 < 10 ? "0" : "") + (i + 1) + " " + item.name;
         lay.inPoint = L.in_point;
         lay.outPoint = L.out_point;
-        lay.parent = cam;
-        lay.property("ADBE Transform Group").property("ADBE Position").setValue([D.w / 2, D.h / 2]);
+        // the shot's camera, baked: [time, zoom, view centre x, y (0-1), roll]; plus a handheld wiggle
+        var tg = lay.property("ADBE Transform Group");
+        var pos = tg.property("ADBE Position"), scl = tg.property("ADBE Scale"), rot = tg.property("ADBE Rotate Z");
         var s = 100 * Math.max(D.w / item.width, D.h / item.height);
-        lay.property("ADBE Transform Group").property("ADBE Scale").setValue([s, s]);
+        for (var k = 0; k < L.keys.length; k++) {
+            var K = L.keys[k];
+            pos.setValueAtTime(K[0], [D.w / 2 - (K[2] - 0.5) * D.w * K[1], D.h / 2 - (K[3] - 0.5) * D.h * K[1]]);
+            scl.setValueAtTime(K[0], [s * K[1], s * K[1]]);
+            rot.setValueAtTime(K[0], -K[4]);
+        }
+        if (D.shake > 0) { pos.expression = "wiggle(0.6, " + D.shake + ")"; }
         if (L.fade_in > 0) {
             var op = lay.property("ADBE Transform Group").property("ADBE Opacity");
             op.setValueAtTime(L.in_point, 0);
@@ -142,22 +136,30 @@ JSX = r"""// Built by anime-smooth-video (ae_export.py). After Effects: File > S
 def write_jsx(timeline, preset, out, rendered=None, music=None):
     W, H = (int(v) for v in timeline["size"].split("x"))
     imgs = timeline["images"]
-    g, cam = preset["grade"], preset["camera"]
+    g = preset["grade"]
+    fps = timeline["fps"]
+
+    def fade(kind, x):
+        if kind in ("morph", "dissolve"):
+            return round(x, 4)
+        return round(2 / fps, 4) if kind in ("whip", "zoom", "flash") else 0
+
     layers = []
     for i, im in enumerate(imgs):
         prev = imgs[i - 1] if i else None
-        in_point = prev["transition_start"] if prev else 0.0
-        layers.append({"file": im["file"], "in_point": in_point, "out_point": im["end"],
-                       "fade_in": round(im["start"] - in_point, 4) if prev else 0,
+        end = im["end"] if i < len(imgs) - 1 or timeline.get("loop") else timeline["duration"]
+        layers.append({"file": im["file"], "in_point": im["start"], "out_point": end, "keys": im["keys"],
+                       "fade_in": fade(prev["transition_out"], prev["x"]) if prev else 0,
                        "kind": prev["transition_out"] if prev else None})
     if timeline.get("loop"):
         last = imgs[-1]
-        layers.append({"file": imgs[0]["file"], "in_point": last["transition_start"], "out_point": timeline["duration"],
-                       "fade_in": round(last["end"] - last["transition_start"], 4), "kind": last["transition_out"]})
+        layers.append({"file": imgs[0]["file"], "in_point": round(last["end"] - last["x"], 4),
+                       "out_point": timeline["duration"], "keys": imgs[0]["keys"][:1],
+                       "fade_in": fade(last["transition_out"], last["x"]), "kind": last["transition_out"]})
     data = {
         "name": Path(out).stem.replace("_ae", ""), "preset": timeline.get("preset", "painted-anime"),
         "w": W, "h": H, "fps": timeline["fps"], "duration": timeline["duration"],
-        "push_in": cam["push_in"], "sway_px": round(cam["sway"] * W * cam["push_in"] * 0.5, 2),
+        "shake": timeline.get("handheld_px", 0),
         "layers": layers,
         "g": {"warm_density": round(g["warmth"] * 500, 1), "saturation": round((g["saturation"] - 1) * 100, 1),
               "glow": round(g["glow"] * 3, 2), "glow_radius": g["glow_radius"] * 2, "noise": round(g["grain"] / 2, 1),

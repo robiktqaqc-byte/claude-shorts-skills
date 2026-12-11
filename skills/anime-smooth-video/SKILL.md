@@ -1,62 +1,87 @@
 ---
 name: anime-smooth-video
-description: Gabungkan gambar (mis. 30 gambar dari Gemini) jadi satu video vertikal yang mengalir halus dengan gaya anime lukis tangan (painted-anime, cat air, hangat, cozy) yang SELALU sama di setiap video - morph optical flow antar gambar yang satu adegan, dissolve hangat antar adegan berbeda, kamera push-in pelan, grade hangat + glow + vignette + grain, musik opsional, plus script After Effects yang membangun comp yang sama untuk diedit. Pakai saat user minta "gabung gambar jadi video", "foto jadi video smooth", "transisi halus", "video anime dari gambar", "gaya anime lukis", "anime cat air", "slideshow anime", "export After Effects", atau mengirim folder gambar untuk dijadikan video.
+description: Gabungkan gambar (mis. 30 gambar dari Gemini) jadi satu video vertikal SINEMATIK dengan gaya anime lukis tangan (painted-anime, cat air, hangat, cozy) yang selalu sama di setiap video. Wajib sinematografi - satu gerakan kamera per shot (push-in ke subjek, pull-out reveal, pan, tilt, dolly diagonal, orbit, crash zoom di payoff), titik fokus otomatis, depth of field, handheld halus, punch-in di cut, transisi bermotif (cut keras di hook, whip pan, zoom-through, morph optical flow dalam satu adegan, dissolve hangat, flash ke payoff), ritme hook-cepat payoff-lama. Claude jadi sutradara - storyboard + plan per gambar yang bisa diedit. Hasil MP4 + script After Effects yang membangun comp yang sama. Pakai saat user minta "gabung gambar jadi video", "foto jadi video smooth/sinematik", "transisi halus", "video anime dari gambar", "gaya anime lukis", "anime cat air", "export After Effects", atau mengirim folder/zip gambar untuk dijadikan video.
 ---
 
-# Anime smooth video: gambar → video halus, tampilan selalu sama
+# Anime smooth video: gambar → video sinematik, tampilan selalu sama
 
-User membuat gambarnya sendiri (Gemini, Flow, dll.). Skill ini **hanya menggabungkan** gambar itu jadi video. Tidak
-menulis prompt gambar kecuali diminta.
+User membuat gambarnya sendiri (Gemini, Flow, dll.). Skill ini menggabungkannya jadi video. **Sinematografi wajib**:
+video tidak boleh terasa seperti slideshow datar. Kamu adalah **sutradara**: rencana otomatis adalah draf, kamu yang
+memeriksa dan memperbaikinya sebelum render.
 
-**Konsistensi:** semua tampilan dikunci di `preset.json` (`painted-anime`): durasi per gambar, transisi, kamera,
-grade, glow, vignette, grain, loudness. Untuk satu video, pakai flag di command line. Ubah `preset.json` **hanya**
-kalau user ingin tampilan rumahnya berubah untuk semua video berikutnya, dan sebutkan nilai lama → baru.
+**Konsistensi:** semua tampilan dikunci di `preset.json` (`painted-anime`): ritme, aturan transisi, daftar gerakan
+kamera, zoom maksimum, depth of field, handheld, grade, loudness. Ubah **hanya** kalau user ingin tampilan rumahnya
+berubah untuk semua video, dan sebutkan nilai lama → baru. Untuk satu video, edit plan-nya.
 
 Setup (sekali): ffmpeg di PATH, lalu `pip install opencv-python-headless numpy pillow`.
 Script ada di `~/.claude/skills/anime-smooth-video/scripts/` (`<S>` di bawah).
 
+## Bahasa kamera (otomatis, dari preset)
+- **Shot** = gambar berurutan dari adegan yang sama (sudut kamera sama). Satu shot = **satu gerakan kamera
+  berkelanjutan**; gambar di dalamnya **morph** (optical flow), jadi aksinya hidup sementara kamera terus bergerak.
+- **Gerakan:** `push_in` (masuk ke fokus), `pull_out` (reveal), `pan_left/right`, `tilt_up/down`, `push_pan` (dolly
+  diagonal ke fokus), `orbit` (pan + sedikit roll), `crash_in` (zoom cepat lalu melambat), `drift`.
+  Hook = `pull_out` (reveal bahan), payoff = `crash_in`, shot panjang (3+ gambar) = `push_in`/`push_pan`, sisanya
+  bergiliran supaya arah tidak sama dua kali berturut-turut.
+- **Fokus** `[x, y]` (0-1): titik yang dituju kamera dan tetap tajam; sekitarnya kabur (depth of field), makin kabur
+  saat push-in. Dicari otomatis dari detail + gerakan, dijauhkan dari area UI Reels.
+- **Transisi antar shot:** `cut` keras (dengan punch-in) selama 3 detik pertama; `whip` setelah pan (searah pan);
+  `flash` masuk ke payoff; sisanya bergiliran `cut` → `dissolve` → `zoom` (zoom-through ke fokus).
+- **Ritme:** hook 0,65 dtk, gambar biasa 0,5 dtk, sebelum payoff 0,75 dtk, payoff 1,4 dtk (30 gambar ≈ 16 dtk).
+- **Hidup:** handheld mikro di setiap frame, grade hangat + glow + vignette + grain.
+
 ## Alur
 
-1. **Kumpulkan gambar** dalam satu folder, `<project>/frames/`. Urutan = urutan nama (`01.png`, `02.png` ... `30.png`;
-   `2` sebelum `10`). Kalau user mengirim gambar tanpa nama urut, beri nama sesuai urutan yang dia sebut. Ukuran
-   bebas (di-crop ke 9:16 dari tengah), jadi subjek penting sebaiknya di tengah dan di atas 25 % bawah (UI Shorts).
-2. **Cek dulu** (beberapa detik, tanpa render):
+1. **Gambar** dalam satu folder, urut nama (`01.png` ... atau `frame_01.webp` ...). Zip dari user: ekstrak ke folder
+   kerja sendiri. Ukuran bebas (di-crop 9:16 dari tengah).
+2. **Draf plan + storyboard** (beberapa detik, tanpa render):
    ```
-   python <S>/smooth_video.py <project>/frames --check-only
+   python <S>/smooth_video.py <frames> --check-only --out <project>/out/<slug>.mp4
    ```
-   Hasilnya: durasi, jumlah morph vs dissolve, dan WARN untuk pasangan yang loncatannya terlalu besar untuk morph.
-   Laporkan ke user: "gambar X → Y loncat; tambah satu gambar di antaranya atau biarkan".
-3. **Render:**
+   Menulis `<slug>_plan.json` dan `<slug>_storyboard.jpg` (tiap gambar: nomor, shot, gerakan, durasi, transisi,
+   lingkaran merah = fokus). Kalau paket user berisi manifest dengan data kamera per frame (`scaleFrom`,
+   `translateX`, `crossfadeFrames`), boleh dipakai: `--plan manifest.json`.
+3. **Sutradarai (wajib).** Lihat storyboard-nya, lalu perbaiki `<slug>_plan.json` (simpan sebagai
+   `<slug>_plan_director.json`):
+   - **Fokus** yang salah (di latar, bukan di subjek/aksi): pindahkan ke telur, sendok, tangan, mi.
+   - **Shot**: gambar dengan sudut sama tapi terpisah → beri nomor shot yang sama (jadi morph + satu gerakan).
+     Gambar beda sudut dalam satu shot → pisahkan.
+   - **Gerakan** yang tidak cocok dengan isi: menuang/jatuh → `tilt_down`; mengangkat → `tilt_up`; detail kecil →
+     `push_in`; ruangan/meja penuh → `pull_out` atau `pan`; momen paling memuaskan → `crash_in`.
+   - **Transisi**: maksimal sekitar 4 `whip` dan 3 `zoom` per 15 dtk; `flash` hanya sekali (ke payoff).
+   - **Durasi**: momen kunci boleh 0,7-1,0 dtk, langkah kecil 0,4 dtk. Total untuk Reels 12-20 dtk.
+   Tulis singkat ke user apa yang kamu ubah dan kenapa.
+4. **Render:**
    ```
-   python <S>/smooth_video.py <project>/frames --out <project>/out/<slug>.mp4 --ae
+   python <S>/smooth_video.py <frames> --plan <project>/out/<slug>_plan_director.json --out <project>/out/<slug>.mp4 --ae
    ```
-   - Durasi default = 0,5 dtk × jumlah gambar (30 gambar ≈ 15 dtk). `--duration 20` untuk panjang tertentu.
-   - `--music <file>`: musik user, dipotong, fade in/out, -14 LUFS. Tanpa itu, video tanpa suara.
-   - `--loop`: gambar terakhir mengalir kembali ke gambar pertama (loop mulus untuk Reels/Shorts).
-   - `--transition morph|dissolve`: paksa satu jenis; default `auto` (morph untuk adegan sama, dissolve untuk beda).
-   - `--no-grade`: tanpa grade, kalau user mau grading sendiri di After Effects.
-   Kira-kira 4-5 dtk render per detik video.
-4. **Hasil** di `<project>/out/`:
-   - `<slug>.mp4`: video final 1080x1920, 30 fps.
-   - `<slug>_timeline.json`: waktu setiap gambar dan jenis transisinya.
-   - `<slug>_ae.jsx` (dengan `--ae`): di After Effects, *File > Scripts > Run Script File*. Membangun comp yang sama:
-     satu layer per gambar dengan cross-fade ber-easing, null **CAMERA** (push-in + sway), adjustment layer
-     **GRADE** (photo filter hangat, saturasi, glow, noise), layer **VIGNETTE**, marker per transisi, musik, dan
-     MP4 hasil render sebagai layer **REFERENCE** yang dimatikan (berisi morph optical flow asli; nyalakan kalau
-     mau pakai morph-nya). Script mencari gambar di path aslinya, lalu di sebelah `.jsx` dan di folder `frames/`
-     di sebelahnya. Untuk dikirim ke PC lain: satu folder berisi `.jsx`, `frames/`, MP4 (dan musik), lalu zip.
-5. **Cek sebelum lapor:** ambil 2-3 frame (`ffmpeg -ss <detik> -i <mp4> -frames:v 1 f.png`), satu di tengah transisi,
-   dan lihat: tidak ada bayangan ganda yang aneh, subjek tidak terpotong. Kirim MP4 ke user, sebutkan jumlah
-   gambar, durasi, transisi yang di-dissolve, dan WARN yang tersisa.
+   `--music <file>` (fade, -14 LUFS), `--loop` (gambar terakhir kembali ke pertama), `--no-grade`,
+   `--duration <dtk>` (hanya untuk plan otomatis). Sekitar 3-4 dtk render per detik video.
+5. **QA sebelum lapor (wajib):**
+   ```
+   ffmpeg -i <slug>.mp4 -vf "fps=2,scale=180:-1,tile=11x3" -frames:v 1 qa_timeline.jpg
+   ```
+   Lihat juga 2-3 frame tepat di tengah transisi (waktunya di `<slug>_timeline.json`: `end - x/2`). Cek: framing
+   berubah dari shot ke shot (tidak datar), fokus tajam di subjek, tidak ada bayangan ganda yang aneh, payoff
+   mendapat zoom. Perbaiki plan dan render ulang kalau perlu.
+6. **Kirim:** MP4 (buat salinan ringan untuk upload: `ffmpeg -i <slug>.mp4 -c:v libx264 -crf 23 -preset slow
+   -movflags +faststart <slug>_reels.mp4`), plus paket After Effects: satu folder berisi `<slug>_ae.jsx`,
+   `frames/` (gambarnya) dan MP4-nya, di-zip.
 
-## Aturan tampilan (painted-anime)
-- Satu tampilan untuk semua video: jangan ganti grade, kecepatan, atau jenis kamera per video tanpa diminta.
-- Morph hanya bagus kalau dua gambar satu adegan dengan sudut kamera sama. Untuk gambar dari adegan berbeda, skill
-  otomatis memakai dissolve hangat; jangan paksa `morph`.
-- Gambar yang terlalu beda gaya (foto realistis di antara gambar lukis) merusak konsistensi: beri tahu user.
-- Sebut gayanya sebagai `painted-anime`/anime lukis tangan, bukan nama studio, di file yang masuk repo publik.
+## After Effects
+`<slug>_ae.jsx` (*File > Scripts > Run Script File*) membangun comp yang sama: satu layer per gambar dengan gerakan
+kamera shot-nya (keyframe position/scale/rotation, 10 per detik) + wiggle handheld, fade untuk morph/dissolve,
+marker per transisi, adjustment layer GRADE, layer VIGNETTE, musik, dan MP4 render sebagai layer REFERENCE yang
+dimatikan (berisi morph, whip, zoom-through dan depth of field asli). Script mencari gambar di path aslinya, lalu di
+sebelah `.jsx` dan di `frames/`. Buat ulang dari timeline: `python <S>/ae_export.py <slug>_timeline.json --rendered <slug>.mp4`.
+
+## Aturan
+- Jangan render tanpa melihat storyboard dulu. Jangan lapor tanpa QA timeline.
+- Satu tampilan untuk semua video; jangan ubah preset tanpa diminta.
+- Gambar yang beda gaya (foto realistis di antara gambar lukis) merusak konsistensi: beri tahu user.
+- Di file yang masuk repo publik, sebut gayanya `painted-anime`/anime lukis tangan, bukan nama studio.
 
 ## File
-- `preset.json`: tampilan rumah yang dikunci (ubah hanya atas permintaan user).
-- `scripts/smooth_video.py`: gambar → cek + MP4 + timeline (+ `.jsx` dengan `--ae`).
-- `scripts/ae_export.py`: timeline → script After Effects (bisa dijalankan terpisah).
+- `preset.json`: tampilan dan bahasa kamera rumah (dikunci).
+- `scripts/smooth_video.py`: gambar → plan + storyboard → MP4 + timeline (+ `.jsx` dengan `--ae`).
+- `scripts/ae_export.py`: timeline → script After Effects.
