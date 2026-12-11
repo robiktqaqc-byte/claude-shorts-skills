@@ -29,4 +29,6 @@ Public MIT repo of Claude Code skills for vertical shorts. People install them b
 - Check your work before reporting it (`/check`, plus `--help` on any script you touched).
 - When Claude gets something wrong in this repo, add one short rule to this file so it does not happen again. Keep this file short.
 - Don't hand the user procedure (file names, attach rules, order). Give one message to paste; take their images unnamed and in any order, and name, check and fix them yourself.
+- Never shrink a final video below the light copy (`_fb.mp4`, ~15 MB) to fit an email or Drive connector limit:
+  the picture breaks. Send that copy in the chat instead.
 - Video from images: cinematography is required (a camera move per shot, a focus point, motivated transitions); a flat slideshow is a failure. Ask whether the user wants image prompts or only the edit before building.
