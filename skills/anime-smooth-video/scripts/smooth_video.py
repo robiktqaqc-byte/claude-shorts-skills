@@ -112,6 +112,7 @@ def main():
     ap.add_argument("--loop", action="store_true", help="the last image flows back into the first one")
     ap.add_argument("--music", default=None, help="audio file for the soundtrack (cut, faded, -14 LUFS)")
     ap.add_argument("--no-grade", action="store_true", help="skip the colour grade, glow, vignette and grain")
+    ap.add_argument("--handle", default=None, help="account name to show, e.g. @name (default: preset handle.text)")
     ap.add_argument("--ae", action="store_true", help="also write an After Effects script that builds the comp")
     ap.add_argument("--check-only", action="store_true", help="write the plan and storyboard only, render nothing")
     ap.add_argument("--crf", type=int, default=19, help="x264 quality (lower = better, bigger)")
@@ -212,7 +213,8 @@ def main():
         rows = plan_in["images"]
         plan = [{"file": files[i].name, "dur": float(r["dur"]), "shot": int(r["shot"]), "move": r.get("move", "push_in"),
                  "focus": r.get("focus", focus[i]), "transition": r.get("transition", "cut"),
-                 "jump": round(scores[i], 4) if scores[i] is not None else None, "note": r.get("note", "")}
+                 "jump": round(scores[i], 4) if scores[i] is not None else None, "note": r.get("note", ""),
+                 "sfx": r.get("sfx", "")}
                 for i, r in enumerate(rows)]
     elif manifest:
         mfps = float(plan_in.get("fps", fps))
@@ -233,7 +235,7 @@ def main():
                                                              / mfps, 4),
                          "shot": shot, "move": cam["move"], "focus": focus[i], "transition": kind,
                          "jump": round(scores[i], 4) if scores[i] is not None else None,
-                         "note": f.get("description", ""), "camera": cam,
+                         "note": f.get("description", ""), "sfx": f.get("sfxCue", ""), "camera": cam,
                          "end": f["endFrame"] / mfps, "x": f.get("crossfadeFrames", 0) / mfps if kind != "cut" else 0})
     else:
         same = [scores[i] is not None and scores[i] <= TR["morph_max_jump"] for i in range(n)]
@@ -289,7 +291,7 @@ def main():
             plan.append({"file": files[i].name, "dur": round(dur[i], 4), "shot": k, "move": moves[k],
                          "focus": focus[members[k][-1]] if moves[k] != "drift" else focus[i],
                          "transition": kind, "jump": round(scores[i], 4) if scores[i] is not None else None,
-                         "note": beat})
+                         "note": beat, "sfx": ""})
 
     # ---------- resolve: times, transition lengths, one camera per shot ----------
     T, X, t = [], [], 0.0
@@ -338,7 +340,8 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     stem = out.with_suffix("")
     plan_doc = {"about": "Shot plan. Edit dur, shot (same number = one continuous camera move), move, focus [x, y] "
-                         "(0-1) and transition, then render again with --plan this file.",
+                         "(0-1), transition and sfx (a sound cue in words, for sound.py), then render again with "
+                         "--plan this file.",
                 "moves": list(MOVES), "transitions": list(KINDS), "images": plan}
     Path(f"{stem}_plan.json").write_text(json.dumps(plan_doc, indent=1), encoding="utf-8")
 
@@ -471,6 +474,40 @@ def main():
     cmd += vf + ["-c:v", "libx264", "-preset", "medium", "-crf", str(args.crf), "-movflags", "+faststart", str(out)]
     ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
 
+    # account name: drawn once as an RGBA patch, blended into every frame
+    HD = P.get("handle", {})
+    handle = args.handle if args.handle is not None else HD.get("text", "")
+    patch = None
+    if handle:
+        from PIL import ImageFont, ImageFilter
+        font = None
+        for fp in ("/usr/share/fonts/opentype/inter/Inter-SemiBold.otf",
+                   "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+                   "/Library/Fonts/Arial Bold.ttf", "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+                   "C:/Windows/Fonts/arialbd.ttf", "C:/Windows/Fonts/segoeuib.ttf"):
+            if Path(fp).exists():
+                font = ImageFont.truetype(fp, int(HD.get("size", 38)))
+                break
+        font = font or ImageFont.load_default(int(HD.get("size", 38)))
+        bx = ImageDraw.Draw(Image.new("L", (1, 1))).textbbox((0, 0), handle, font=font)
+        pw, ph = bx[2] + 24, bx[3] + 24
+        txt = Image.new("L", (pw, ph), 0)
+        ImageDraw.Draw(txt).text((12, 12), handle, font=font, fill=255)
+        shadow = txt.filter(ImageFilter.GaussianBlur(5))
+        a_txt = np.asarray(txt, dtype=np.float32)[..., None] / 255 * float(HD.get("opacity", 0.85))
+        a_sh = np.asarray(shadow, dtype=np.float32)[..., None] / 255 * 0.8
+        hx, hy = int(HD.get("x", 60)), int(HD.get("y", 270))
+        patch = (hy, hx, ph, pw, a_txt, a_sh)
+
+    def draw_handle(frame):
+        if patch is None:
+            return frame
+        y, x, ph, pw, a_txt, a_sh = patch
+        reg = frame[y:y + ph, x:x + pw]
+        reg = reg * (1 - a_sh) + 0.0 * a_sh
+        frame[y:y + ph, x:x + pw] = reg * (1 - a_txt) + 255.0 * a_txt
+        return frame
+
     flow_key, flows = None, None
     gx, gy = np.meshgrid(np.arange(hw, dtype=np.float32), np.arange(hh, dtype=np.float32))
     whip_dir = {}
@@ -535,7 +572,7 @@ def main():
             else:   # flash
                 base = warp(A, cA) if m < 0.5 else warp(B, cB)
                 frame = warm_mix(base, 0.9 * math.sin(math.pi * m) ** 2)
-        ff.stdin.write(np.clip(frame, 0, 255).astype(np.uint8).tobytes())
+        ff.stdin.write(np.clip(draw_handle(np.array(frame, dtype=np.float32)), 0, 255).astype(np.uint8).tobytes())
         if f % (fps * 2) == 0:
             print(f"  {t:5.1f} / {total:.1f} s", end="\r", flush=True)
     ff.stdin.close()
@@ -549,10 +586,11 @@ def main():
         return [[round(t, 4)] + [round(v, 5) for v in cam_base(i, t)[:4]]
                 for t in (start[i] + (t_end - start[i]) * k / (steps - 1) for k in range(steps))]
 
-    timeline = {"preset": P["name"], "handheld_px": CM["handheld_px"], "size": P["size"], "fps": fps, "duration": round(total, 4), "loop": args.loop,
+    timeline = {"preset": P["name"], "handheld_px": CM["handheld_px"], "handle": handle, "handle_style": HD,
+                "size": P["size"], "fps": fps, "duration": round(total, 4), "loop": args.loop,
                 "images": [{"file": str(files[i].resolve()), "start": round(start[i], 4), "end": round(T[i], 4),
                             "transition_out": plan[i]["transition"], "x": round(X[i], 4), "shot": plan[i]["shot"],
-                            "focus": plan[i]["focus"],
+                            "focus": plan[i]["focus"], "sfx": plan[i].get("sfx", ""),
                             "camera": {k: cams[i][k] for k in ("move", "t0", "t1", "zoom", "center", "roll", "ease")},
                             "keys": bake(i)}
                            for i in range(n)]}

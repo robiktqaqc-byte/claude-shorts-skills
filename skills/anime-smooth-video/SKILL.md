@@ -1,6 +1,6 @@
 ---
 name: anime-smooth-video
-description: Gabungkan gambar (mis. 30 gambar dari Gemini) jadi satu video vertikal SINEMATIK dengan gaya anime lukis tangan (painted-anime, cat air, hangat, cozy) yang selalu sama di setiap video. Wajib sinematografi - satu gerakan kamera per shot (push-in ke subjek, pull-out reveal, pan, tilt, dolly diagonal, orbit, crash zoom di payoff), titik fokus otomatis, depth of field, handheld halus, punch-in di cut, transisi bermotif (cut keras di hook, whip pan, zoom-through, morph optical flow dalam satu adegan, dissolve hangat, flash ke payoff), ritme hook-cepat payoff-lama. Claude jadi sutradara - storyboard + plan per gambar yang bisa diedit. Hasil MP4 + script After Effects yang membangun comp yang sama. Pakai saat user minta "gabung gambar jadi video", "foto jadi video smooth/sinematik", "transisi halus", "video anime dari gambar", "gaya anime lukis", "anime cat air", "export After Effects", atau mengirim folder/zip gambar untuk dijadikan video.
+description: Gabungkan gambar (mis. 30 gambar dari Gemini) jadi satu video vertikal SINEMATIK dengan gaya anime lukis tangan (painted-anime, cat air, hangat, cozy) yang selalu sama di setiap video. Wajib sinematografi - satu gerakan kamera per shot (push-in ke subjek, pull-out reveal, pan, tilt, dolly diagonal, orbit, crash zoom di payoff), titik fokus otomatis, depth of field, handheld halus, punch-in di cut, transisi bermotif (cut keras di hook, whip pan, zoom-through, morph optical flow dalam satu adegan, dissolve hangat, flash ke payoff), ritme hook-cepat payoff-lama, efek suara per gambar dari cue (sfxCue) + musik orisinal hangat, nama akun di setiap video. Claude jadi sutradara - storyboard + plan per gambar yang bisa diedit. Hasil MP4 + script After Effects yang membangun comp yang sama. Pakai saat user minta "gabung gambar jadi video", "foto jadi video smooth/sinematik", "transisi halus", "video anime dari gambar", "gaya anime lukis", "anime cat air", "export After Effects", atau mengirim folder/zip gambar untuk dijadikan video.
 ---
 
 # Anime smooth video: gambar → video sinematik, tampilan selalu sama
@@ -56,24 +56,47 @@ Script ada di `~/.claude/skills/anime-smooth-video/scripts/` (`<S>` di bawah).
    python <S>/smooth_video.py <frames> --plan <project>/out/<slug>_plan_director.json --out <project>/out/<slug>.mp4 --ae
    ```
    `--music <file>` (fade, -14 LUFS), `--loop` (gambar terakhir kembali ke pertama), `--no-grade`,
-   `--duration <dtk>` (hanya untuk plan otomatis). Sekitar 3-4 dtk render per detik video.
-5. **QA sebelum lapor (wajib):**
+   `--duration <dtk>` (hanya untuk plan otomatis), `--handle @nama` (nama akun; defaultnya `handle.text` di preset).
+   Sekitar 3-4 dtk render per detik video.
+5. **Suara (wajib untuk hasil final):**
+   ```
+   python <S>/sound.py <project>/out/<slug>.mp4 <project>/out/<slug>_timeline.json --out <project>/out/<slug>_final.mp4
+   ```
+   - **Efek suara per gambar** dari field `sfx` di plan (satu cue berupa kata-kata, mis. `egg_crack_shell_drop`,
+     `intense_crispy_egg_sizzle`), atau dari manifest paket: `--cues manifest.json` (field `sfxCue`). Tanpa cue,
+     tulis sendiri `sfx` untuk setiap gambar di plan sutradara (apa yang terdengar di gambar itu). Kata yang dikenal:
+     birds, ambience, tear/foil, chop/knife, settle, place, pour, drip, click, simmer/boil, splash, plop/drop, stir/
+     toss/gather, whoosh/lift, steam/hiss, drain, sizzle/oil, shimmer/glisten, crack, crunch, sprinkle, slide/landing,
+     clink/ice, chime/bell, tap, ooze/burst.
+   - **Transisi** otomatis: whoosh di whip, whoosh naik di zoom-through, shimmer di flash, riser ke payoff.
+   - **Musik** orisinal (dibuat di sini, bebas lisensi): piano lembut, string hangat, lonceng saat payoff,
+     progresi F-G-Em-Am. `--music <file>` untuk lagu user, `--music-db` untuk keras-pelan musik.
+   - -14 LUFS. Stem `sfx.wav`, `music.wav`, `mix.wav` di `<slug>_final_stems/`.
+   Claude tidak bisa mendengar: cek dengan spektrogram (`showspectrumpic`) dan level per stem, dan minta user
+   mendengarkan.
+6. **QA sebelum lapor (wajib):**
    ```
    ffmpeg -i <slug>.mp4 -vf "fps=2,scale=180:-1,tile=11x3" -frames:v 1 qa_timeline.jpg
    ```
    Lihat juga 2-3 frame tepat di tengah transisi (waktunya di `<slug>_timeline.json`: `end - x/2`). Cek: framing
    berubah dari shot ke shot (tidak datar), fokus tajam di subjek, tidak ada bayangan ganda yang aneh, payoff
    mendapat zoom. Perbaiki plan dan render ulang kalau perlu.
-6. **Kirim:** MP4 (buat salinan ringan untuk upload: `ffmpeg -i <slug>.mp4 -c:v libx264 -crf 23 -preset slow
+7. **Kirim:** MP4 final (buat salinan ringan untuk upload: `ffmpeg -i <slug>.mp4 -c:v libx264 -crf 23 -preset slow
    -movflags +faststart <slug>_reels.mp4`), plus paket After Effects: satu folder berisi `<slug>_ae.jsx`,
-   `frames/` (gambarnya) dan MP4-nya, di-zip.
+   `frames/` (gambarnya), MP4 dan stem audionya, di-zip. Buat `.jsx` dengan audionya:
+   `python <S>/ae_export.py <slug>_timeline.json --rendered <slug>_final.mp4 --music <slug>_final_stems/mix.wav`.
 
 ## After Effects
 `<slug>_ae.jsx` (*File > Scripts > Run Script File*) membangun comp yang sama: satu layer per gambar dengan gerakan
 kamera shot-nya (keyframe position/scale/rotation, 10 per detik) + wiggle handheld, fade untuk morph/dissolve,
-marker per transisi, adjustment layer GRADE, layer VIGNETTE, musik, dan MP4 render sebagai layer REFERENCE yang
+marker per transisi, adjustment layer GRADE, layer VIGNETTE, layer teks HANDLE (nama akun), audio, dan MP4 render sebagai layer REFERENCE yang
 dimatikan (berisi morph, whip, zoom-through dan depth of field asli). Script mencari gambar di path aslinya, lalu di
 sebelah `.jsx` dan di `frames/`. Buat ulang dari timeline: `python <S>/ae_export.py <slug>_timeline.json --rendered <slug>.mp4`.
+
+## Nama akun
+`handle.text` di `preset.json` (mis. `@namaakun`) muncul di setiap video, di kiri atas zona aman Reels (di bawah UI
+atas), putih dengan bayangan lembut. Kosong = tanpa nama. Kalau kosong dan user punya akun, tanyakan sekali lalu
+simpan di preset salinan pribadinya (bukan di repo publik).
 
 ## Aturan
 - Jangan render tanpa melihat storyboard dulu. Jangan lapor tanpa QA timeline.
@@ -84,4 +107,5 @@ sebelah `.jsx` dan di `frames/`. Buat ulang dari timeline: `python <S>/ae_export
 ## File
 - `preset.json`: tampilan dan bahasa kamera rumah (dikunci).
 - `scripts/smooth_video.py`: gambar → plan + storyboard → MP4 + timeline (+ `.jsx` dengan `--ae`).
+- `scripts/sound.py`: efek suara per cue + suara transisi + musik orisinal → MP4 final + stem.
 - `scripts/ae_export.py`: timeline → script After Effects.

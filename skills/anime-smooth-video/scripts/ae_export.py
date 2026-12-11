@@ -114,6 +114,19 @@ JSX = r"""// Built by anime-smooth-video (ae_export.py). After Effects: File > S
     mask.property("ADBE Mask Feather").setValue([D.w * 0.35, D.w * 0.35]);
     vig.property("ADBE Transform Group").property("ADBE Opacity").setValue(D.g.vignette);
 
+    if (D.handle) {   // account name: editable text layer, same place as in the render
+        var hl = comp.layers.addText(D.handle);
+        hl.name = "HANDLE " + D.handle;
+        var td = hl.property("ADBE Text Properties").property("ADBE Text Document").value;
+        td.fontSize = D.handle_size;
+        td.applyFill = true;
+        td.fillColor = [1, 1, 1];
+        td.justification = ParagraphJustification.LEFT_JUSTIFY;
+        hl.property("ADBE Text Properties").property("ADBE Text Document").setValue(td);
+        hl.property("ADBE Transform Group").property("ADBE Position").setValue([D.handle_x + 12, D.handle_y + 12 + D.handle_size]);
+        hl.property("ADBE Transform Group").property("ADBE Opacity").setValue(D.handle_opacity);
+        fx(hl, "ADBE Drop Shadow", {"Opacity": 140, "Distance": 0, "Softness": 12});
+    }
     if (D.rendered) {
         var r = importFile(D.rendered);
         if (r) {
@@ -160,6 +173,10 @@ def write_jsx(timeline, preset, out, rendered=None, music=None):
         "name": Path(out).stem.replace("_ae", ""), "preset": timeline.get("preset", "painted-anime"),
         "w": W, "h": H, "fps": timeline["fps"], "duration": timeline["duration"],
         "shake": timeline.get("handheld_px", 0),
+        "handle": timeline.get("handle", ""),
+        "handle_x": timeline.get("handle_style", {}).get("x", 60), "handle_y": timeline.get("handle_style", {}).get("y", 270),
+        "handle_size": timeline.get("handle_style", {}).get("size", 38),
+        "handle_opacity": round(100 * timeline.get("handle_style", {}).get("opacity", 0.85), 1),
         "layers": layers,
         "g": {"warm_density": round(g["warmth"] * 500, 1), "saturation": round((g["saturation"] - 1) * 100, 1),
               "glow": round(g["glow"] * 3, 2), "glow_radius": g["glow_radius"] * 2, "noise": round(g["grain"] / 2, 1),
@@ -180,7 +197,7 @@ def main():
     ap.add_argument("--out", default=None, help="output .jsx (default: next to the timeline)")
     ap.add_argument("--preset", default=str(DEFAULT_PRESET), help="look preset JSON (default: the skill's preset)")
     ap.add_argument("--rendered", default=None, help="rendered MP4 to add as a switched-off reference layer")
-    ap.add_argument("--music", default=None, help="audio file to add")
+    ap.add_argument("--music", default=None, help="audio file to add (e.g. the mix.wav from sound.py)")
     args = ap.parse_args()
     tl_path = Path(args.timeline)
     timeline = json.loads(tl_path.read_text(encoding="utf-8"))

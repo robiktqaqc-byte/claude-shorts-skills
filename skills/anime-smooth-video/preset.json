@@ -13,7 +13,13 @@
   "transitions": {
     "morph_max_jump": 0.06,
     "hook_cuts_until": 3.0,
-    "cycle": ["cut", "dissolve", "zoom", "cut", "dissolve"],
+    "cycle": [
+      "cut",
+      "dissolve",
+      "zoom",
+      "cut",
+      "dissolve"
+    ],
     "before_payoff": "flash",
     "after_pan": "whip",
     "whip_seconds": 0.2,
@@ -24,8 +30,20 @@
   "camera": {
     "hook_move": "pull_out",
     "payoff_move": "crash_in",
-    "long_shot_moves": ["push_in", "push_pan"],
-    "cycle": ["push_in", "pan_right", "tilt_down", "push_pan", "pan_left", "orbit", "tilt_up", "push_in"],
+    "long_shot_moves": [
+      "push_in",
+      "push_pan"
+    ],
+    "cycle": [
+      "push_in",
+      "pan_right",
+      "tilt_down",
+      "push_pan",
+      "pan_left",
+      "orbit",
+      "tilt_up",
+      "push_in"
+    ],
     "max_zoom": 1.32,
     "punch_on_cut": 0.05,
     "handheld_px": 3.0,
@@ -46,5 +64,13 @@
     "fade_in": 0.4,
     "fade_out": 1.2,
     "loudness_lufs": -14
+  },
+  "handle": {
+    "text": "",
+    "about": "account name drawn on every video, e.g. @yourname (empty = none); --handle overrides",
+    "x": 60,
+    "y": 270,
+    "size": 38,
+    "opacity": 0.85
   }
 }
