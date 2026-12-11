@@ -104,7 +104,7 @@ ambil potongan terbaik. Pelajaran dari klip nyata (cat air, 8 dtk, 9:16, 2026-12
 - **Detik 0-4 paling stabil**; setelah ~5 dtk model mulai mengarang (objek keluar frame, mi melayang tanpa
   sumpit lalu lenyap). Untuk klip 3 detik, ambil dari awal. Kalau Flow hanya memberi 8 dtk, tetap potong.
 - Gerakan "lift" diulang model (angkat, turun, angkat). Untuk loop Reels itu justru berguna.
-- **Suara Flow pelan** (sekitar -26 LUFS). Naikkan ke standar Reels -14 LUFS saat memotong:
+- **Suara Flow pelan** (klip ini -23 LUFS). Naikkan ke standar Reels -14 LUFS saat memotong:
 
 ```
 ffmpeg -i in.mp4 -t 3 -af "loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=out:st=2.7:d=0.3" -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k out.mp4
