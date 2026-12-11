@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure a short video so it can be broken down (reverse-short skill).
+"""Measure a short video so it can be broken down (video-maker skill, mode A).
 
 Takes a URL (YouTube, TikTok, Reels... via yt-dlp) or a local video file and writes, into a work folder
 OUTSIDE the repo:
