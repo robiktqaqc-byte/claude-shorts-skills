@@ -22,7 +22,8 @@ dengan senyum kecil, dipakai di shot 26. Gambar acuannya ikut tersimpan di skill
 3. Claude menyalin `templates/masak-anime-30s.shotsheet.json` ke folder project, lalu menulis ulang isi tiap
    shot sesuai **peran** di tabel bawah (langkah masak menu itu). Durasi, sudut, gerak dan transisi tidak diubah.
 4. `batch_prompt.py` → satu pesan Gemini. Pengguna mengunggah gambarnya; Claude memberi nama, mengecek,
-   menggerakkan, merakit (`--calm`) dan memberi suara (`finish.py --no-music`). Hasilnya MP4.
+   menempatkan efek di gambar asli, menggerakkan (60 fps, `on: 1`), lalu `render.py`: foley masak, edit
+   Remotion 60 fps dan script After Effects. Keempatnya wajib di setiap video.
 
 ## Aturan edit (jangan diubah)
 1. **Hanya hard cut.** Tanpa flash, zoom, whip buatan atau dissolve, kecuali 2 tempat yang ditulis di tabel.

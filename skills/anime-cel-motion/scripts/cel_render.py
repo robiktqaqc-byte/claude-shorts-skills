@@ -142,7 +142,7 @@ def main():
         drawings = [load_rgb(find(f"{sid}{LETTERS[k]}")) for k in range(len(shot.get("keyframes", [])) or 1)]
 
         if args.regions:
-            img = drawings[0].copy()
+            img = np.clip(drawings[0], 0, 255).astype(np.uint8).copy()  # OpenCV 5 draws on 8-bit only
             for e in cel.get("fx", []):
                 r = e.get("region")
                 if r:

@@ -1,7 +1,7 @@
 {
  "title": "Template: anime cooking Reel, 30 s, cut for cut (example filled with chicken noodles in a warung)",
  "size": "1080x1920",
- "fps": 30,
+ "fps": 60,
  "note": "Template 'masak-anime-30s' (references/template-masak-anime-30s.md). Keep every id, dur, angle, motion and transition; rewrite keyframes, hands, continuity, style.palette/light and promise/payoff for the new dish, from the user's one image. The user's image goes in frames/24a (the hero hold). 'the cook' is the user's fixed character (always the cook in every project; description in continuity). Its reference image ships with the skill: copy references/character.jpg to ref/character.jpg. Assemble with --calm, finish with --no-music.",
  "targets": {
   "shots": [
@@ -62,7 +62,7 @@
     0.5
    ],
    "cel": {
-    "on": 2,
+    "on": 1,
     "fx": [
      {
       "type": "ripple",
@@ -100,7 +100,7 @@
     "Same framing as before: two hands rubbing the chicken in the basin with a lime half and coarse salt"
    ],
    "cel": {
-    "on": 2,
+    "on": 1,
     "fx": [
      {
       "type": "splash",
@@ -129,16 +129,8 @@
     "A white cloth pressed over the chicken pieces on the chopping board, patting them dry"
    ],
    "cel": {
-    "on": 2,
-    "fx": [
-     {
-      "type": "impact",
-      "t": [
-       0.1,
-       0.15
-      ]
-     }
-    ]
+    "on": 1,
+    "fx": []
    }
   },
   {
@@ -157,7 +149,7 @@
     "tween": "hold",
     "draw_fps": 6,
     "loop": true,
-    "on": 2
+    "on": 1
    }
   },
   {
@@ -172,7 +164,7 @@
     "An empty wooden bowl on the table, sliced garlic and shallots dropping into it"
    ],
    "cel": {
-    "on": 2,
+    "on": 1,
     "fx": [
      {
       "type": "splash",
@@ -234,13 +226,13 @@
     "Same framing: pepper, coriander seeds and chili flakes sprinkled into the dark sauce in the wooden bowl"
    ],
    "cel": {
-    "on": 2,
+    "on": 1,
     "fx": [
      {
       "type": "splash",
       "at": [
-       0.5,
-       0.5
+       0.47,
+       0.3
       ],
       "t": [
        0.0,
@@ -272,7 +264,7 @@
     "tween": "hold",
     "draw_fps": 6,
     "loop": true,
-    "on": 2,
+    "on": 1,
     "fx": [
      {
       "type": "shimmer",
@@ -316,7 +308,7 @@
      0.1,
      1.4
     ],
-    "on": 2,
+    "on": 1,
     "fx": [
      {
       "type": "shimmer",
@@ -347,7 +339,7 @@
     0.55
    ],
    "cel": {
-    "on": 2,
+    "on": 1,
     "fx": [
      {
       "type": "sparkle",
@@ -374,15 +366,8 @@
     "Same wide framing: the stove now full of charcoal, the cook adding the last piece"
    ],
    "cel": {
-    "on": 2,
+    "on": 1,
     "fx": [
-     {
-      "type": "impact",
-      "t": [
-       0.2,
-       0.25
-      ]
-     },
      {
       "type": "sparkle",
       "points": [
@@ -414,21 +399,14 @@
      0,
      0.6
     ],
-    "on": 2,
+    "on": 1,
     "fx": [
-     {
-      "type": "impact",
-      "t": [
-       0.58,
-       0.64
-      ]
-     },
      {
       "type": "sparkle",
       "points": [
        [
         0.55,
-        0.4
+        0.49
        ]
       ],
       "t": [
@@ -452,15 +430,15 @@
     "The lit match held to the charcoal in the stove, a bamboo fan beside it, the charcoal catching with glowing orange edges and small flames"
    ],
    "cel": {
-    "on": 2,
+    "on": 1,
     "fx": [
      {
       "type": "fire",
       "region": [
-       0.2,
-       0.45,
-       0.8,
-       0.85
+       0.28,
+       0.4,
+       0.72,
+       0.58
       ],
       "fade": [
        [
@@ -478,9 +456,9 @@
       "type": "embers",
       "region": [
        0.3,
-       0.4,
+       0.3,
        0.7,
-       0.7
+       0.48
       ],
       "density": 1.5
      }
@@ -508,34 +486,34 @@
      2.4
     ],
     "ease": 0.6,
-    "on": 2,
+    "on": 1,
     "fx": [
      {
       "type": "fire",
       "region": [
-       0.1,
-       0.65,
-       0.9,
-       0.95
+       0.42,
+       0.75,
+       0.58,
+       0.83
       ],
-      "light": 0.12
+      "light": 0.1
      },
      {
       "type": "embers",
       "region": [
-       0.2,
-       0.55,
-       0.8,
+       0.38,
+       0.68,
+       0.62,
        0.8
       ]
      },
      {
       "type": "steam",
       "region": [
+       0.35,
        0.3,
-       0.25,
-       0.7,
-       0.5
+       0.65,
+       0.55
       ],
       "fade": [
        [
@@ -568,36 +546,36 @@
     "tween": "hold",
     "draw_fps": 6,
     "loop": true,
-    "on": 2,
+    "on": 1,
     "fx": [
-     {
-      "type": "fire",
-      "region": [
-       0.0,
-       0.75,
-       1.0,
-       1.0
-      ],
-      "light": 0.12
-     },
      {
       "type": "sizzle",
       "region": [
-       0.1,
-       0.35,
+       0.12,
        0.5,
-       0.6
+       0.48,
+       0.62
       ]
      },
      {
       "type": "steam",
       "region": [
-       0.55,
-       0.15,
-       0.95,
-       0.4
+       0.58,
+       0.3,
+       0.92,
+       0.52
       ],
       "density": 1.4
+     },
+     {
+      "type": "embers",
+      "region": [
+       0.22,
+       0.72,
+       0.75,
+       0.82
+      ],
+      "density": 0.8
      }
     ]
    }
@@ -614,23 +592,13 @@
     "Same framing: a hand dropping a bundle of yellow noodles into the boiling pot beside the wok"
    ],
    "cel": {
-    "on": 2,
+    "on": 1,
     "fx": [
-     {
-      "type": "fire",
-      "region": [
-       0.0,
-       0.75,
-       1.0,
-       1.0
-      ],
-      "light": 0.12
-     },
      {
       "type": "ripple",
       "at": [
-       0.75,
-       0.5
+       0.78,
+       0.55
       ],
       "t": [
        0.1,
@@ -640,12 +608,22 @@
      {
       "type": "steam",
       "region": [
-       0.55,
-       0.15,
-       0.95,
-       0.4
+       0.58,
+       0.3,
+       0.92,
+       0.52
       ],
       "density": 1.6
+     },
+     {
+      "type": "embers",
+      "region": [
+       0.22,
+       0.72,
+       0.75,
+       0.82
+      ],
+      "density": 0.8
      }
     ]
    }
@@ -679,7 +657,7 @@
      0.1,
      1.6
     ],
-    "on": 2,
+    "on": 1,
     "fx": [
      {
       "type": "sizzle",
@@ -757,15 +735,15 @@
    "cel": {
     "tween": "flow",
     "ease": 0.6,
-    "on": 2,
+    "on": 1,
     "fx": [
      {
       "type": "steam",
       "region": [
+       0.25,
        0.3,
-       0.15,
-       0.7,
-       0.45
+       0.75,
+       0.6
       ],
       "density": 1.4
      }
@@ -784,15 +762,15 @@
     "Same framing: a big spoon of the glossy caramel chicken and bok choy now on the noodles in the bowl"
    ],
    "cel": {
-    "on": 2,
+    "on": 1,
     "fx": [
      {
       "type": "steam",
       "region": [
        0.3,
-       0.15,
+       0.25,
        0.7,
-       0.45
+       0.5
       ]
      },
      {
@@ -820,7 +798,7 @@
     "Same framing: green onions and fried shallots falling onto the chicken in the bowl, a spoon of sambal laid on the rim"
    ],
    "cel": {
-    "on": 2,
+    "on": 1,
     "fx": [
      {
       "type": "splash",
@@ -871,7 +849,7 @@
     "Same framing: two hands lifting the finished bowl on its saucer up and out of the top of the frame, steam trailing"
    ],
    "cel": {
-    "on": 2,
+    "on": 1,
     "fx": [
      {
       "type": "steam",
@@ -905,15 +883,15 @@
      0.0,
      1.2
     ],
-    "on": 2,
+    "on": 1,
     "fx": [
      {
       "type": "steam",
       "region": [
        0.3,
-       0.2,
+       0.15,
        0.7,
-       0.45
+       0.4
       ]
      }
     ]
@@ -931,7 +909,7 @@
     "The finished bowl of chicken noodles on the table, seen from above at 45 degrees, spoon with sambal, iced tea, steam"
    ],
    "cel": {
-    "on": 2,
+    "on": 1,
     "fx": [
      {
       "type": "steam",
@@ -971,7 +949,7 @@
     "A hand reaching in and picking up the spoon"
    ],
    "cel": {
-    "on": 2,
+    "on": 1,
     "fx": [
      {
       "type": "steam",
@@ -1018,15 +996,15 @@
      0,
      0.8
     ],
-    "on": 2,
+    "on": 1,
     "fx": [
      {
       "type": "steam",
       "region": [
-       0.35,
-       0.35,
-       0.65,
-       0.6
+       0.3,
+       0.62,
+       0.6,
+       0.8
       ],
       "density": 1.3
      },

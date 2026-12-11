@@ -46,6 +46,23 @@ jobs:
       - name: TypeScript typecheck (engine + director)
         run: npm run typecheck
 
+
+  typecheck-anime-edit:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: engines/anime-edit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: engines/anime-edit/package-lock.json
+      - name: Install (no install scripts)
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: TypeScript typecheck
+        run: npm run typecheck
   links:
     runs-on: ubuntu-latest
     steps:

@@ -5,6 +5,7 @@ Public MIT repo of Claude Code skills for vertical shorts. People install them b
 - `skills/<name>/`: one folder per skill (`SKILL.md` + references, agents, scripts, templates). These are the public copies of the maintainer's `~/.claude/skills/`.
 - `.claude/skills/`: symlinks to the skills in `skills/` that cloud sessions (web, phone) should load. In a cloud session, a script path `~/.claude/skills/<name>/` means `skills/<name>/` here.
 - `engines/minecraft/`: the voxel renderer (Remotion + three.js + R3F, TypeScript, Node 24) and its Python tools (`scripts/mcshort`, `mccheck`, `mcsound`).
+- `engines/anime-edit/`: the Remotion edit (60 fps, eased camera, whips, dissolves, sound) that `copy-edit-style` renders with (`render.py`).
 - `README.md` and `README.id.md` (Indonesian) say the same thing. Change both.
 
 ## Commands
@@ -12,7 +13,7 @@ Public MIT repo of Claude Code skills for vertical shorts. People install them b
 - `/check`: the same checks as CI (`.github/workflows/check.yml`). Run it before saying a change is done.
 - `/sync-skills [name]`: copy updated skills from `~/.claude/skills/` into `skills/` and keep the repo-side patches.
 - `/fix-issue <number>`: read a GitHub issue, fix it on its own branch, run `/check`, and prepare the PR.
-- Typecheck only: `cd engines/minecraft && npm run typecheck`.
+- Typecheck only: `cd engines/minecraft && npm run typecheck` (and the same in `engines/anime-edit`).
 
 ## Rules (public repo)
 

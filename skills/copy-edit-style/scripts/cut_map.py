@@ -28,7 +28,7 @@ def probe_fps(path):
     out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
                           "stream=r_frame_rate", "-of", "csv=p=0", str(path)],
                          capture_output=True, text=True, encoding="utf-8").stdout.strip()
-    num, _, den = out.partition("/")
+    num, _, den = out.split(",")[0].strip().partition("/")
     return float(num) / float(den or 1)
 
 

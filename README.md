@@ -131,6 +131,7 @@ Nobody has rendered a full short on Linux yet, so treat this as a starting point
 | `PYTHON` | Optional Python executable called by Node QA/render scripts (defaults to `python` on Windows, `python3` on macOS/Linux). |
 | `ELEVENLABS_API_KEY` | Optional AI voice (`templates/scripts/eleven_voice.py`). Put it in your project's `.env`; never commit it. |
 | `HF_CACHE_DIR` | Optional cache folder for the faster-whisper model used for word timings. |
+| `ANIME_EDIT_DIR` | Optional path to `engines/anime-edit` (the Remotion edit `copy-edit-style` renders with) when the skill is installed outside this repo. |
 | `<ASSETS_DIR>` | In the docs, the folder where you keep your own asset kits (for example [Kenney](https://kenney.nl/) CC0 models). |
 
 ## Rules the skills follow

@@ -182,6 +182,7 @@ claude
 - **TypeScript (`tsconfig.json` untuk template rail):** Project baru dari `create-video` butuh `"resolveJsonModule": true`, `"noUnusedLocals": false`, dan `"exclude": ["remotion.config.ts", "scripts"]` (contoh siap pakai ada di [`skills/cartoon-3d-short/templates/tsconfig.json`](skills/cartoon-3d-short/templates/tsconfig.json)).
 - **Caption:** `captions.py` otomatis memakai Arial Black bawaan macOS; pakai `--font` kalau mau font lain.
 - **Folder sementara:** Opsional atur `REMOTION_TMP=.tmp` agar cache bundle Remotion mudah dibersihkan.
+- **Edit Remotion `copy-edit-style`:** kalau skill dipasang di luar repo ini, isi `ANIME_EDIT_DIR` dengan lokasi folder `engines/anime-edit`.
 
 ## Pakai dari HP (sesi cloud Claude Code)
 

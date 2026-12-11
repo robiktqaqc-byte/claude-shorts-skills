@@ -10,7 +10,7 @@ Run these from the repo root and report each one as PASS or FAIL, with the faili
    `git grep -nE '^[^#/]*["'"'"'][A-Z]:[/\\](Users|animated-shorts|assets-library)' -- '*.py' '*.mjs' '*.js'`
 4. Personal paths in docs (any hit is a FAIL; placeholders like `C:\Users\...` or `C:\Users\<name>\` are fine):
    `git grep -nE '[A-Z]:[/\\](Users[/\\][A-Za-z]|animated-shorts|assets-library)' -- '*.md'`
-5. Engine typecheck: `cd engines/minecraft && npm run typecheck`. If `node_modules` is missing, run `npm ci --ignore-scripts --no-audit --no-fund` first.
+5. Engine typecheck: `cd engines/minecraft && npm run typecheck`, then the same in `engines/anime-edit`. If `node_modules` is missing, run `npm ci --ignore-scripts --no-audit --no-fund` first.
 
 Also check uncommitted changes (`git status --short`): no `.env`, no `gold/` folder, no `references/frames/`, no `.mp4` or `.wav` files.
 
