@@ -72,5 +72,14 @@
     "y": 270,
     "size": 38,
     "opacity": 0.85
+  },
+  "delivery": {
+    "about": "upload copy: same resolution and frame rate, only smaller (compress.py)",
+    "crf": 23,
+    "maxrate_kbps": 4500,
+    "bufsize_kbps": 9000,
+    "x264_preset": "slow",
+    "audio_kbps": 160,
+    "hevc_crf": 26
   }
 }

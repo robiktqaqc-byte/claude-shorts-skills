@@ -11,6 +11,8 @@ Everything is synthesised here (numpy + ffmpeg), so there is nothing to license:
   score       painted-anime: soft felt piano arpeggios, warm strings and bells over F-G-Em-Am, swelling at the payoff
               (--music <file> uses your own track instead, --no-music for none)
 Loudness -14 LUFS. Stems (sfx.wav, music.wav, mix.wav) are saved in <out>_stems/ for After Effects or CapCut.
+The output is compressed for upload with compress.py (same resolution, about 4x smaller; --hevc, --no-compress,
+--keep-master).
 
 Example:
   python sound.py out/video.mp4 out/video_timeline.json --cues manifest.json --out out/video_sound.mp4
@@ -40,7 +42,10 @@ def main():
     ap.add_argument("--no-sfx", action="store_true", help="no sound effects")
     ap.add_argument("--music-db", type=float, default=-7.0, help="music level against the effects (dB)")
     ap.add_argument("--seed", type=int, default=11, help="change for different random detail in the effects")
-    ap.add_argument("--preset", default=str(DEFAULT_PRESET), help="look preset JSON (loudness, fades)")
+    ap.add_argument("--preset", default=str(DEFAULT_PRESET), help="look preset JSON (loudness, fades, delivery)")
+    ap.add_argument("--hevc", action="store_true", help="compress the upload copy as H.265 (about 30 %% smaller)")
+    ap.add_argument("--no-compress", action="store_true", help="keep the full-quality master as the output")
+    ap.add_argument("--keep-master", action="store_true", help="also keep <out>_master.mp4 (full quality)")
     args = ap.parse_args()
 
     try:
@@ -52,7 +57,8 @@ def main():
 
     video = Path(args.video)
     tl = json.loads(Path(args.timeline).read_text(encoding="utf-8"))
-    A = json.loads(Path(args.preset).read_text(encoding="utf-8"))["audio"]
+    P = json.loads(Path(args.preset).read_text(encoding="utf-8"))
+    A = P["audio"]
     out = Path(args.out) if args.out else video.with_name(video.stem + "_sound.mp4")
     total = float(tl["duration"])
     N = int((total + 0.5) * SR)
@@ -437,14 +443,26 @@ def main():
     write_wav(stems / "sfx.wav", sfx)
     write_wav(stems / "music.wav", music)
     write_wav(stems / "mix.wav", mix)
+    # master: the rendered picture untouched + the loudness-normalised mix; then the upload copy (same resolution)
+    master = out.with_name(out.stem + "_master.mp4")
     r = subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(video), "-i",
                         str(stems / "mix.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af",
                         f"loudnorm=I={A['loudness_lufs']}:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a",
-                        "192k", "-t", f"{total}", "-movflags", "+faststart", str(out)])
+                        "256k", "-t", f"{total}", "-movflags", "+faststart", str(master)])
     if r.returncode != 0:
         sys.exit("ffmpeg failed")
     n_cues = sum(1 for c in cues if c)
-    print(f"wrote {out} ({n_cues} cues) and stems in {stems.name}/")
+    if args.no_compress:
+        master.replace(out)
+        print(f"wrote {out} ({n_cues} cues, not compressed) and stems in {stems.name}/")
+        return
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from compress import deliver
+    big = master.stat().st_size / 1e6
+    small = deliver(master, out, P.get("delivery", {}), hevc=args.hevc)
+    if not args.keep_master:
+        master.unlink()
+    print(f"wrote {out} ({n_cues} cues, {big:.1f} MB -> {small:.1f} MB, same resolution) and stems in {stems.name}/")
 
 
 if __name__ == "__main__":

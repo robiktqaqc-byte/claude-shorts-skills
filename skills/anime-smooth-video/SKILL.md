@@ -81,9 +81,14 @@ Script ada di `~/.claude/skills/anime-smooth-video/scripts/` (`<S>` di bawah).
    Lihat juga 2-3 frame tepat di tengah transisi (waktunya di `<slug>_timeline.json`: `end - x/2`). Cek: framing
    berubah dari shot ke shot (tidak datar), fokus tajam di subjek, tidak ada bayangan ganda yang aneh, payoff
    mendapat zoom. Perbaiki plan dan render ulang kalau perlu.
-7. **Kirim:** MP4 final (buat salinan ringan untuk upload: `ffmpeg -i <slug>.mp4 -c:v libx264 -crf 23 -preset slow
-   -movflags +faststart <slug>_reels.mp4`), plus paket After Effects: satu folder berisi `<slug>_ae.jsx`,
-   `frames/` (gambarnya), MP4 dan stem audionya, di-zip. Buat `.jsx` dengan audionya:
+7. **Kirim:** `<slug>_final.mp4` dari `sound.py` **sudah dikompres** untuk upload: resolusi dan fps tetap
+   (1080x1920, 30 fps), ukurannya sekitar 4x lebih kecil (16 dtk ≈ 10 MB), H.264 + AAC, kualitas praktis sama
+   (cek: SSIM terhadap master ≥ 0,95, lihat crop 100 %). Jangan pernah menurunkan resolusi untuk mengecilkan file.
+   - `--hevc` di `sound.py`: H.265, sekitar 30 % lebih kecil lagi (16 dtk ≈ 6,6 MB).
+   - Batas ukuran pasti (mis. aplikasi chat): `python <S>/compress.py <slug>_final.mp4 --target-mb 8`.
+   - `--keep-master` menyimpan juga versi kualitas penuh untuk diedit.
+   Paket After Effects: satu folder berisi `<slug>_ae.jsx`, `frames/` (gambarnya), MP4 final dan stem audionya,
+   di-zip. Buat `.jsx` dengan audionya:
    `python <S>/ae_export.py <slug>_timeline.json --rendered <slug>_final.mp4 --music <slug>_final_stems/mix.wav`.
 
 ## After Effects
@@ -109,4 +114,5 @@ simpan di preset salinan pribadinya (bukan di repo publik).
 - `preset.json`: tampilan dan bahasa kamera rumah (dikunci).
 - `scripts/smooth_video.py`: gambar → plan + storyboard → MP4 + timeline (+ `.jsx` dengan `--ae`).
 - `scripts/sound.py`: efek suara per cue + suara transisi + musik orisinal → MP4 final + stem.
+- `scripts/compress.py`: kompres untuk upload tanpa mengubah resolusi (`--hevc`, `--target-mb`).
 - `scripts/ae_export.py`: timeline → script After Effects.

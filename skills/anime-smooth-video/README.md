@@ -31,8 +31,8 @@ Sudah dicoba pada paket 30 gambar resep mi goreng instan: 30 gambar menjadi 22 s
 ## Cara kerja
 
 ```
-folder gambar ──► cek + draf plan + storyboard ──► Claude menyutradarai plan ──► render video ──► suara ──► QA ──► kirim
-                  (smooth_video.py --check-only)    (<slug>_plan_director.json)   (smooth_video.py) (sound.py)       MP4 + paket AE
+folder gambar ──► cek + draf plan + storyboard ──► Claude menyutradarai plan ──► render video ──► suara + kompres ──► QA ──► kirim
+                  (smooth_video.py --check-only)    (<slug>_plan_director.json)   (smooth_video.py) (sound.py)              MP4 kecil + paket AE
 ```
 
 1. **Analisis gambar** (`smooth_video.py --check-only`)
@@ -54,7 +54,11 @@ folder gambar ──► cek + draf plan + storyboard ──► Claude menyutrada
    - Grade di ffmpeg: hangat, saturasi, shadow terangkat, glow, vignette, grain. Nama akun digambar di zona aman.
    - Hasil: MP4, `<slug>_timeline.json` (waktu + kamera setiap gambar, 10 keyframe per detik), opsional `.jsx`.
 4. **Suara** (`sound.py`): efek per cue, suara transisi, musik, mixing -14 LUFS, stem.
-5. **QA**: timeline gambar per 0,5 detik, frame di tengah transisi, spektrogram dan level audio.
+5. **Kompres untuk upload** (`compress.py`, otomatis di akhir `sound.py`): resolusi dan fps tetap, H.264 CRF 23
+   dengan batas 4,5 Mb/s (setara yang dipakai Reels/Shorts/TikTok setelah upload), x264 `slow` + adaptive
+   quantization, AAC 160 kb/s, faststart. Video 16 dtk turun dari ±45 MB ke ±10 MB (H.265: ±6,6 MB), SSIM 0,96
+   terhadap master. File besar terutama karena film grain (bintik acak tiap frame), bukan karena resolusi.
+6. **QA**: timeline gambar per 0,5 detik, frame di tengah transisi, spektrogram dan level audio.
 
 ## Bahasa kamera
 
@@ -107,6 +111,7 @@ Perintah manual:
 python scripts/smooth_video.py frames/ --check-only --out out/video.mp4
 python scripts/smooth_video.py frames/ --plan out/video_plan.json --out out/video.mp4 --ae
 python scripts/sound.py out/video.mp4 out/video_timeline.json --out out/video_final.mp4
+python scripts/compress.py out/video_final.mp4 --target-mb 8        (hanya kalau perlu ukuran pasti)
 python scripts/ae_export.py out/video_timeline.json --rendered out/video_final.mp4 --music out/video_final_stems/mix.wav
 ```
 
