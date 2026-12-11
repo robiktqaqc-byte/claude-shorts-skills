@@ -74,7 +74,13 @@ Setup: ffmpeg on PATH; `pip install yt-dlp faster-whisper pillow`. Scripts are i
      cooked, yolk whole then broken); these dissolve into each other.
    - `motion`: `push_in` default, `shake` for chopping/hitting, `pan_*`/`tilt_*` for pouring or tossing,
      `pull_out` for a reveal, `still` for a short insert.
-   - `transition`: `cut` everywhere in the first 3 s; `morph` is allowed after that, mostly around CORE shots.
+   - `transition`: `cut` (with a small punch-in), `whip` (whip pan + motion blur), `zoom` (zoom-through),
+     `flash` (white flash, good right before the PAYOFF) or `morph` (dissolve, only after 3 s). Mix them: a video
+     with only cuts or only morphs feels flat.
+   - `focus`: `[x, y]` (0-1) of what matters in the frame (the yolk, the knife); the dynamic camera pushes and
+     crash-zooms toward it. Default `[0.5, 0.45]`.
+   - The camera is dynamic by default (punch-ins on hits, rolls, pans, a crash zoom in the PAYOFF, directions that
+     alternate shot to shot, also on clips). `assemble.py --calm` gives the old gentle zooms.
    - `continuity`: every object that comes back (wok, counter, hands, plate), described once, exactly. A line is
      added to a prompt when its name appears in that shot.
    - **Flipbook** (`"play": "flipbook"`) for every shot where something visibly moves. Each `keyframes` entry is one
