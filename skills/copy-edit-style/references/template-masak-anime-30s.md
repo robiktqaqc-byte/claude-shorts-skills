@@ -4,8 +4,19 @@ Dibangun dari: a viral anime-style outdoor cooking Reel (30 s, ~600K views, word
 2026-12-11), diukur cut demi cut dengan `cut_map.py`. Contoh pertama: mie ayam di warung dengan karakter
 pengguna. Dipakai untuk **setiap menu** tanpa mencari referensi lagi.
 
+## Koki tetap (karakter pengguna)
+Di setiap project, yang memasak selalu karakter pengguna. Deskripsinya (dipakai apa adanya di `continuity`):
+> Pria Indonesia ramah, usia 30-an, rambut hitam pendek rapi, kacamata persegi hitam, kumis tipis dan janggut
+> tipis, senyum hangat, jaket hoodie hijau zaitun di atas kaos hitam (tali ransel biru dongker kalau di luar).
+> Tangannya cokelat muda, lengan jaket digulung sampai lengan bawah.
+
+Gaya karakternya sama dengan template (anime lukis cat air yang hangat). Gerak khasnya: **mengedip ke kamera**
+dengan senyum kecil, dipakai di shot 26. Gambar acuannya `ref/character.png`: satu frame dari klip karakter
+pengguna, wajah menghadap kamera dan mata terbuka. Kalau project belum punya file itu, minta klip atau gambar
+karakternya sekali.
+
 ## Project baru: alurnya
-1. Pengguna memberi **1 gambar**: hidangan jadi (menu + gaya + tempat). Kalau ada karakter, gambar karakternya juga.
+1. Pengguna memberi **1 gambar**: hidangan jadi (menu + gaya + tempat). Kokinya selalu karakter di atas.
 2. Claude membaca gambar itu: nama menu, bahan yang terlihat, wadah, meja/tempat, cahaya, palet.
    Gambar itu masuk sebagai `frames/24a` (hero shot) dan jadi patokan gaya.
 3. Claude menyalin `templates/masak-anime-30s.shotsheet.json` ke folder project, lalu menulis ulang isi tiap

@@ -1,6 +1,6 @@
 ---
 name: copy-edit-style
-description: Make anime cooking Reels from ONE image with a saved, locked template ("masak anime 30 detik", 26 shots, cut times, jump cuts, shot-size ladder, locked camera, foley only): the user gives the finished dish (plus their character), Claude writes ONE Gemini message for every image, takes the images back unnamed, names and checks them, then animates and assembles the MP4 with anime-cel-motion and video-maker. Also copies the edit of a NEW reference cut by cut (cut_map.py) onto the user's own content and character, never its story. Use when the user sends one food image for a video, says "project baru", "buat video dari gambar ini", "pakai template", "tiru gaya edit", "tiru cut to cut", "transisinya sama", "pakai karakter saya". Not for: a story breakdown only (video-maker mode A), or joining finished images (anime-smooth-video).
+description: Make anime cooking Reels from ONE image with a saved, locked template ("masak anime 30 detik", 26 shots, cut times, jump cuts, shot-size ladder, locked camera, foley only): the user gives the finished dish, the cook is always their saved character, Claude writes ONE Gemini message for every image, takes the images back unnamed, names and checks them, then animates and assembles the MP4 with anime-cel-motion and video-maker. Also copies the edit of a NEW reference cut by cut (cut_map.py) onto the user's own content and character, never its story. Use when the user sends one food image for a video, says "project baru", "buat video dari gambar ini", "pakai template", "tiru gaya edit", "tiru cut to cut", "transisinya sama", "pakai karakter saya". Not for: a story breakdown only (video-maker mode A), or joining finished images (anime-smooth-video).
 ---
 
 # Copy edit style (cut to cut, own content, own character)
@@ -22,9 +22,10 @@ No reference needed: the concept, style and edit are saved in `references/templa
 `templates/masak-anime-30s.shotsheet.json` (cut times, angles, moves, transitions; worked example: chicken
 noodles in a warung).
 1. Read the image: dish, visible ingredients, serving bowl/plate, table and place, light, palette. Copy it to
-   `<project>/frames/24a.<ext>` (the hero hold). A character image (or a frame of their character clip) goes to
-   `<project>/ref/character.png`; describe it in the `the cook` continuity line. No character: follow the
-   template's no-character line.
+   `<project>/frames/24a.<ext>` (the hero hold). The cook is ALWAYS the user's fixed character, already
+   described in the template's `the cook` line (see the template doc): keep it word for word. Its reference is
+   `<project>/ref/character.png`, a frame of their character clip (face to camera, eyes open); if the project has
+   none, ask for the clip or image once. Another character only if the user asks.
 2. Copy the template sheet to `<project>/shotsheet.json`. Keep every `id`, `dur`, `angle`, `motion`,
    `transition`; rewrite `keyframes`, `hands`, `continuity`, `style.light`/`palette`, `promise`, `payoff` with this
    dish's real steps, one per role in the template table. Set every prop and the place from the image, so the
