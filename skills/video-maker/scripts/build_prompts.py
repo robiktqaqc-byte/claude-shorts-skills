@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turn a shot sheet (JSON) into copy-paste image prompts for Gemini, and check it against the formula.
+"""Turn a shot sheet (JSON) into copy-paste Gemini prompts (images, then photo-to-video), and check the formula.
 
 Writes PROMPTS.md next to the shot sheet (or --out): one block per keyframe, in the order to generate them,
 with the file name to save it as and which earlier images to attach for consistency.
@@ -10,6 +10,7 @@ Example:
 """
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -115,6 +116,21 @@ def prompt_text(sheet, shot, k):
     return "\n".join(lines)
 
 
+def video_prompt(sheet, shot):
+    kfs = shot["keyframes"]
+    secs = max(4, math.ceil(shot["dur"] * 2))
+    lines = ["Animate the attached image into a short video. Keep the art style, the framing, the colors and every "
+             "object exactly as in the image.",
+             f"Action: {kfs[0]}."]
+    if len(kfs) > 1:
+        lines.append("It ends looking like this: " + " Then: ".join(k.rstrip(".") for k in kfs[1:]) + ".")
+    lines.append("Real-time, natural motion of the hands and the food; steam and heat move gently. "
+                 + ("The camera shakes slightly with each hit." if shot.get("motion") == "shake"
+                    else "The camera stays still."))
+    lines.append(f"About {secs} seconds. No new objects, no faces, no text, no cuts.")
+    return "\n".join(lines)
+
+
 def build(sheet):
     first = sheet["shots"][0]
     anchor = keyframe_name(first, 0)
@@ -122,6 +138,9 @@ def build(sheet):
           "Generate in this order in Gemini. Save each image under `frames/` with the exact file name given.",
           f"`{anchor}` is the **style anchor**: generate it first, regenerate until you love it, then attach it to "
           "every later prompt. Start a new chat if the style drifts, attaching the anchor again.", "",
+          "**Motion (makes the video alive):** after the images, use each shot's *video prompt* in Gemini "
+          "(photo-to-video): attach that shot's `a` image and save the clip as `frames/<id>.mp4`. A shot with a clip "
+          "uses it; a shot without one is animated from its stills. Start with the CORE and PAYOFF shots.", "",
           f"Promise: {sheet.get('promise', '-')}  ", f"Payoff: {sheet.get('payoff', '-')}", ""]
     t = 0.0
     for shot in sheet["shots"]:
@@ -136,6 +155,9 @@ def build(sheet):
                 attach.append(f"`{keyframe_name(shot, k - 1)}` (previous moment)")
             md.append(f"**Save as `frames/{name}`**" + (f" · attach {', '.join(attach)}" if attach else ""))
             md += ["```", prompt_text(sheet, shot, k), "```", ""]
+        md.append(f"**Video prompt (Gemini photo-to-video), save as `frames/{shot['id']}.mp4`** · attach "
+                  f"`{keyframe_name(shot, 0)}`")
+        md += ["```", video_prompt(sheet, shot), "```", ""]
         t += shot["dur"]
     return "\n".join(md)
 

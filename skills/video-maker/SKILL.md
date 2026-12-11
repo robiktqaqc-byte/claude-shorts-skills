@@ -11,8 +11,11 @@ One tool, two modes that feed each other:
 reference video --(A: break down)--> formula card --(B: make)--> shot sheet -> Gemini images -> MP4
 ```
 
-Split of work in mode B: **Gemini makes the images, Claude makes the video.** Sound and music are not in scope
-yet (`assemble.py --audio` can mux a finished track).
+Split of work in mode B: **Gemini makes the images and the motion clips, Claude plans, checks and edits the video.**
+Claude cannot generate real motion (hands stirring, yolk flowing) from stills: it has no video model. From stills
+alone `assemble.py` can only zoom, pan, dissolve and add steam/sizzle/handheld drift, which still reads as a
+slideshow. For a living video, each shot needs a clip from Gemini's photo-to-video (Veo). Sound and music are not in
+scope yet (`assemble.py --audio` can mux a finished track).
 
 Saved formulas (read the one that fits before mode B):
 - `references/formula-anime-process-montage.md`: 10-15 s wordless anime-style process montage (materials, steps,
@@ -87,11 +90,15 @@ Setup: ffmpeg on PATH; `pip install yt-dlp faster-whisper pillow`. Scripts are i
    - If the style drifts, start a new chat and attach the anchor again.
 6. **Check the frames before animating:** same style as the anchor, same objects, no text or watermark, no broken
    hands, subject away from the bottom 25 % (Reels/Shorts UI). Ask for a regenerate of a bad frame by its file name.
-7. **Animate** (about 4-5 s of render per second of video):
+7. **Clips (for real motion).** For each shot, use its *video prompt* from `PROMPTS.md` in Gemini
+   (photo-to-video), attach the shot's `a` image and save the clip as `<project>/frames/<id>.mp4`. Start with CORE
+   and PAYOFF shots if runs are limited. A shot with a clip uses it (`clip_start` / `clip_speed` in the shot pick
+   the part); a shot without one falls back to its stills with life layers (`--no-life` turns them off).
+8. **Assemble** (about 4-5 s of render per second of video):
    ```
    python <S>/assemble.py <project>/shotsheet.json --out <project>/out/<slug>.mp4
    ```
-8. **QA with mode A** on our own render, and compare with the formula's target numbers:
+9. **QA with mode A** on our own render, and compare with the formula's target numbers:
    ```
    python <S>/reverse_short.py <project>/out/<slug>.mp4 --no-whisper --out <project>/qa
    ```
@@ -101,7 +108,7 @@ Setup: ffmpeg on PATH; `pip install yt-dlp faster-whisper pillow`. Scripts are i
 ## Files
 - `scripts/reverse_short.py`: mode A measuring (download, cuts, words, stills, timeline, `measure.md`).
 - `scripts/build_prompts.py`: shot sheet -> formula check + `PROMPTS.md`.
-- `scripts/assemble.py`: keyframes -> MP4 (`--placeholders` to test timing, `--audio` to add a track later).
+- `scripts/assemble.py`: clips and/or keyframes -> MP4 (`--placeholders` to test timing, `--audio` to add a track).
 - `references/breakdown-template.md`: the breakdown sections for mode A.
 - `references/formula-*.md`: saved formulas.
 - `templates/shotsheet.example.json`: a complete 13-shot example (village fried rice, runny-yolk payoff).

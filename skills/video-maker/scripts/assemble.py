@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""Animate the Gemini keyframes of a shot sheet into one vertical MP4.
+"""Build one vertical MP4 from a shot sheet, using a video clip or stills for each shot.
 
-Each shot gets its duration from the shot sheet and is animated from its 1-3 still keyframes:
-  motion      push_in, pull_out, pan_left, pan_right, tilt_up, tilt_down, still, shake
-  keyframes   several stills in one shot dissolve into each other (the "AI morph" look)
-  transition  "cut" (hard cut) or "morph" (0.25 s dissolve) into the next shot
+For each shot, in this order:
+  1. a video clip <frames>/<id>.mp4 (.mov/.webm/.m4v), e.g. made in Gemini (Veo) from the shot's keyframe:
+     real motion. Cover-fitted, trimmed to the shot's duration ("clip_start" and "clip_speed" in the shot adjust it).
+  2. otherwise its stills <frames>/<id><a|b|c>.png (.jpg/.jpeg/.webp), animated:
+     motion      push_in, pull_out, pan_left, pan_right, tilt_up, tilt_down, still, shake
+     keyframes   several stills in one shot dissolve into each other
+     life layers rising steam, oil sizzle sparks and a slight handheld drift, picked from the keyframe text
+                 (or set "fx": ["steam", "sizzle"] / [] in the shot); --no-life turns them off
+  transition "cut" (hard cut) or "morph" (0.25 s dissolve) into the next shot.
 
-Images are read from <frames>/<id><a|b|c>.png (also .jpg/.jpeg/.webp), any size: they are cover-fitted.
---placeholders draws labelled cards for missing images, to check timing before generating anything.
+--placeholders draws labelled cards for shots with no clip and no stills, to check timing first.
 
 Example:
   python assemble.py shotsheet.json --frames frames --out out/short.mp4
@@ -25,9 +29,12 @@ from pathlib import Path
 
 LETTERS = "abcdefgh"
 EXTS = (".png", ".jpg", ".jpeg", ".webp")
+VIDEO_EXTS = (".mp4", ".mov", ".webm", ".m4v")
 MORPH = 0.25       # seconds of dissolve between shots with transition "morph"
 KF_FADE = 0.25     # seconds of dissolve between keyframes inside a shot
-HEADROOM = 1.25    # keyframes are pre-scaled to this x output size, so zooms stay sharp
+HEADROOM = 1.25    # stills are pre-scaled to this x output size, so zooms stay sharp
+STEAM_WORDS = ("steam", "sizzl", "hot oil", "boil", "wok", "pan", "smok")
+SIZZLE_WORDS = ("oil", "sizzl", "fried", "fry", "frying")
 
 
 def ease(p):
@@ -59,17 +66,18 @@ def motion_at(kind, p, lt, rng_seed):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Animate shot-sheet keyframes into a vertical MP4 (no AI video needed).")
+    ap = argparse.ArgumentParser(description="Shot sheet + clips or stills -> one vertical MP4.")
     ap.add_argument("shotsheet", help="shot sheet JSON")
-    ap.add_argument("--frames", default=None, help="folder with the keyframes (default: frames/ next to the sheet)")
+    ap.add_argument("--frames", default=None, help="folder with clips/keyframes (default: frames/ next to the sheet)")
     ap.add_argument("--out", default="out/montage.mp4", help="output MP4")
-    ap.add_argument("--placeholders", action="store_true", help="draw labelled cards for missing keyframes")
+    ap.add_argument("--placeholders", action="store_true", help="draw labelled cards for missing shots")
+    ap.add_argument("--no-life", action="store_true", help="no steam, sizzle or handheld drift on stills")
     ap.add_argument("--audio", default=None, help="optional audio file to mux in (cut to the video length)")
     ap.add_argument("--crf", type=int, default=18, help="x264 quality (lower = better, bigger)")
     args = ap.parse_args()
 
     try:
-        from PIL import Image, ImageDraw, ImageFont
+        from PIL import Image, ImageDraw, ImageFilter, ImageFont
     except ImportError:
         sys.exit("Pillow is not installed: pip install pillow")
     if not shutil.which("ffmpeg"):
@@ -81,6 +89,7 @@ def main():
     fps = int(sheet.get("fps", 30))
     frames_dir = Path(args.frames) if args.frames else sheet_path.with_name("frames")
     SW, SH = int(W * HEADROOM), int(H * HEADROOM)
+    life = not args.no_life
 
     def font(size):
         try:
@@ -107,24 +116,106 @@ def main():
         x, y = (img.width - SW) // 2, (img.height - SH) // 2
         return img.crop((x, y, x + SW, y + SH))
 
-    # load keyframes
+    # find a clip or the stills for every shot
     shots = sheet["shots"]
-    missing = []
-    images = []
+    missing, images, clips = [], [], []
     for i, shot in enumerate(shots):
+        clip = next((frames_dir / f"{shot['id']}{e}" for e in VIDEO_EXTS if (frames_dir / f"{shot['id']}{e}").exists()),
+                    None)
+        clips.append(clip)
         row = []
-        for k in range(len(shot["keyframes"])):
-            base = frames_dir / f"{shot['id']}{LETTERS[k]}"
-            f = next((base.with_suffix(e) for e in EXTS if base.with_suffix(e).exists()), None)
-            if f:
-                row.append(cover(Image.open(f)))
-            elif args.placeholders:
-                row.append(placeholder(i, shot, k))
-            else:
-                missing.append(base.name + ".png")
+        if clip is None:
+            for k in range(len(shot["keyframes"])):
+                base = frames_dir / f"{shot['id']}{LETTERS[k]}"
+                f = next((base.with_suffix(e) for e in EXTS if base.with_suffix(e).exists()), None)
+                if f:
+                    row.append(cover(Image.open(f)))
+                elif args.placeholders:
+                    row.append(placeholder(i, shot, k))
+                else:
+                    missing.append(base.name + ".png")
         images.append(row)
     if missing:
         sys.exit(f"missing keyframes in {frames_dir}: {', '.join(missing)}\n(use --placeholders to test timing)")
+    n_clips = sum(c is not None for c in clips)
+    print(f"{n_clips} shot(s) from video clips, {len(shots) - n_clips} from stills"
+          + (" with life layers" if life and n_clips < len(shots) else ""))
+
+    # which life layers each still shot gets
+    def fx_for(shot):
+        if "fx" in shot:
+            return set(shot["fx"])
+        text = (" ".join(shot["keyframes"]) + " " + shot.get("beat", "")).lower()
+        fx = set()
+        if any(w in text for w in STEAM_WORDS):
+            fx.add("steam")
+        if any(w in text for w in SIZZLE_WORDS):
+            fx.add("sizzle")
+        return fx
+
+    fxs = [fx_for(s) if life else set() for s in shots]
+
+    # steam sprites: soft white puffs in a few sizes and strengths
+    sprite_sizes = [int(W * f) for f in (0.12, 0.17, 0.23, 0.30, 0.38)]
+    sprites = {}
+    if life:
+        for sz in sprite_sizes:
+            base = Image.new("L", (sz, sz), 0)
+            ImageDraw.Draw(base).ellipse((sz * 0.2, sz * 0.2, sz * 0.8, sz * 0.8), fill=255)
+            base = base.filter(ImageFilter.GaussianBlur(sz * 0.12))
+            for lvl in range(1, 6):
+                a = base.point(lambda v, lvl=lvl: int(v * 0.07 * lvl))
+                spr = Image.new("RGBA", (sz, sz), (255, 252, 245, 0))
+                spr.putalpha(a)
+                sprites[(sz, lvl)] = spr
+
+    def add_life(img, i, lt):
+        fx = fxs[i]
+        if not fx:
+            return img
+        base = img.convert("RGBA")
+        rng = random.Random(i * 7919)
+        if "steam" in fx:
+            period = 1.8
+            for p in range(9):
+                x0 = rng.uniform(0.30, 0.70) * W
+                y0 = rng.uniform(0.42, 0.55) * H
+                sway = rng.uniform(0.02, 0.05) * W
+                age = ((lt + p * period / 9) % period) / period
+                x = x0 + sway * math.sin(age * 5 + p)
+                y = y0 - age * 0.30 * H
+                sz = sprite_sizes[min(int(age * len(sprite_sizes)), len(sprite_sizes) - 1)]
+                lvl = max(1, min(5, round(5 * math.sin(math.pi * age))))
+                spr = sprites[(sz, lvl)]
+                base.alpha_composite(spr, (int(x - sz / 2), int(y - sz / 2)))
+        if "sizzle" in fx:
+            over = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            d = ImageDraw.Draw(over)
+            fr = random.Random(i * 104729 + int(lt * fps))
+            for _ in range(14):
+                x = fr.uniform(0.28, 0.72) * W
+                y = fr.uniform(0.36, 0.60) * H
+                r = fr.uniform(2, 6)
+                d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 244, 210, fr.randint(120, 230)))
+            base.alpha_composite(over)
+        return base.convert("RGB")
+
+    # video clips: decoded per shot, kept only while needed
+    clip_cache = {}
+
+    def clip_frames(i):
+        if i not in clip_cache:
+            for k in [k for k in clip_cache if k < i - 1]:
+                del clip_cache[k]
+            r = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", str(clips[i]), "-an", "-vf",
+                                f"fps={fps},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}",
+                                "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True)
+            n = W * H * 3
+            frames = [r.stdout[o:o + n] for o in range(0, len(r.stdout) - n + 1, n)]
+            if not frames:
+                sys.exit(f"could not read video clip {clips[i]}")
+            clip_cache[i] = frames
+        return clip_cache[i]
 
     starts, t = [], 0.0
     for s in shots:
@@ -136,6 +227,10 @@ def main():
     def render_shot(i, lt):
         shot = shots[i]
         dur = shot["dur"]
+        if clips[i] is not None:
+            frames = clip_frames(i)
+            ct = shot.get("clip_start", 0.0) + max(lt, 0.0) * shot.get("clip_speed", 1.0)
+            return Image.frombytes("RGB", (W, H), frames[min(int(ct * fps), len(frames) - 1)])
         kfs = images[i]
         seg = dur / len(kfs)
         # which keyframe, with a dissolve around each keyframe boundary
@@ -152,12 +247,17 @@ def main():
             if since < fade / 2:
                 img = Image.blend(kfs[k - 1], img, 0.5 + since / fade)
         z, dx, dy = motion_at(shot.get("motion", "push_in"), lt / dur, max(lt, 0.0), i * 1000)
+        if life:  # a little room, then a slow handheld drift
+            z *= 1.03
+            dx = max(-1.0, min(1.0, dx + 0.35 * math.sin(lt * 1.7 + i)))
+            dy = max(-1.0, min(1.0, dy + 0.35 * math.sin(lt * 1.3 + 2 * i)))
         # output pixel (x, y) -> source pixel
         a = HEADROOM / z
         mx, my = (SW - W * a) / 2, (SH - H * a) / 2
         cx = mx + dx * mx
         cy = my + dy * my
-        return img.transform((W, H), Image.AFFINE, (a, 0, cx, 0, a, cy), resample=Image.BICUBIC)
+        frame = img.transform((W, H), Image.AFFINE, (a, 0, cx, 0, a, cy), resample=Image.BICUBIC)
+        return add_life(frame, i, max(lt, 0.0))
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
