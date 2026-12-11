@@ -1,0 +1,32 @@
+{
+  "name": "painted-anime",
+  "about": "The house look for every video. Change a value here only when the user wants the look itself to change; for one video, use the command-line flags.",
+  "size": "1080x1920",
+  "fps": 30,
+  "seconds_per_image": 0.5,
+  "hold": 0.3,
+  "last_hold": 0.6,
+  "transition": {
+    "auto": "flow morph when two images are the same scene, a soft warm dissolve when they are not",
+    "flow_max_jump": 0.06,
+    "dissolve_light": 0.12
+  },
+  "camera": {
+    "push_in": 0.06,
+    "sway": 0.25
+  },
+  "grade": {
+    "saturation": 1.08,
+    "warmth": 0.04,
+    "lift_shadows": 0.03,
+    "glow": 0.18,
+    "glow_radius": 18,
+    "vignette": 0.35,
+    "grain": 5
+  },
+  "audio": {
+    "fade_in": 0.4,
+    "fade_out": 1.2,
+    "loudness_lufs": -14
+  }
+}

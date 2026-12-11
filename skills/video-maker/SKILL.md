@@ -1,15 +1,14 @@
 ---
 name: video-maker
-description: Video-making tool for vertical shorts in three modes. (A) Break down a reference video from a link (YouTube Shorts, TikTok, Facebook/Instagram Reels) or a file - measures cuts, pace, words per second and the first 3 seconds, makes stills and a 0.5 s timeline, then writes a beat map, hook and retention analysis, a reusable formula card and new variants. (B) Make a new video from a formula - a shot sheet checked against the formula, copy-paste Gemini image prompts per keyframe with a style anchor, and a script that animates the stills into a 1080x1920 MP4 with zooms, pans, chop shakes and morph dissolves (no AI video generator). (C) Photo sequence - plan ~30 images that are one continuous scene, write a Gemini prompt per image (each an edit of the previous one, matched to an example image from Google Flow), then morph them with optical flow into a smooth ~15 s vertical MP4. Use when the user gives a video link to analyse, "bedah", "reverse engineer", "pelajari", "tiru formula", or asks to make a video, Reel or Short from a reference or formula, "buat video", "prompt Gemini per shot", "video masak anime", "montase proses anime", "30 foto Gemini jadi video", "foto berurutan", "transisi halus", "photo sequence".
+description: Video-making tool for vertical shorts in two modes. (A) Break down a reference video from a link (YouTube Shorts, TikTok, Facebook/Instagram Reels) or a file - measures cuts, pace, words per second and the first 3 seconds, makes stills and a 0.5 s timeline, then writes a beat map, hook and retention analysis, a reusable formula card and new variants. (B) Make a new video from a formula - a shot sheet checked against the formula, copy-paste Gemini image prompts per keyframe with a style anchor, and a script that animates the stills into a 1080x1920 MP4 with zooms, pans, chop shakes and morph dissolves (no AI video generator). Use when the user gives a video link to analyse, "bedah", "reverse engineer", "pelajari", "tiru formula", or asks to make a video, Reel or Short from a reference or formula, "buat video", "prompt Gemini per shot", "video masak anime", "montase proses anime".
 ---
 
 # Video maker
 
-One tool, three modes:
+One tool, two modes that feed each other:
 
 ```
 reference video --(A: break down)--> formula card --(B: make)--> shot sheet -> Gemini images -> MP4
-example image (Flow) --(C: sequence)--> 30-frame plan -> 30 Gemini images -> smooth morph MP4
 ```
 
 Split of work in mode B: **Gemini makes the images and the motion, Claude plans, checks and edits.** Claude has no
@@ -136,54 +135,11 @@ Setup: ffmpeg on PATH; `pip install yt-dlp faster-whisper pillow`. Scripts are i
    Check `qa/timeline.jpg`: hook in the first frame, promise visible mid-video, last frame is the payoff. Send the
    user the MP4 and the timeline.
 
-## Mode C: photo sequence (30 Gemini images, smooth morphs)
-One continuous scene, ~30 images, each a small step after the previous one; `sequence.py` morphs each image into
-the next with optical flow (shapes move, no double image) and a slow push-in over the whole video. No cuts.
-Gemini makes all the images. The user's example image (usually made in Google Flow) only sets the look.
-
-1. **Topic + example.** Agree the topic, the HOOK (frame 01 shows the subject) and the PAYOFF (last frame). Put the
-   example image in `<project>/reference.png` and look at it: write its look, light and palette into `style`.
-2. **Plan.** Copy `templates/sequence.example.json` to `<project>/sequence.json` and rewrite `frames`:
-   - About 30 frames for 15 s (0.5 s each); 24-36 is fine. `"beat": "HOOK"` on 01, `"PAYOFF"` on the last.
-   - **One small change per frame**, in time order. The camera, room and framing never change (`stage`); the
-     subject moves, grows, fills, changes colour. A big jump (new angle, new room) breaks the morph: split it
-     into 2-3 frames, or end the sequence there.
-   - `continuity`: every object that stays, described once, exactly.
-3. **Prompts.**
-   ```
-   python <S>/sequence_prompts.py <project>/sequence.json --frames <project>/frames
-   ```
-   Fix every WARN. It writes `SEQUENCE_PROMPTS.md`: frame 01 is made from the example; every later frame is an
-   **edit** of the previous image with the example attached again, which keeps the 30 images one scene. A new
-   Gemini chat every 8 images keeps the style from drifting.
-4. **Gemini (the user).** Generate `01`, send it to Claude to check against the example, then the rest in order.
-   Save as `<project>/frames/01.png` ... `30.png`. A bad image is regenerated before going on: later ones build on it.
-5. **Check the jumps** (seconds, no render):
-   ```
-   python <S>/sequence.py <project>/frames --check-only
-   ```
-   It lists pairs that jump far more than the rest, and names the odd image out. Regenerate it as a step between its
-   neighbours (attach both), or remove it.
-6. **Render + finish** (about 4-5 s of render per second of video):
-   ```
-   python <S>/sequence.py <project>/frames --out <project>/out/seq.mp4 --sheet <project>/out/seq_sheet.json
-   python <S>/finish.py <project>/out/seq.mp4 <project>/out/seq_sheet.json --out <project>/out/seq_final.mp4
-   ```
-   `--duration` (default 15), `--hold` (part of each image that stands still, default 0.3; lower = more fluid),
-   `--loop` (last image morphs back into the first), `--drift 0` (no camera move), `--morph fade` (no OpenCV).
-   `finish.py` adds the lo-fi track, a chime on the last image and the warm grade.
-7. Send the user the MP4 and say which pairs, if any, still jump.
-
-Setup for mode C: `pip install opencv-python-headless numpy pillow` (without OpenCV it falls back to dissolves).
-
 ## Files
 - `scripts/reverse_short.py`: mode A measuring (download, cuts, words, stills, timeline, `measure.md`).
 - `scripts/build_prompts.py`: shot sheet -> formula check + `PROMPTS.md`.
 - `scripts/finish.py`: sound effects + lo-fi backing track + warm grade -> final MP4 and stems.
 - `scripts/assemble.py`: clips and/or keyframes -> MP4 (`--placeholders` to test timing, `--audio` to add a track).
-- `scripts/sequence_prompts.py`: mode C plan -> checks + `SEQUENCE_PROMPTS.md` (one Gemini prompt per image).
-- `scripts/sequence.py`: mode C images -> jump check + smooth optical-flow morph MP4 (+ a sheet for `finish.py`).
 - `references/breakdown-template.md`: the breakdown sections for mode A.
 - `references/formula-*.md`: saved formulas.
 - `templates/shotsheet.example.json`: a complete 13-shot example (village fried rice, runny-yolk payoff).
-- `templates/sequence.example.json`: a complete 30-frame mode C plan (milk bread from flour to the first torn slice).
