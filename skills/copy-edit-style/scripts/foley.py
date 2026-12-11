@@ -252,6 +252,12 @@ def main():
     for s in shots:
         starts.append(t)
         t += s["dur"]
+    hook = sheet.get("hook")
+    if hook:  # the finished dish flashes first: shot 1 starts later, a bowl is set down under the flash
+        hd = float(hook.get("dur", 0.5))
+        shots = [dict(shots[0], dur=shots[0]["dur"] - hd)] + list(shots[1:])
+        starts[0] = hd
+        place(sfx, S["set"](), 0.02, 0.7)
     fire_from = fire_to = None
     for s, a in zip(shots, starts):
         d = s["dur"]

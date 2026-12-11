@@ -154,6 +154,11 @@ def ease(p):  # cubic-bezier(0.33, 0, 0.2, 1), the same curve as the Remotion ed
     return 3 * (1 - u) * u ** 2 + u ** 3
 
 
+def strip(p):  # ease-in-out cubic, the whip strip curve
+    p = min(1.0, max(0.0, p))
+    return 4 * p ** 3 if p < 0.5 else 1 - (-2 * p + 2) ** 3 / 2
+
+
 def cam(kind, p, focus):
     e = ease(p)
     fx, fy = (0.5 - focus[0]) * 100, (0.5 - focus[1]) * 100
@@ -203,18 +208,20 @@ def main():
     for s in E["shots"]:
         t0, length = s["from"] / fps, s["dur"] / fps
         keys = []
-        n = max(2, int(length * 10) + 1)  # 10 keys a second
+        rate = 60 if s.get("whipOut") or s.get("whipIn") else 10  # dense keys where a whip moves fast
+        n = max(2, int(length * rate) + 1)
         for i in range(n):
             lt = length * i / (n - 1)
             sc, x, y = cam(s["camera"], lt / length, s["focus"])
-            if s.get("whipOut") and lt > length - W:
-                tt = ((lt - (length - W)) / W) ** 3
+            # whip: both layers move as one strip across the cut, overlapping 2W (same as the Remotion edit)
+            if s.get("whipOut") and lt > length - 2 * W:
+                tt = strip((lt - (length - 2 * W)) / (2 * W))
                 dx, dy = VEC[s["whipOut"]]
-                x, y = x - dx * 60 * tt, y - dy * 60 * tt
-            if s.get("whipIn") and lt < W:
-                tt = (1 - lt / W) ** 3
+                x, y = x - dx * 100 * tt, y - dy * 100 * tt
+            if s.get("whipIn") and lt < 2 * W:
+                tt = 1 - strip(lt / (2 * W))
                 dx, dy = VEC[s["whipIn"]]
-                x, y = x - dx * 60 * tt, y - dy * 60 * tt
+                x, y = x + dx * 100 * tt, y + dy * 100 * tt
             keys.append([round(lt, 4), round(sc, 4), round(x, 3), round(y, 3)])
         m = meta.get(s["id"], {})
         shots.append({"id": s["id"], "beat": m.get("beat", ""), "tr": m.get("transition", "cut"), "src": s["src"],

@@ -41,24 +41,26 @@ const ShotLayer: React.FC<{shot: Shot; edit: Edit}> = ({shot, edit}) => {
   if (shot.fadeIn > 0) {
     opacity = interpolate(f, [0, shot.fadeIn], [0, 1], {extrapolateRight: 'clamp', easing: Easing.inOut(Easing.ease)});
   }
-  // Whip: the picture streaks out in the move's direction, the next one streaks in from the opposite side.
+  // Whip: the two pictures move as one strip across the cut (one frame height in 2W frames), blurred most in
+  // the middle. The shots overlap by W frames on each side, so the frame is always covered (no black gap).
   let wx = 0;
   let wy = 0;
   let blur = 0;
-  const W = edit.whipFrames;
+  const W2 = edit.whipFrames * 2;
+  const strip = Easing.inOut(Easing.cubic);
   if (shot.whipOut) {
-    const t = interpolate(f, [shot.dur - W, shot.dur], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.cubic)});
+    const t = interpolate(f, [shot.dur - W2, shot.dur], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
     const [dx, dy] = dirVec[shot.whipOut];
-    wx += -dx * 60 * t;
-    wy += -dy * 60 * t;
-    blur = Math.max(blur, 40 * t);
+    wx += -dx * 100 * strip(t);
+    wy += -dy * 100 * strip(t);
+    blur = Math.max(blur, 40 * Math.sin(Math.PI * t));
   }
   if (shot.whipIn) {
-    const t = interpolate(f, [0, W], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+    const t = interpolate(f, [0, W2], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
     const [dx, dy] = dirVec[shot.whipIn];
-    wx += -dx * 60 * t;
-    wy += -dy * 60 * t;
-    blur = Math.max(blur, 40 * t);
+    wx += dx * 100 * (1 - strip(t));
+    wy += dy * 100 * (1 - strip(t));
+    blur = Math.max(blur, 40 * Math.sin(Math.PI * t));
   }
   const style: React.CSSProperties = {
     width: '100%',

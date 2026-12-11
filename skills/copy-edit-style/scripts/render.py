@@ -102,6 +102,7 @@ def build_edit(sheet, project, fps, placeholders, audio_rel):
     w, h = (int(v) for v in sheet.get("size", "1080x1920").lower().split("x"))
     frames, cels = project / "frames", project / "cels"
     fade = round(0.25 * fps)
+    whip = max(4, round(0.13 * fps))
     shots, t, missing = [], 0.0, []
     prev = None
     for i, s in enumerate(sheet["shots"]):
@@ -128,14 +129,36 @@ def build_edit(sheet, project, fps, placeholders, audio_rel):
             shot["dur"] += fade
             shot["fadeIn"] = fade
         if prev is not None and prev[0].get("transition") == "whip":
+            # both pictures move as one strip across the cut, so they overlap by whip frames on each side
+            # (no black gap between the one going out and the one coming in)
             d = WHIP_DIR.get(prev[0].get("motion"), "up")
             prev[1]["whipOut"] = d
+            prev[1]["dur"] += whip
             shot["whipIn"] = d
+            shot["from"] -= whip
+            shot["dur"] += whip
         shots.append(shot)
         prev = (s, shot)
+    hook = sheet.get("hook")
+    if hook and shots:
+        # Reels hook: the finished dish flashes before the first shot (taken out of shot 1, length unchanged)
+        hf = round(float(hook.get("dur", 0.5)) * fps)
+        src = next((x for x in shots if x["id"] == str(hook.get("shot", ""))), None)
+        img = project / hook["image"] if hook.get("image") else None
+        if img is not None and img.is_file():
+            src_rel, kind = img.relative_to(project).as_posix(), "image"
+        elif src is not None:
+            src_rel, kind = src["src"], src["kind"]
+        else:
+            sys.exit(f"hook: no shot '{hook.get('shot')}' and no image '{hook.get('image')}'")
+        first = shots[0]
+        first["from"] += hf
+        first["dur"] -= hf
+        shots.insert(0, {"id": "hook", "from": 0, "dur": hf, "src": src_rel, "kind": kind, "camera": "push_in",
+                         "focus": (src or {}).get("focus", [0.5, 0.5]), "fadeIn": 0})
     total = round(t * fps)
     edit = {"title": sheet.get("title", "video"), "fps": fps, "width": w, "height": h, "durationInFrames": total,
-            "whipFrames": max(4, round(0.13 * fps)),
+            "whipFrames": whip,
             "grade": sheet.get("grade", {"saturate": 1.06, "contrast": 1.04, "warmth": 0.06, "vignette": 0.28}),
             "shots": shots}
     if audio_rel:

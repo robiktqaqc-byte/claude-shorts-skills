@@ -26,7 +26,7 @@ noodles in a warung).
    described in the template's `the cook` line (see the template doc): keep it word for word. Its reference image ships
    with the skill: copy `references/character.jpg` to `<project>/ref/character.jpg` (never ask for it again). Another character only if the user asks.
 2. Copy the template sheet to `<project>/shotsheet.json`. Keep every `id`, `dur`, `angle`, `motion`,
-   `transition`, `watermark`; rewrite `keyframes`, `hands`, `continuity`, `style.light`/`palette`, `promise`, `payoff` with this
+   `transition`, `watermark`, `hook`; rewrite `keyframes`, `hands`, `continuity`, `style.light`/`palette`, `promise`, `payoff` with this
    dish's real steps, one per role in the template table. Set every prop and the place from the image, so the
    last shot does not jump to another place. Check with `build_prompts.py --check-only`.
 3. `batch_prompt.py` → send the user `PROMPT-BATCH.md` with one line: attach the image(s), paste, type `lanjut`.
@@ -105,13 +105,14 @@ Every video gets **smooth motion, cooking SFX, a Remotion edit and an After Effe
      stems `audio/sfx.wav`, `audio/bed.wav`, `audio/mix.wav`.
    - Remotion (`engines/anime-edit`, `$ANIME_EDIT_DIR`): the edit at 60 fps from `edit.json`: cuts on the sheet's
      times, one eased camera curve for every move (no linear moves), motion-blurred whips, 0.25 s dissolves on
-     `morph`, warm grade, vignette, the account watermark (sheet `"watermark"`, top left, clear of the Reels
+     `morph`, a 0.5 s flash of the finished dish before shot 1 (sheet `"hook"`, taken out of shot 1: the
+     Reels hook), whips as one strip across the cut (the shots overlap, never a black gap), warm grade, vignette, the account watermark (sheet `"watermark"`, top left, clear of the Reels
      buttons and captions), the mix -> `out/<project>.mp4`.
    - `ae_export.py`: `out/<project>_ae.jsx` rebuilds the same comp in After Effects (layers, baked camera keys,
      fades, whips with motion blur, grade, vignette, watermark text layer, markers, audio with stems).
    `--placeholders` renders a timing test before the images exist.
 3. **QA:** `cut_map.py out/<project>.mp4` and compare the cut times with the template; look at frames at every
-   whip and dissolve. Send the MP4; send the `.jsx` with `frames/`, `cels/` and `audio/` zipped for After Effects.
+   whip and dissolve (no black or empty frame anywhere). Send the MP4; send the `.jsx` with `frames/`, `cels/` and `audio/` zipped for After Effects.
 
 ## Files
 - `references/character.jpg`: the user's fixed cook (reference for Gemini).

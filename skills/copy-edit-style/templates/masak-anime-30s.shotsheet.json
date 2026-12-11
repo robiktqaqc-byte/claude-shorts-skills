@@ -1044,5 +1044,6 @@
    "for": "24a"
   }
  ],
- "watermark": "FDANmfryu"
+ "watermark": "FDANmfryu",
+ "hook": {"shot": "24", "dur": 0.5}
 }

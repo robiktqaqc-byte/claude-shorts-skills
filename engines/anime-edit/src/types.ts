@@ -26,7 +26,7 @@ export type Edit = {
   width: number;
   height: number;
   durationInFrames: number;
-  /** frames of a whip on each side of the cut */
+  /** frames of a whip on each side of the cut (the two shots overlap this long on each side) */
   whipFrames: number;
   audio?: string;
   /** account name on every frame, inside the Reels/Shorts safe area */

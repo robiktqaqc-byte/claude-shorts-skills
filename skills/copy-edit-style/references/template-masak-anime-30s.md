@@ -36,9 +36,11 @@ dengan senyum kecil, dipakai di shot 26. Gambar acuannya ikut tersimpan di skill
    bahan pertama kena api.
 7. **Suara:** tanpa narasi dan tanpa musik; suara masak saja. Bunyi paling keras: korek/api menyala (±11,5 dtk)
    dan desis/tuang (18-20 dtk).
-8. **Watermark:** nama akun `FDANmfryu` di setiap video, kiri atas (di luar tombol Reels dan area caption),
+8. **Hook Reels:** 0,5 detik pertama = kilasan hidangan jadi (shot 24, gambar pengguna), lalu langsung shot 1.
+   Diambil dari shot 1, jadi durasi dan waktu cut lain tetap.
+9. **Watermark:** nama akun `FDANmfryu` di setiap video, kiri atas (di luar tombol Reels dan area caption),
    putih 82 % dengan bayangan halus.
-9. **Gambar:** anime lukis tangan, cat air dan gouache, hangat, kilap di makanan, uap terlihat. Tangan si koki
+10. **Gambar:** anime lukis tangan, cat air dan gouache, hangat, kilap di makanan, uap terlihat. Tangan si koki
    (lengan sesuai baju karakter), wajah hanya di shot 10, 11, 26. 9:16, tanpa teks.
 
 **Catatan isi mangkuk:** tampilan hidangan di gambar pengguna (shot 24) boleh berbeda dari langkah masak
