@@ -1,6 +1,6 @@
 ---
 name: flow-image-to-video
-description: Satu gambar jadi klip video AI pendek (3-8 detik) lewat Google Flow (Veo / Omni) dengan kredit sesedikit mungkin. Claude membaca gambarnya, memotongnya ke rasio video (9:16 Reels/Shorts atau 16:9) di sekitar subjek, menulis satu prompt siap salin-tempel (gaya dikunci, satu aksi, satu gerakan kamera, audio, daftar larangan), memberi pengaturan Flow yang paling hemat, dan memperbaiki hasil gagal dengan mengubah satu hal saja. Pakai saat user mengirim gambar dan minta "jadikan video", "gambar ke video", "image to video", "prompt Veo", "prompt Flow", "animasikan gambar ini", "buat Reels dari gambar", "versi 9:16", atau mengeluh kredit/kuota Flow atau Gemini boros.
+description: Satu gambar jadi klip video AI pendek (3-8 detik) lewat Google Flow (Veo / Omni) dengan kredit sesedikit mungkin. Claude membaca gambarnya, memotongnya ke rasio video (9:16 Reels/Shorts atau 16:9) di sekitar subjek, menulis satu prompt siap salin-tempel (gaya dikunci, satu aksi, satu gerakan kamera, audio, daftar larangan), memberi pengaturan Flow yang paling hemat, dan memperbaiki hasil gagal dengan mengubah satu hal saja. Pakai saat user mengirim SATU gambar dan minta "jadikan video", "gambar ke video", "image to video", "prompt Veo", "prompt Flow", "animasikan gambar ini", "versi 9:16", atau mengeluh kredit/kuota Flow atau Gemini boros. Bukan untuk: menggabungkan banyak gambar jadi satu video (anime-smooth-video), atau membedah video referensi (video-maker).
 ---
 
 # Flow image to video: satu gambar → satu klip, sekali generate
