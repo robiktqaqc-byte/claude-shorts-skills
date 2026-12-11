@@ -43,8 +43,8 @@ Script ada di `~/.claude/skills/anime-smooth-video/scripts/` (`<S>` di bawah).
      satu layer per gambar dengan cross-fade ber-easing, null **CAMERA** (push-in + sway), adjustment layer
      **GRADE** (photo filter hangat, saturasi, glow, noise), layer **VIGNETTE**, marker per transisi, musik, dan
      MP4 hasil render sebagai layer **REFERENCE** yang dimatikan (berisi morph optical flow asli; nyalakan kalau
-     mau pakai morph-nya). Path gambar absolut: jalankan di komputer yang punya gambarnya, atau buat ulang di sana:
-     `python <S>/ae_export.py <slug>_timeline.json --rendered <slug>.mp4`.
+     mau pakai morph-nya). Script mencari gambar di path aslinya, lalu di sebelah `.jsx` dan di folder `frames/`
+     di sebelahnya. Untuk dikirim ke PC lain: satu folder berisi `.jsx`, `frames/`, MP4 (dan musik), lalu zip.
 5. **Cek sebelum lapor:** ambil 2-3 frame (`ffmpeg -ss <detik> -i <mp4> -frames:v 1 f.png`), satu di tengah transisi,
    dan lihat: tidak ada bayangan ganda yang aneh, subjek tidak terpotong. Kirim MP4 ke user, sebutkan jumlah
    gambar, durasi, transisi yang di-dissolve, dan WARN yang tersisa.

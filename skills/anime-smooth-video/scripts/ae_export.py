@@ -7,8 +7,8 @@ name each transition, and the rendered MP4 from smooth_video.py as a switched-of
 optical-flow morphs; switch it on to use them, or keep the layers to edit). Effects that a given After Effects version
 or language does not know are skipped, never an error.
 
-Run it in After Effects: File > Scripts > Run Script File. Image paths are absolute, so run it on the computer that
-has the images (or rerun this script there).
+Run it in After Effects: File > Scripts > Run Script File. Each file is looked for at its absolute path, then next to
+the .jsx and in a frames/ folder next to it, so a folder with the .jsx, frames/ and the MP4 can be moved to any computer.
 
 Example:
   python ae_export.py out/video_timeline.json --out out/video_ae.jsx
@@ -45,9 +45,17 @@ JSX = r"""// Built by anime-smooth-video (ae_export.py). After Effects: File > S
             return f;
         } catch (err) { return null; }
     }
+    var here = new File($.fileName).parent;
     function importFile(path) {
-        var f = new File(path);
-        if (!f.exists) { return null; }
+        // the absolute path first, then the same file name next to this script or in its frames/ folder
+        var name = path.split("/").pop();
+        var tries = [path, here.fsName + "/" + name, here.fsName + "/frames/" + name];
+        var f = null;
+        for (var t = 0; t < tries.length; t++) {
+            var c = new File(tries[t]);
+            if (c.exists) { f = c; break; }
+        }
+        if (!f) { return null; }
         var item = proj.importFile(new ImportOptions(f));
         item.parentFolder = bin;
         return item;
@@ -126,7 +134,7 @@ JSX = r"""// Built by anime-smooth-video (ae_export.py). After Effects: File > S
     }
     comp.openInViewer();
     app.endUndoGroup();
-    if (missing.length) { alert("Images not found (run on the computer that has them):\n" + missing.join("\n")); }
+    if (missing.length) { alert("Images not found (put them in a frames/ folder next to this script):\n" + missing.join("\n")); }
 })();
 """
 
