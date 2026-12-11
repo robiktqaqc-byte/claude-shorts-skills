@@ -104,6 +104,8 @@ Ritme: hook 0,65 dtk, gambar biasa 0,5 dtk, sebelum payoff 0,75 dtk, payoff 1,4 
 1. Salin folder ini ke `~/.claude/skills/anime-smooth-video/`.
 2. Butuh Python 3, ffmpeg, dan `pip install opencv-python-headless numpy pillow`.
 3. Isi `handle.text` di `preset.json` dengan nama akunmu (mis. `@namaakun`), atau kosongkan.
+   Isi `drive.folder` dengan nama folder Google Drive kalau Claude harus menyimpan setiap video final di sana
+   (butuh konektor Google Drive).
 4. Di Claude, kirim folder/zip gambarnya dan bilang: *"jadikan video anime yang smooth"*.
 
 Perintah manual:

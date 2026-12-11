@@ -91,6 +91,17 @@ Script ada di `~/.claude/skills/anime-smooth-video/scripts/` (`<S>` di bawah).
    di-zip. Buat `.jsx` dengan audionya:
    `python <S>/ae_export.py <slug>_timeline.json --rendered <slug>_final.mp4 --music <slug>_final_stems/mix.wav`.
 
+## Simpan di Google Drive
+Kalau `drive.folder` di `preset.json` terisi, setiap video final **wajib** disimpan ke folder Drive itu lewat
+konektor Google Drive (user tidak perlu download dari chat):
+1. Cari foldernya (`search_files`, `title contains '<nama>'`, `mimeType = 'application/vnd.google-apps.folder'`);
+   kalau belum ada, buat di My Drive.
+2. Upload dengan nama `<slug>_final_h264.mp4` / `<slug>_final_hevc.mp4`, `disableConversionToGoogleType: true`.
+3. Konektor menerima sekitar 7,5 MB per file (`drive.max_upload_mb`). File yang lebih besar: upload versi HEVC
+   (biasanya sudah di bawah batas); kalau versi H.264 juga diminta, buat salinan `compress.py --target-mb 7`
+   (resolusi tetap) dan cek SSIM + crop 100 % dulu. Jangan diam-diam melewati file: sebutkan yang tidak terkirim.
+4. Lapor dengan link file dan link foldernya.
+
 ## After Effects
 `<slug>_ae.jsx` (*File > Scripts > Run Script File*) membangun comp yang sama: satu layer per gambar dengan gerakan
 kamera shot-nya (keyframe position/scale/rotation, 10 per detik) + wiggle handheld, fade untuk morph/dissolve,
