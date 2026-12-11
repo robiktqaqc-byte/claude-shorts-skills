@@ -8,7 +8,7 @@ assignees: ''
 ---
 
 **Which skill or engine**
-<!-- cartoon-3d-short, captions, minecraft-shorts, minecraft-story or engines/minecraft -->
+<!-- cartoon-3d-short, captions or edu-reels-3d -->
 
 **OS and version**
 <!-- Windows / macOS / Linux + version, and CPU: x64 or arm64 -->

@@ -36,4 +36,3 @@ User rules (language, captions, mix, export) are in SKILL.md. Reviews, models, t
 - `templates/bridge/` — only to reproduce or adapt the Bridge set (river bridge). `templates/palace/` — indoor/outdoor
   multi-character, night, Javanese. Port upgrades from rail into them when needed.
 - `templates/court/` (PBR look) and `templates/diorama/` (our house style): `bible/modes/pbr.md`.
-- Minecraft mode: `bible/modes/minecraft.md` (voxel sets and mobs; no template copy).

@@ -1,6 +1,6 @@
 ---
 name: cartoon-3d-short
-description: Make a ~55-70 s vertical cartoon story short ("2D characters in a 3D world", rendered with three.js in Remotion). Looks - painted (rail, bridge, palace), PBR (court), diorama (our house style), Minecraft voxel. Use for any story short with cartoon characters in 3D, formula-B (mocked then proven right) or formula-C (how you invented X) stories, or "use the cartoon short skill".
+description: Make a ~55-70 s vertical cartoon story short ("2D characters in a 3D world", rendered with three.js in Remotion). Looks - painted (rail, bridge, palace), PBR (court), diorama (our house style). Use for any story short with cartoon characters in 3D, formula-B (mocked then proven right) or formula-C (how you invented X) stories, or "use the cartoon short skill".
 ---
 
 # Cartoon 3D story short (three.js + Remotion)
@@ -50,9 +50,8 @@ the summary does not cover a problem.
 | Review rounds, script gates, final audit, look-match loop | `references/QUALITY_ASSURANCE.md` |
 | Director plan: script -> validated animation plan, preview.md, gap report | `references/DIRECTOR.md` |
 | PBR look (no world ink, HDRI/IBL, bevelled masonry, lit cards), its traps, the look-match round loop, the diorama style knobs | `bible/modes/pbr.md` |
-| Motion presets (expressions, acting, mob, camera) + review rubric; plans name them instead of inventing motion | `presets/` (+ `bible/modes/minecraft.md`, "Motion presets") |
+| Expression presets + review rubric | `presets/` |
 | Painted look numbers (ink, lens, bloom, grade) | `bible/modes/painted.md` |
-| Minecraft environment mode: voxel sets from local Minecraft assets, asset extractor + manifest, VoxelSet schema, `mc-validate`, voxel renderer + `mc-preview` stills, 3D mobs + props + 2D cast cards, director plans voxel sets from SCRIPT.md (`World: minecraft`), phase status | `bible/modes/minecraft.md` |
 
 ## Templates
 - **Rail** (`templates/rail/`) — the default. Newest base; every acting and look upgrade. Use for everything
@@ -93,8 +92,7 @@ the summary does not cover a problem.
 11. Deliver — `ffprobe` check (1440x2560, 30/1, planned duration), then the final mp4 is named with the upload title (`<Video Title>.mp4`, Windows-safe), then `dump_shots.mjs` + `export_extras.py` (captions.srt, shots.edl, stems/).
     Then the green-screen captions clip (skill `captions`): 10 s test to the user first, full length after OK. Never skip it.
 
-Mode branch: `World: minecraft` in the script preamble -> voxel pipeline (`src/minecraft`, `mc-*` commands,
-safe-zone check; `frame_check` does not see mobs; keying uses `scripts/mccheck` (mcq + gate), see "Keying toolkit"): `bible/modes/minecraft.md`. Otherwise pick a template above.
+Pick a template above.
 
 ## Learn from the best videos
 - **After SHIP:** save to `gold/videos/<slug>/` (beat sheet, agent scores, key params).

@@ -1,12 +1,11 @@
 ---
 name: cartoon-3d-short-director
-description: AI director step - SCRIPT.md to a validated animation plan, preview.md and gap report (plans only; Minecraft sets and motion presets in bible/modes/minecraft.md)
+description: AI director step - SCRIPT.md to a validated animation plan, preview.md and gap report (plans only)
 ---
 
 # Director Plan (script -> validated animation plan)
 
 Code: `src/director/` in the Remotion project. It plans only: it renders nothing and never edits story.ts.
-Minecraft sets (`World: minecraft`) and motion presets (`shots[].presets`) are in `bible/modes/minecraft.md`.
 Run it in the **main session** (it is a director decision, not a review; no agent, no subagent).
 
 ## When

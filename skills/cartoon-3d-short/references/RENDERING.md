@@ -12,7 +12,7 @@ description: Remotion rendering pipeline, post-processing, and final export for 
 - `grade.ts` — colour grading
 
 ## Composer Order (Bridge.tsx, painted look)
-Court/diorama and Minecraft use other chains: `bible/modes/pbr.md`, `bible/modes/minecraft.md`.
+Court/diorama use another chain: `bible/modes/pbr.md`.
 ```
 ink → lens pre → lens main → bloom → NEUTRAL tone map → grade (MSAA 4)
 ```

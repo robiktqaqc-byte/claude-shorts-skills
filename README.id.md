@@ -2,16 +2,13 @@
 
 [English](README.md) · **Bahasa Indonesia**
 
-Empat *skill* [Claude Code](https://claude.com/claude-code) untuk bikin video pendek vertikal (YouTube Shorts, TikTok, Reels) langsung di PC sendiri:
+*Skill* [Claude Code](https://claude.com/claude-code) untuk bikin video pendek vertikal (YouTube Shorts, TikTok, Reels) langsung di PC sendiri:
 
 | Skill | Gunanya |
 |---|---|
 | [`cartoon-3d-short`](skills/cartoon-3d-short) | Video cerita kartun 55–70 detik: karakter 2D di dunia 3D. Dari naskah, voice-over, kamera, akting, suara, sampai render final. |
+| [`edu-reels-3d`](skills/edu-reels-3d) | Reel edukasi 3D 20–60 detik (1080x1920, 30 fps) dengan dua gaya orisinal: `preset_explorer_world` (penjelasan 3D yang bersih) dan `preset_shinobi_world` (gaya anime cel-shading, aliran energi). Kamera halus, satu fokus per adegan, label di dalam safe zone. |
 | [`captions`](skills/captions) | Caption yang pas dengan suara narasi, sebagai klip green screen terpisah untuk After Effects / CapCut. |
-| [`minecraft-shorts`](skills/minecraft-shorts) | Naskah short Minecraft (Inggris & Indonesia) dengan formula "Apa jadinya kalau...?" dan "cara kamu menemukan X". |
-| [`minecraft-story`](skills/minecraft-story) | Video cerita Minecraft 2:15 "In this world / In this town", dibangun lewat kode dan beberapa agent sekaligus. |
-
-Repo ini juga berisi [**engine Minecraft**](engines/minecraft) yang dipakai video-video Minecraft itu (renderer three.js di Remotion). Engine-nya **tanpa tekstur Minecraft**: kamu ekstrak sendiri dari Minecraft Java milikmu (`python -I tools/mc_extract.py --jar <file .jar>`), dan teksturnya tetap di PC-mu. Cara pakainya ada di [README engine](engines/minecraft/README.md).
 
 Bukan AI video generator: gambarnya di-*render* dengan three.js di dalam [Remotion](https://www.remotion.dev/).
 
@@ -23,35 +20,15 @@ Bukan AI video generator: gambarnya di-*render* dengan three.js di dalam [Remoti
   <a href="https://www.youtube.com/shorts/JcwlOpPGPBg"><img src="docs/demo/saved-by-the-stink.gif" width="190" alt="Saved by the Stink"></a>
   <a href="https://www.youtube.com/shorts/D0rqckAfzV8"><img src="docs/demo/invented-lighthouse.gif" width="190" alt="How You Invented the Lighthouse"></a>
 </p>
-<p align="center">
-  <a href="https://www.youtube.com/shorts/ZavYvrUcA8Q"><img src="docs/demo/mc-upgrade-rumah.gif" width="190" alt="Upgrade Rumah Minecraft Sampai Kebablasan (1,8 jt views)"></a>
-  <a href="https://www.youtube.com/shorts/XpcNSQ6TjC8"><img src="docs/demo/mc-jatuh-1000-block.gif" width="190" alt="JATUH 1000 Block di minecraft TANPA WATER BUCKET (1,1 jt views)"></a>
-  <a href="https://www.youtube.com/shorts/eViAtHJ07Bk"><img src="docs/demo/mc-babies-are-mined.gif" width="190" alt="In This Town, Babies Are Mined, Not Born (298 rb views)"></a>
-  <a href="https://www.youtube.com/shorts/d7sj_vHCgCc"><img src="docs/demo/mc-menghentikan-petir.gif" width="190" alt="Cara Menghentikan Petir di minecraft (145 rb views)"></a>
-</p>
-<p align="center"><i>Baris atas: short kartun 3D. Baris bawah: short Minecraft. Klik klipnya untuk nonton short lengkapnya di YouTube.</i></p>
+<p align="center"><i>Short kartun 3D. Klik klipnya untuk nonton short lengkapnya di YouTube.</i></p>
 
 Semua frame di-*render* di PC rumahan dengan three.js di dalam Remotion; tanpa AI video generator, tanpa stock footage.
-
-### Paling banyak ditonton
-
-| Views | Short | Channel |
-|---:|---|---|
-| **1,8 jt** | [Upgrade Rumah Minecraft Sampai Kebablasan](https://www.youtube.com/shorts/ZavYvrUcA8Q) | iFanz (Indonesia) |
-| **1,1 jt** | [JATUH 1000 Block di minecraft TANPA WATER BUCKET](https://www.youtube.com/shorts/XpcNSQ6TjC8) | iFanz (Indonesia) |
-| **708 rb** | [Bagaimana Kamu Menemukan Mob Farm di Minecraft](https://www.youtube.com/shorts/8Be9LLauxv8) | iFanz (Indonesia) |
-| **298 rb** | [In This Town, Babies Are Mined, Not Born](https://www.youtube.com/shorts/eViAtHJ07Bk) | RubyBlocked (Inggris) |
-| **145 rb** | [Cara Menghentikan Petir di minecraft](https://www.youtube.com/shorts/d7sj_vHCgCc) | iFanz (Indonesia) |
-
-<sub>Jumlah views YouTube per 3 Desember 2026.</sub>
 
 ### Video lain yang dibuat dengan skill ini
 
 | Channel | Video |
 |---|---|
 | [UntoldAnimation](https://www.youtube.com/@UntoldAnimationYT) (Inggris, `cartoon-3d-short`) | [Why Perfect Escape Tunnels Collapse](https://www.youtube.com/shorts/WZYyPAWdEp4) · [The Ships That Climbed a Hill](https://www.youtube.com/shorts/Gdv81sMPrAI) · [The Plumber Who Held the Door for the Mona Lisa Thief](https://www.youtube.com/shorts/pZ3_YFUlHmw) · [Stopped by Thin Air](https://www.youtube.com/shorts/dZ-4eEUPRvQ) · [The Thief Who Died On Time](https://www.youtube.com/shorts/RD29XwYLITE) · [The Thief Who Cried Wolf](https://www.youtube.com/shorts/xkngcssRhjw) |
-| [RubyBlocked](https://www.youtube.com/@RubyBlocked) (Inggris, Minecraft) | [In This Town, Babies Are Mined, Not Born](https://www.youtube.com/shorts/eViAtHJ07Bk) · [In This Town, Forgotten Blocks Vanish](https://www.youtube.com/shorts/eRC9rXeqTPQ) (`minecraft-story`) · [How You Invented the Cobblestone Generator](https://www.youtube.com/shorts/pE9Wfs5ZrcA) · [How You Invented the Mob Farm](https://www.youtube.com/shorts/CXSxaww4vPU) |
-| [iFanz](https://www.youtube.com/@iFanzYT) (Indonesia, Minecraft) | [Upgrade Rumah Minecraft Sampai Kebablasan](https://www.youtube.com/shorts/ZavYvrUcA8Q) · [JATUH 1000 Block di minecraft TANPA WATER BUCKET](https://www.youtube.com/shorts/XpcNSQ6TjC8) · [Bagaimana Kamu Menemukan Mob Farm di Minecraft](https://www.youtube.com/shorts/8Be9LLauxv8) · [Cara Menghentikan Petir di minecraft](https://www.youtube.com/shorts/d7sj_vHCgCc) |
 
 ## Yang perlu disiapkan
 
@@ -101,12 +78,6 @@ macOS / Linux:
 mkdir -p ~/.claude/skills && cp -r claude-shorts-skills/skills/* ~/.claude/skills/
 ```
 
-Kalau memakai `minecraft-story`, pasang juga agent-nya:
-
-```powershell
-node "$HOME\.claude\skills\minecraft-story\scripts\install.mjs"
-```
-
 ### 5. Siapkan project Remotion
 
 Video kartun dan caption di-*render* di project Remotion:
@@ -131,7 +102,7 @@ Ketik `/` untuk melihat daftar skill (misalnya `/cartoon-3d-short`), atau langsu
 
 ## Cara pasang di macOS
 
-> Sudah dites di macOS (Apple Silicon / M1 Pro, arm64) untuk `cartoon-3d-short`, `captions`, `minecraft-story`, dan `engines/minecraft`. Kalau ada yang error di Mac lain atau Linux, laporkan di [issue #5](https://github.com/fahniazz/claude-shorts-skills/issues/5) 🙏
+> Sudah dites di macOS (Apple Silicon / M1 Pro, arm64) untuk `cartoon-3d-short` dan `captions`. Kalau ada yang error di Mac lain atau Linux, laporkan di [issue #5](https://github.com/fahniazz/claude-shorts-skills/issues/5) 🙏
 
 Buka **Terminal** (tekan `Cmd + Spasi`, ketik `Terminal`, Enter), lalu jalankan:
 
@@ -154,12 +125,6 @@ curl -fsSL https://claude.ai/install.sh | bash
 ```bash
 git clone https://github.com/fahniazz/claude-shorts-skills
 mkdir -p ~/.claude/skills && cp -r claude-shorts-skills/skills/* ~/.claude/skills/
-```
-
-Kalau memakai `minecraft-story`:
-
-```bash
-node ~/.claude/skills/minecraft-story/scripts/install.mjs
 ```
 
 **4. Siapkan project Remotion, lalu pakai**

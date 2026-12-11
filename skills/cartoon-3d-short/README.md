@@ -10,9 +10,9 @@ Proven on **The Bridge That Fell for a Song**, a 67 s short about the 1831 Broug
 | Path | What it is |
 |---|---|
 | `SKILL.md` | The skill entry: pipeline, user rules, pointers to the files below |
-| `bible/` | Style, characters, environment, camera, and one file per look mode (painted, PBR/diorama, Minecraft) |
+| `bible/` | Style, characters, environment, camera, and one file per look mode (painted, PBR/diorama) |
 | `references/` | Workflow, rendering, audio, QA, director, lessons |
-| `presets/` | Motion presets and the review rubric (pass = 8.5) |
+| `presets/` | Expression presets and the review rubric (pass = 8.5) |
 | `templates/` | rail (default), bridge, palace, court, diorama, audio, scripts, `tsconfig.json` |
 | `templates/audio/` | Music, the mix with ducking and loudness (SFX are recorded, never synthesized) |
 | `templates/scripts/` | Stills, side-by-side sheets, shot merge and frame-by-frame QA helpers |

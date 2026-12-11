@@ -2,8 +2,8 @@
 
 ## Project
 
-Make the reel in its own folder in the scratchpad or `projects/<slug>/` (git-ignored output). Pin the same versions as
-`engines/minecraft/package.json` in the claude-shorts-skills repo, which are known to render:
+Make the reel in its own folder in the scratchpad or `projects/<slug>/` (git-ignored output). Pin these versions, which are known to
+render together:
 
 ```bash
 mkdir -p <proj>/src <proj>/public && cd <proj>
