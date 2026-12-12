@@ -5,6 +5,9 @@ For every prompt that names the character or one of the sets (the "when" words o
 world.json "refs"), the "attach" line gets that reference image and the prompt gets one line telling
 Gemini to copy it. This keeps the same face, clothes, table and kitchen in every video.
 
+"always" entries ({"when": [...], "line": "..."}) add a line without an image, for things that must be in
+every matching shot (e.g. the same drink on the table).
+
 Locked world: --world can be a folder (e.g. a private repo holding world.json and refs/). A ref with
 "required": true must exist, and a ref with "sha256" must be exactly that file; otherwise the script
 stops and writes nothing, so a video cannot start with the wrong or a missing character sheet.
@@ -105,6 +108,10 @@ def main():
         scene = " ".join(b.split(":", 1)[1] for b in keep).lower()
         hits = [r for r in refs if any(re.search(r"\b" + re.escape(w.strip().lower()) + r"\b", scene)
                                        for w in r.get("when", []))]
+        rules = [r for r in world.get("always", []) if any(
+            re.search(r"\b" + re.escape(w.strip().lower()) + r"\b", scene) for w in r.get("when", []))]
+        for r in rules:
+            block.insert(len(block) - 1 if block else 0, r["line"])
         header = line
         if hits:
             extra = ", ".join(f"`{r['file']}` ({r.get('label', 'reference')})" for r in hits)
@@ -113,6 +120,7 @@ def main():
             for r in hits:
                 if r.get("line"):
                     block.insert(len(block) - 1 if block else 0, r["line"])
+        if hits or rules:
             changed += 1
         out.append(header)
         out.extend(lines[i + 1:j + 1])

@@ -22,24 +22,25 @@
  "payoff": "chimichurri spooned over a juicy pink slice, the slice lifted, then the first bite (shots 13-14)",
  "style": {
   "look": "hand-painted anime watercolor still, thin clean ink line art, warm saturated colors, glossy juicy highlights, visible steam and smoke, cozy rustic village kitchen, highly detailed",
-  "light": "soft golden morning sunlight from a wooden window with a green garden outside, warm orange firelight in the fire shots",
-  "palette": "faded chili-red table, honey wood, rosy medium-rare pink, caramel brown crust, ember orange, olive green",
+  "light": "soft golden morning sunlight from the open kitchen window with a green garden outside, warm orange glow in the fire shots",
+  "palette": "faded chili-red table, honey wood, cream, caramel brown, ember orange, olive green",
   "negative": "text, letters, logo, watermark, brand names, extra fingers, deformed hands, blurry, 3D render, photo"
  },
  "continuity": [
-  "table: old wooden table painted faded chili red with peeling paint, beside a rustic wooden window with an open shutter and a sunny green garden outside",
+  "table: old wooden table painted faded chili red with peeling paint, in the middle of the kitchen, a simple wooden chair",
   "board: thick round end-grain wooden cutting board with a few cracks",
   "picanha: one thick piece of beef rump cap with a white fat cap as thick as a finger on top",
   "hands: hands with warm tan skin and short nails, olive green technical jacket sleeves with snap cuffs",
   "knife: chef's knife with a steel blade and a dark wooden handle",
-  "anglo: small round terracotta clay charcoal stove with a square opening at the front, glowing charcoal inside",
+  "anglo: small round terracotta clay charcoal stove with a square opening at the front, placed on the floor of the same kitchen, only for charcoal grilling",
   "grill: black iron grill grate resting on the anglo",
   "tongs: long steel tongs",
   "chimichurri: small white ceramic bowl of chimichurri, chopped parsley, red chili and garlic in golden olive oil, a metal spoon",
   "farofa: small wooden bowl of golden toasted cassava crumbs with bits of bacon",
   "sausages: two glossy grilled red sausages",
   "man: young Southeast Asian man with a short black buzz cut, black rectangular glasses, a thin mustache and light stubble, warm tan skin, olive green hooded technical jacket with zip chest pockets over a dark charcoal t-shirt, navy blue backpack, dark navy trousers, brown hiking shoes",
-  "kitchen: rustic wooden village kitchen with hanging pans, shelves of jars and a beaten earth floor"
+  "kitchen: rustic wooden house kitchen with timber roof beams, hanging woven baskets and a bundle of dried herbs, wooden shelves with glass jars and bowls, a black frying pan and steel ladles hanging on the wall, a cream tiled counter with a wooden cutting board and a steel pot, a two-burner gas stove with blue flames holding a black wok and a steel kettle, an open window with a wooden louvered shutter and a green garden outside",
+  "esteh: tall clear glass of iced sweet tea with ice cubes and a long steel spoon, standing on the right side of the red table"
  ],
  "shots": [
   {

@@ -40,27 +40,21 @@ Tolak dan buat ulang gambar bila satu saja tidak cocok dengan lembar karakter:
 - ransel biru navy bila badan atas terlihat
 - di shot tangan saja: lengan jaket hijau zaitun dan kulit sawo matang
 
-## Langkah 2: buat dua gambar latar kosong (sekali saja)
+## Langkah 2: latar dapur (wajib, sekali saja)
 
-Lampirkan `refs/character.png` sebagai acuan gaya saja (orangnya tidak digambar).
+Satu latar untuk semua video: dapur rumah kayu dengan meja merah, jendela berdaun kayu, kompor gas, rak toples,
+keranjang gantung, dan **es teh di meja**. Cara paling akurat: ambil gambar adegan terbaik yang sudah ada (karakter
+makan di dapur itu), lalu minta Gemini mengosongkannya. Lampirkan gambar itu dan:
 
-Meja dan jendela:
 ```
-Create a vertical 9:16 portrait image in the same hand-painted anime watercolor style as the attached image, with no people.
-Scene: an old wooden table painted faded chili red with peeling paint, beside a rustic wooden window with an open shutter and a sunny green garden outside. A thick round end-grain wooden cutting board with a few cracks on the table, nothing on it.
-Light: soft golden morning sunlight from the window.
-Avoid: people, hands, text, letters, logo, watermark, 3D render, photo.
+Edit the attached image. Remove the man, the plate of food and any food packet or package completely. Keep everything else exactly the same: the wooden kitchen walls and roof beams, the hanging woven baskets and dried herbs, the shelves with jars, the hanging pan and utensils, the cream tiled counter, the gas stove with the wok and kettle, the open window with the wooden shutter and garden, the red wooden table and chair, and the tall glass of iced tea with ice cubes and a spoon on the table. Fill the space where the man was with the chair and the kitchen behind him. Same hand-painted watercolor style, same light. No text, no logos, no packaging.
 ```
-Simpan sebagai `refs/table.png`.
 
-Dapur:
-```
-Create a vertical 9:16 portrait image in the same hand-painted anime watercolor style as the attached image, with no people.
-Scene: a rustic wooden village kitchen with hanging pans, shelves of jars and a beaten earth floor. A small round terracotta clay charcoal stove with a square opening at the front stands on the floor, glowing charcoal inside, a woven bamboo hand fan beside it.
-Light: soft golden morning sunlight from a wooden window, warm orange glow from the charcoal.
-Avoid: people, hands, text, letters, logo, watermark, 3D render, photo.
-```
-Simpan sebagai `refs/kitchen.png`.
+Belum punya adegan? Buat dari teks `kitchen`, `table` dan `esteh` di `world.json`, lampirkan lembar karakter
+sebagai acuan gaya saja, dan tulis "no people".
+
+Simpan sebagai `refs/kitchen.png` di dunia privat, set `"required": true`, lalu `--lock`. Es teh otomatis
+ditambahkan ke setiap prompt meja atau makan lewat aturan `always` di `world.json`.
 
 ## Langkah 3: setiap video baru
 

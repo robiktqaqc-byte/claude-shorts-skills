@@ -30,7 +30,7 @@ Setup: ffmpeg di PATH; `pip install pillow numpy "opencv-python-headless<5"` (ce
 ## Dunia yang terkunci (wajib)
 Karakter dan latar tidak cukup dijaga dengan teks. Dunia setiap kreator disimpan sebagai **template terkunci di
 repo privat miliknya** (`<WORLD_DIR>`): `world.json` (gaya, karakter, latar, `handle` nama akun, daftar gambar
-referensi dengan sha256) dan `refs/character.png`, `refs/table.png`, `refs/kitchen.png`.
+referensi dengan sha256) dan `refs/character.png` (karakter) serta `refs/kitchen.png` (satu dapur rumah dengan meja merah dan es teh).
 - `refs_prompts.py --world <WORLD_DIR>` **berhenti** bila gambar referensi wajib (`"required": true`) hilang atau
   bukan file yang dikunci (sha256 beda). Tanpa dunia yang lolos, tidak ada prompt.
 - Cek di awal setiap video: `python <R>/refs_prompts.py --world <WORLD_DIR> --check`.
@@ -39,6 +39,8 @@ referensi dengan sha256) dan `refs/character.png`, `refs/table.png`, `refs/kitch
 - Bila repo privat belum ada di sesi, minta pengguna menambahkannya (atau tambahkan dengan izinnya). Jangan membuat
   prompt dengan `templates/world.json` publik untuk akun yang punya dunia terkunci; file publik itu hanya contoh.
 - Nama akun diambil dari dunia: `asmr_finish.py ... --world <WORLD_DIR>`.
+- Benda wajib di setiap adegan meja atau makan (mis. es teh) ditulis sebagai aturan `always` di `world.json`;
+  `refs_prompts.py` menambahkannya ke prompt yang cocok. Saat cek gambar, benda itu harus ada.
 
 Membuat dunia baru (sekali per kreator): salin `templates/world.json` ke repo privat, isi `handle`, buat lembar
 karakter dan latar (`references/character-consistency.md`), set `"required": true` pada karakter, jalankan

@@ -2,7 +2,7 @@
   "note": "The fixed world of every video: one character, two sets, one look. Copy 'style' and 'continuity' into each new shot sheet unchanged. The character sheet in 'refs' is required for every shot that shows the man or his hands. Keep the reference images in your own assets folder, never in this repo.",
   "style": {
     "look": "hand-painted anime watercolor still, thin clean ink line art, warm saturated colors, glossy juicy highlights, visible steam and smoke, cozy rustic village kitchen, highly detailed",
-    "light": "soft golden morning sunlight from a wooden window with a green garden outside, warm orange firelight in the fire shots",
+    "light": "soft golden morning sunlight from the open kitchen window with a green garden outside, warm orange glow in the fire shots",
     "palette": "faded chili-red table, honey wood, cream, caramel brown, ember orange, olive green",
     "negative": "text, letters, logo, watermark, brand names, extra fingers, deformed hands, blurry, 3D render, photo"
   },
@@ -10,15 +10,16 @@
   "continuity": [
     "man: young Southeast Asian man with a short black buzz cut, black rectangular glasses, a thin mustache and light stubble, warm tan skin, olive green hooded technical jacket with zip chest pockets over a dark charcoal t-shirt, navy blue backpack, dark navy trousers, brown hiking shoes",
     "hands: hands with warm tan skin and short nails, olive green technical jacket sleeves with snap cuffs",
-    "table: old wooden table painted faded chili red with peeling paint, beside a rustic wooden window with an open shutter and a sunny green garden outside",
     "board: thick round end-grain wooden cutting board with a few cracks",
     "knife: chef's knife with a steel blade and a dark wooden handle",
-    "anglo: small round terracotta clay charcoal stove with a square opening at the front, glowing charcoal inside",
     "grill: black iron grill grate resting on the anglo",
     "wok: black iron wok with two loop handles",
     "bowl: white ceramic bowl on a white saucer",
-    "kitchen: rustic wooden village kitchen with hanging pans, shelves of jars and a beaten earth floor",
-    "fan: woven bamboo hand fan"
+    "fan: woven bamboo hand fan",
+    "table: old wooden table painted faded chili red with peeling paint, in the middle of the kitchen, a simple wooden chair",
+    "kitchen: rustic wooden house kitchen with timber roof beams, hanging woven baskets and a bundle of dried herbs, wooden shelves with glass jars and bowls, a black frying pan and steel ladles hanging on the wall, a cream tiled counter with a wooden cutting board and a steel pot, a two-burner gas stove with blue flames holding a black wok and a steel kettle, an open window with a wooden louvered shutter and a green garden outside",
+    "esteh: tall clear glass of iced sweet tea with ice cubes and a long steel spoon, standing on the right side of the red table",
+    "anglo: small round terracotta clay charcoal stove with a square opening at the front, placed on the floor of the same kitchen, only for charcoal grilling"
   ],
   "refs": [
     {
@@ -34,22 +35,32 @@
       "line": "The man must be exactly the man in the attached character sheet: same buzz cut, rectangular glasses, thin mustache, skin tone, olive green hooded jacket, charcoal t-shirt and navy backpack. Do not change his face or clothes."
     },
     {
-      "file": "refs/table.png",
-      "label": "table set",
-      "when": [
-        "table",
-        "window"
-      ],
-      "line": "Keep the table, window and garden exactly as in the attached table set image."
-    },
-    {
       "file": "refs/kitchen.png",
       "label": "kitchen set",
       "when": [
         "kitchen",
+        "table",
+        "window",
+        "stove",
+        "wok",
+        "anglo",
         "floor"
       ],
-      "line": "Keep the kitchen exactly as in the attached kitchen set image."
+      "line": "The background must be exactly the kitchen in the attached kitchen set image: same wooden walls, hanging baskets, shelves, tiles, gas stove, window and red table."
+    }
+  ],
+  "always": [
+    {
+      "when": [
+        "table",
+        "eats",
+        "bite",
+        "mouth",
+        "plate",
+        "bowl",
+        "man"
+      ],
+      "line": "A tall glass of iced sweet tea with ice cubes and a long spoon stands on the right side of the red table, exactly as in the kitchen set image."
     }
   ]
 }
