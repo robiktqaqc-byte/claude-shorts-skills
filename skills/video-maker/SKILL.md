@@ -30,6 +30,9 @@ Saved formulas (read the one that fits before mode B):
   open to reveal, first bite), every shot with cel motion. Its `targets` block sets the longer formula's checks.
 - `references/formula-anime-process-montage.md`: 10-15 s wordless anime-style process montage (materials, steps,
   one satisfying payoff), 13 shots. Built from two anime-style cooking Reels, with their comparison.
+- `references/formula-anime-cook-teaser.md` + `templates/cook-teaser-15s.shotsheet.json`: 15 s wordless ASMR
+  cooking short (result teaser first, raw-to-cooked process on one table, the character's bite last), 13 shots,
+  every image made from one sample image the user gives. Built from the maintainer's own steak short.
 
 Setup: ffmpeg on PATH; `pip install yt-dlp faster-whisper pillow`. Scripts are in
 `~/.claude/skills/video-maker/scripts/` (`<S>` below).
