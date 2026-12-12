@@ -10,6 +10,7 @@ keeping the resolution.
 
 Examples:
   python asmr_finish.py out/picanha.mp4 shotsheet.json --handle MyAccount --target-mb 11 --out out/final.mp4
+  python asmr_finish.py out/picanha.mp4 shotsheet.json --world <WORLD_DIR> --out out/final.mp4   # name from the private world
   python asmr_finish.py recut.mp4 recut.shots.json --target-mb 11 --out final.mp4      # recut, name already in it
   python asmr_finish.py out/v.mp4 shotsheet.json --sound-only --out out/asmr.wav       # only the sound
 """
@@ -48,6 +49,7 @@ def parse():
     ap.add_argument("--out", default="final.mp4", help="output MP4 (or .wav with --sound-only)")
     ap.add_argument("--frames", help="folder with shot clips <id>.mp4 whose own sound is kept (default: frames/ next to the sheet)")
     ap.add_argument("--handle", help="account name burned in at the top left; leave out if the video already shows it")
+    ap.add_argument("--world", help="world.json or its folder: takes the account name from its \"handle\" (keep it in a private world)")
     ap.add_argument("--handle-size", type=float, default=0.037, help="name height as part of the frame width (default 0.037)")
     ap.add_argument("--target-mb", type=float, default=11.0, help="target file size in MB, resolution kept (default 11)")
     ap.add_argument("--clip-gain", type=float, default=0.0, help="extra dB on clip sound (default: auto-level to the foley)")
@@ -289,6 +291,10 @@ def handle_png(text, width, size, path):
 
 def main():
     args = parse()
+    if args.world and not args.handle:
+        wp = Path(args.world)
+        wp = wp / "world.json" if wp.is_dir() else wp
+        args.handle = json.loads(wp.read_text(encoding="utf-8")).get("handle") or None
     sheet_path = Path(args.shotsheet)
     sheet = json.loads(sheet_path.read_text(encoding="utf-8"))
     shots = sheet["shots"]

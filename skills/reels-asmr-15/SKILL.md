@@ -27,14 +27,23 @@ Setup: ffmpeg di PATH; `pip install pillow numpy "opencv-python-headless<5"` (ce
   `references/character-consistency.md` sebelum dianimasikan. Gambar dengan karakter yang beda dibuat ulang, tidak
   dipakai. Nama karakter, seperti nama akun, tidak ditulis di repo ini.
 
-## Dunia yang sama
-`templates/world.json` = gaya, cahaya, palet, larangan, karakter, semua benda yang muncul lagi, dan tiga gambar
-referensi. Cara membuat referensi (sekali saja) dan menjaga wajah tetap sama:
-`references/character-consistency.md`. Ringkasnya:
-1. Teks karakter dan latar disalin apa adanya ke setiap shot sheet, tidak pernah ditulis ulang.
-2. `refs/character.png`, `refs/table.png`, `refs/kitchen.png` dibuat sekali, dilampirkan otomatis oleh
-   `refs_prompts.py` ke prompt yang menyebutnya.
-3. `01a` adalah style anchor setiap video.
+## Dunia yang terkunci (wajib)
+Karakter dan latar tidak cukup dijaga dengan teks. Dunia setiap kreator disimpan sebagai **template terkunci di
+repo privat miliknya** (`<WORLD_DIR>`): `world.json` (gaya, karakter, latar, `handle` nama akun, daftar gambar
+referensi dengan sha256) dan `refs/character.png`, `refs/table.png`, `refs/kitchen.png`.
+- `refs_prompts.py --world <WORLD_DIR>` **berhenti** bila gambar referensi wajib (`"required": true`) hilang atau
+  bukan file yang dikunci (sha256 beda). Tanpa dunia yang lolos, tidak ada prompt.
+- Cek di awal setiap video: `python <R>/refs_prompts.py --world <WORLD_DIR> --check`.
+- Gambar referensi baru (mis. latar pertama kali dibuat): cek dengan pengguna, salin ke `<WORLD_DIR>/refs/`, lalu
+  `--lock` dan commit di repo privat itu. Jangan mengunci ulang tanpa permintaan pengguna.
+- Bila repo privat belum ada di sesi, minta pengguna menambahkannya (atau tambahkan dengan izinnya). Jangan membuat
+  prompt dengan `templates/world.json` publik untuk akun yang punya dunia terkunci; file publik itu hanya contoh.
+- Nama akun diambil dari dunia: `asmr_finish.py ... --world <WORLD_DIR>`.
+
+Membuat dunia baru (sekali per kreator): salin `templates/world.json` ke repo privat, isi `handle`, buat lembar
+karakter dan latar (`references/character-consistency.md`), set `"required": true` pada karakter, jalankan
+`--lock`. Ringkasnya, konsistensi datang dari tiga lapis: teks karakter yang tidak pernah ditulis ulang, gambar
+referensi terkunci yang dilampirkan otomatis, dan `01a` sebagai style anchor setiap video.
 
 ## Mode A: video baru dari menu
 1. **Menu, hook, payoff.** Hook = momen yang membuat orang berhenti (irisan memperlihatkan bagian dalam, mi
@@ -56,7 +65,7 @@ referensi. Cara membuat referensi (sekali saja) dan menjaga wajah tetap sama:
 3. **Prompt.**
    ```
    python <S>/build_prompts.py <project>/shotsheet.json --frames <project>/frames
-   python <R>/refs_prompts.py <project>/PROMPTS.md --world <R>/../templates/world.json
+   python <R>/refs_prompts.py <project>/PROMPTS.md --world <WORLD_DIR>
    ```
    Perbaiki setiap WARN atau jelaskan (hook 2 dtk dari klip Veo boleh). Kirim `PROMPTS.md` ke pengguna.
 4. **Hook Veo (opsional, disarankan).** `references/hook-veo.md`: satu prompt, simpan sebagai `frames/01.mp4`,
@@ -71,7 +80,7 @@ referensi. Cara membuat referensi (sekali saja) dan menjaga wajah tetap sama:
 7. **Rakit.** `python <S>/assemble.py <project>/shotsheet.json --frames <project>/frames --out <project>/out/v.mp4`
 8. **ASMR, nama akun, ukuran.**
    ```
-   python <R>/asmr_finish.py <project>/out/v.mp4 <project>/shotsheet.json --handle <NAMA_AKUN> --target-mb 11 --out <project>/out/final.mp4
+   python <R>/asmr_finish.py <project>/out/v.mp4 <project>/shotsheet.json --world <WORLD_DIR> --target-mb 11 --out <project>/out/final.mp4
    ```
    Tanpa musik, whoosh atau denting. Foley dipilih dari kata di setiap shot (sizzle, fire, knife, pour, water,
    boil, salt, spoon, chopsticks, slurp, steam), dengan suara ruangan dan kretek arang di bawahnya, plus suara asli
@@ -105,12 +114,12 @@ referensi. Cara membuat referensi (sekali saja) dan menjaga wajah tetap sama:
 - 11 MB cukup untuk 1080×1920 15 dtk. Facebook tetap mengompres ulang, jadi 35 MB tidak lebih bagus di Reels.
 
 ## File
-- `templates/world.json`: dunia tetap (gaya, karakter, latar, referensi).
+- `templates/world.json`: contoh dunia (gaya, karakter, latar, referensi); dunia asli kreator ada di repo privatnya.
 - `templates/picanha.shotsheet.json`: contoh shot sheet 14 shot yang sudah jadi video.
 - `templates/recut.example.json`: contoh daftar potongan 30 jadi 15 detik.
 - `references/character-consistency.md`: prompt lembar karakter dan latar, tips Gemini.
 - `references/hook-veo.md`: prompt Veo hook 3 detik, Gemini vs Flow, membersihkan klip.
 - `references/caption.md`: teks layar, caption global, hashtag, jam posting.
-- `scripts/refs_prompts.py`: lampirkan gambar referensi ke `PROMPTS.md`.
+- `scripts/refs_prompts.py`: cek dan kunci dunia (`--check`, `--lock`), lampirkan gambar referensi ke `PROMPTS.md`.
 - `scripts/recut.py`: video lama jadi 15 detik dari daftar potongan.
 - `scripts/asmr_finish.py`: foley ASMR, nama akun, -14 LUFS, kompres ke target MB.
