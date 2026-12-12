@@ -68,8 +68,12 @@ referensi terkunci yang dilampirkan otomatis, dan `01a` sebagai style anchor set
    ```
    python <S>/build_prompts.py <project>/shotsheet.json --frames <project>/frames
    python <R>/refs_prompts.py <project>/PROMPTS.md --world <WORLD_DIR>
+   python <R>/gemini_pack.py <project>/PROMPTS.md --world <WORLD_DIR> --frames <project>/frames --out <project>/gemini_pack.zip
    ```
-   Perbaiki setiap WARN atau jelaskan (hook 2 dtk dari klip Veo boleh). Kirim `PROMPTS.md` ke pengguna.
+   Perbaiki setiap WARN atau jelaskan (hook 2 dtk dari klip Veo boleh). **Kirim zip-nya, bukan hanya teks:** satu
+   folder per gambar berisi `prompt.txt`, gambar referensi yang wajib diunggah (karakter, dapur) dan `BACA.txt`.
+   Instruksi teks saja membuat Gemini salah terus. Setelah 01a jadi, buat ulang paketnya dengan `--frames` supaya
+   01a ikut di setiap folder.
 4. **Hook Veo (opsional, disarankan).** `references/hook-veo.md`: satu prompt, simpan sebagai `frames/01.mp4`,
    atur `clip_start`/`clip_speed`, hapus `cel` dari shot 01, hapus tanda bintang Gemini dengan `delogo`.
 5. **Cek gambar** dari pengguna (zip, Drive atau satu per satu) dalam satu lembar kontak, berdampingan dengan lembar
@@ -122,6 +126,7 @@ referensi terkunci yang dilampirkan otomatis, dan `01a` sebagai style anchor set
 - `references/character-consistency.md`: prompt lembar karakter dan latar, tips Gemini.
 - `references/hook-veo.md`: prompt Veo hook 3 detik, Gemini vs Flow, membersihkan klip.
 - `references/caption.md`: teks layar, caption global, hashtag, jam posting.
+- `scripts/gemini_pack.py`: zip untuk Gemini, satu folder per gambar dengan prompt dan gambar lampirannya.
 - `scripts/refs_prompts.py`: cek dan kunci dunia (`--check`, `--lock`), lampirkan gambar referensi ke `PROMPTS.md`.
 - `scripts/recut.py`: video lama jadi 15 detik dari daftar potongan.
 - `scripts/asmr_finish.py`: foley ASMR, nama akun, -14 LUFS, kompres ke target MB.
