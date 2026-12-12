@@ -32,7 +32,8 @@
         "sleeves",
         "hands"
       ],
-      "line": "The man must be exactly the man in the attached character sheet: same buzz cut, rectangular glasses, thin mustache, skin tone, olive green hooded jacket, charcoal t-shirt and navy backpack. Do not change his face or clothes."
+      "line": "The man must be exactly the man in the attached character sheet: same buzz cut, rectangular glasses, thin mustache, skin tone, olive green hooded jacket, charcoal t-shirt and navy backpack. Do not change his face or clothes.",
+      "hands_line": "Only his hands and forearms are visible: same warm tan skin and olive green jacket sleeves as in the attached character sheet. Do not draw his face or body."
     },
     {
       "file": "refs/kitchen.png",

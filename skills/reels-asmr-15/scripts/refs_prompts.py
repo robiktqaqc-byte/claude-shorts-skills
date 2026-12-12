@@ -117,9 +117,15 @@ def main():
             extra = ", ".join(f"`{r['file']}` ({r.get('label', 'reference')})" for r in hits)
             header = re.sub(r"(attach .*)$", lambda m: m.group(1) + ", " + extra, line) if "attach" in line \
                 else line + " · attach " + extra
+            shows_man = any(b.startswith("Scene:") and re.search(r"\bthe (same )?man\b", b.lower()) for b in block)
+            hands_only = not shows_man and any(b.startswith("Hands:") and "no face" in b for b in block)
+            if shows_man:  # build_prompts.py writes "no face" on every Hands line; the character shot needs his face
+                block = [b.replace("; no face, no body visible", "; his face and upper body are visible")
+                         if b.startswith("Hands:") else b for b in block]
             for r in hits:
-                if r.get("line"):
-                    block.insert(len(block) - 1 if block else 0, r["line"])
+                text = r.get("hands_line") if hands_only and r.get("hands_line") else r.get("line")
+                if text:
+                    block.insert(len(block) - 1 if block else 0, text)
         if hits or rules:
             changed += 1
         out.append(header)
