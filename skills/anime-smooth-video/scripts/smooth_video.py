@@ -214,7 +214,7 @@ def main():
         plan = [{"file": files[i].name, "dur": float(r["dur"]), "shot": int(r["shot"]), "move": r.get("move", "push_in"),
                  "focus": r.get("focus", focus[i]), "transition": r.get("transition", "cut"),
                  "jump": round(scores[i], 4) if scores[i] is not None else None, "note": r.get("note", ""),
-                 "sfx": r.get("sfx", "")}
+                 "sfx": r.get("sfx", ""), **({"x": float(r["x"])} if "x" in r else {})}
                 for i, r in enumerate(rows)]
     elif manifest:
         mfps = float(plan_in.get("fps", fps))
