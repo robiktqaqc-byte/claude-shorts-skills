@@ -1,15 +1,15 @@
 {
-  "note": "The fixed world of every video: one character, two sets, one look. Copy 'style' and 'continuity' into each new shot sheet unchanged. Generate the reference images in 'refs' once (references/character-consistency.md), keep them in your own assets folder, never in this repo.",
+  "note": "The fixed world of every video: one character, two sets, one look. Copy 'style' and 'continuity' into each new shot sheet unchanged. The character sheet in 'refs' is required for every shot that shows the man or his hands. Keep the reference images in your own assets folder, never in this repo.",
   "style": {
     "look": "hand-painted anime watercolor still, thin clean ink line art, warm saturated colors, glossy juicy highlights, visible steam and smoke, cozy rustic village kitchen, highly detailed",
     "light": "soft golden morning sunlight from a wooden window with a green garden outside, warm orange firelight in the fire shots",
     "palette": "faded chili-red table, honey wood, cream, caramel brown, ember orange, olive green",
     "negative": "text, letters, logo, watermark, brand names, extra fingers, deformed hands, blurry, 3D render, photo"
   },
-  "character": "man: young man with short black hair and black rectangular glasses, a kind smile, olive green hoodie over a black t-shirt",
+  "character": "man: young Southeast Asian man with a short black buzz cut, black rectangular glasses, a thin mustache and light stubble, warm tan skin, olive green hooded technical jacket with zip chest pockets over a dark charcoal t-shirt, navy blue backpack, dark navy trousers, brown hiking shoes",
   "continuity": [
-    "man: young man with short black hair and black rectangular glasses, a kind smile, olive green hoodie over a black t-shirt",
-    "hands: hands with short nails, olive green hoodie sleeves",
+    "man: young Southeast Asian man with a short black buzz cut, black rectangular glasses, a thin mustache and light stubble, warm tan skin, olive green hooded technical jacket with zip chest pockets over a dark charcoal t-shirt, navy blue backpack, dark navy trousers, brown hiking shoes",
+    "hands: hands with warm tan skin and short nails, olive green technical jacket sleeves with snap cuffs",
     "table: old wooden table painted faded chili red with peeling paint, beside a rustic wooden window with an open shutter and a sunny green garden outside",
     "board: thick round end-grain wooden cutting board with a few cracks",
     "knife: chef's knife with a steel blade and a dark wooden handle",
@@ -21,11 +21,35 @@
     "fan: woven bamboo hand fan"
   ],
   "refs": [
-    {"file": "refs/character.png", "label": "character sheet", "when": ["man", "his", "he"],
-     "line": "The man must look exactly like the attached character sheet: same face, hair, glasses, hoodie and t-shirt."},
-    {"file": "refs/table.png", "label": "table set", "when": ["table", "window"],
-     "line": "Keep the table, window and garden exactly as in the attached table set image."},
-    {"file": "refs/kitchen.png", "label": "kitchen set", "when": ["kitchen", "floor"],
-     "line": "Keep the kitchen exactly as in the attached kitchen set image."}
+    {
+      "file": "refs/character.png",
+      "label": "character sheet",
+      "when": [
+        "man",
+        "his",
+        "he",
+        "sleeves",
+        "hands"
+      ],
+      "line": "The man must be exactly the man in the attached character sheet: same buzz cut, rectangular glasses, thin mustache, skin tone, olive green hooded jacket, charcoal t-shirt and navy backpack. Do not change his face or clothes."
+    },
+    {
+      "file": "refs/table.png",
+      "label": "table set",
+      "when": [
+        "table",
+        "window"
+      ],
+      "line": "Keep the table, window and garden exactly as in the attached table set image."
+    },
+    {
+      "file": "refs/kitchen.png",
+      "label": "kitchen set",
+      "when": [
+        "kitchen",
+        "floor"
+      ],
+      "line": "Keep the kitchen exactly as in the attached kitchen set image."
+    }
   ]
 }

@@ -12,23 +12,37 @@ Gemini tidak ingat video sebelumnya. Konsistensi datang dari tiga lapis, dan ket
 
 Gambar referensi adalah milik Anda: simpan di folder aset sendiri, jangan di repo ini.
 
-## Langkah 1: buat lembar karakter (sekali saja)
+## Langkah 1: lembar karakter (wajib, sekali saja)
 
-Chat Gemini baru. Bila sudah punya gambar karakter dari video lama, lampirkan sebagai acuan wajah. Prompt:
+**Sudah punya lembar karakter?** Pakai itu. Bersihkan dulu: potong judul, nama, label pose dan tulisan tangan
+(Gemini suka menyalin teks dari gambar lampiran ke gambar baru). Simpan sebagai `refs/character.png`.
+
+**Belum punya?** Chat Gemini baru; lampirkan gambar karakter terbaik dari video lama sebagai acuan wajah. Prompt:
 
 ```
 Create a character reference sheet on a plain warm cream background, hand-painted anime watercolor style, thin clean ink line art, warm saturated colors, soft golden light.
-Character: young man with short black hair and black rectangular glasses, a kind smile, olive green hoodie over a black t-shirt.
-Show the same man six times in one image, all identical in face, hair, glasses and clothes: front view, three-quarter view, side view, sitting at a table eating noodles with chopsticks with his eyes closed happily, mid-bite winking one eye, and a close-up of his two hands with olive green hoodie sleeves holding a knife.
-Even spacing, full figure where possible, no background scenery.
-Avoid: text, letters, labels, logo, watermark, extra fingers, deformed hands, 3D render, photo.
+Character: young Southeast Asian man with a short black buzz cut, black rectangular glasses, a thin mustache and light stubble, warm tan skin, olive green hooded technical jacket with zip chest pockets over a dark charcoal t-shirt, navy blue backpack, dark navy trousers, brown hiking shoes.
+Show the same man several times in one image, identical in face, hair, glasses and clothes: front view full body, three-quarter view, side view, sitting at a table eating noodles with his eyes closed happily, mid-bite winking one eye, and a close-up of his two hands with olive green jacket sleeves holding a knife.
+Even spacing, no background scenery.
+Avoid: text, letters, labels, names, logo, watermark, extra fingers, deformed hands, 3D render, photo.
 ```
 
-Ulangi sampai wajahnya benar-benar yang Anda mau. Simpan sebagai `refs/character.png`.
+Ulangi sampai wajahnya benar-benar karakter Anda. Deskripsi `character` di `world.json` harus cocok dengan lembar
+ini kata per kata; bila desain karakter berubah, ubah keduanya bersamaan.
+
+### Daftar cek karakter (setiap gambar yang memuat karakter atau tangannya)
+Tolak dan buat ulang gambar bila satu saja tidak cocok dengan lembar karakter:
+- rambut hitam cepak (buzz cut), bukan rambut tebal atau berponi
+- kacamata hitam persegi
+- kumis tipis dan janggut tipis
+- kulit sawo matang
+- jaket bertudung hijau zaitun dengan saku ritsleting (bukan hoodie polos), kaos abu arang di dalam
+- ransel biru navy bila badan atas terlihat
+- di shot tangan saja: lengan jaket hijau zaitun dan kulit sawo matang
 
 ## Langkah 2: buat dua gambar latar kosong (sekali saja)
 
-Lampirkan `refs/character.png` sebagai acuan gaya (bukan untuk menggambar orangnya).
+Lampirkan `refs/character.png` sebagai acuan gaya saja (orangnya tidak digambar).
 
 Meja dan jendela:
 ```

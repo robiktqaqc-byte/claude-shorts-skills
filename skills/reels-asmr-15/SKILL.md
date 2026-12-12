@@ -22,6 +22,10 @@ Setup: ffmpeg di PATH; `pip install pillow numpy "opencv-python-headless<5"` (ce
 - Gambar, video dan gambar referensi pengguna tetap di folder proyek atau aset pengguna, tidak di repo ini.
 - Gaya disebut dengan deskripsi (`hand-painted anime watercolor`), bukan nama studio atau judul.
 - Tanyakan dulu: gambar dibuat pengguna di Gemini (prompt saja) atau sudah ada. Jangan membuat gambar sendiri.
+- **Karakter wajib sama di setiap konten.** Setiap prompt yang memuat karakter atau tangannya melampirkan lembar
+  karakter (`refs_prompts.py` melakukannya), dan setiap gambar yang masuk dicek dengan daftar cek di
+  `references/character-consistency.md` sebelum dianimasikan. Gambar dengan karakter yang beda dibuat ulang, tidak
+  dipakai. Nama karakter, seperti nama akun, tidak ditulis di repo ini.
 
 ## Dunia yang sama
 `templates/world.json` = gaya, cahaya, palet, larangan, karakter, semua benda yang muncul lagi, dan tiga gambar
@@ -57,7 +61,8 @@ referensi. Cara membuat referensi (sekali saja) dan menjaga wajah tetap sama:
    Perbaiki setiap WARN atau jelaskan (hook 2 dtk dari klip Veo boleh). Kirim `PROMPTS.md` ke pengguna.
 4. **Hook Veo (opsional, disarankan).** `references/hook-veo.md`: satu prompt, simpan sebagai `frames/01.mp4`,
    atur `clip_start`/`clip_speed`, hapus `cel` dari shot 01, hapus tanda bintang Gemini dengan `delogo`.
-5. **Cek gambar** dari pengguna (zip, Drive atau satu per satu) dalam satu lembar kontak: gaya sama, karakter sama,
+5. **Cek gambar** dari pengguna (zip, Drive atau satu per satu) dalam satu lembar kontak, berdampingan dengan lembar
+   karakter: gaya sama, karakter lolos daftar cek (rambut cepak, kacamata persegi, kumis tipis, jaket hijau zaitun),
    gambar "b" berbingkai sama dengan "a". Gambar "b" yang salah: pakai "a" saja dan tambah efek. Pasangan dengan
    gerakan besar (garpu terangkat): `"tween": "hold"`, dipotong seperti anime.
 6. **Gerak.** `python <C>/cel_render.py <project>/shotsheet.json --regions`, pindahkan region api, sizzle dan uap

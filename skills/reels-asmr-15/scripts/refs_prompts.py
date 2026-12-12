@@ -41,7 +41,9 @@ def main():
         while k < len(lines) and not lines[k].startswith("```"):
             k += 1
         block = lines[j + 1:k]
-        scene = " ".join(b for b in block if b.startswith(("Scene:", "Hands:", "Keep these"))).lower()
+        keep = [b for b in block if b.startswith(("Scene:", "Hands:", "Keep these"))
+                and not b.lower().startswith("hands: none")]
+        scene = " ".join(b.split(":", 1)[1] for b in keep).lower()
         hits = [r for r in refs if any(re.search(r"\b" + re.escape(w.strip().lower()) + r"\b", scene)
                                        for w in r.get("when", []))]
         header = line

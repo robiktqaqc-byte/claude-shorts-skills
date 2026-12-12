@@ -30,7 +30,7 @@
   "table: old wooden table painted faded chili red with peeling paint, beside a rustic wooden window with an open shutter and a sunny green garden outside",
   "board: thick round end-grain wooden cutting board with a few cracks",
   "picanha: one thick piece of beef rump cap with a white fat cap as thick as a finger on top",
-  "hands: hands with short nails, olive green hoodie sleeves",
+  "hands: hands with warm tan skin and short nails, olive green technical jacket sleeves with snap cuffs",
   "knife: chef's knife with a steel blade and a dark wooden handle",
   "anglo: small round terracotta clay charcoal stove with a square opening at the front, glowing charcoal inside",
   "grill: black iron grill grate resting on the anglo",
@@ -38,7 +38,7 @@
   "chimichurri: small white ceramic bowl of chimichurri, chopped parsley, red chili and garlic in golden olive oil, a metal spoon",
   "farofa: small wooden bowl of golden toasted cassava crumbs with bits of bacon",
   "sausages: two glossy grilled red sausages",
-  "man: young man with short black hair and black rectangular glasses, olive green hoodie over a black t-shirt",
+  "man: young Southeast Asian man with a short black buzz cut, black rectangular glasses, a thin mustache and light stubble, warm tan skin, olive green hooded technical jacket with zip chest pockets over a dark charcoal t-shirt, navy blue backpack, dark navy trousers, brown hiking shoes",
   "kitchen: rustic wooden village kitchen with hanging pans, shelves of jars and a beaten earth floor"
  ],
  "shots": [
@@ -637,7 +637,7 @@
    "hands": "one hand holding a fork",
    "keyframes": [
     "The man at the red table bringing a forkful of pink picanha with chimichurri to his mouth, eyes closed with happiness, the board of slices in front of him",
-    "The man mid-bite, cheeks full, one eye winking, steam rising from the board"
+    "The man mid-bite, cheeks full, one eye winking behind his glasses, steam rising from the board"
    ],
    "focus": [
     0.5,
