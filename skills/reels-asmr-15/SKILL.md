@@ -64,37 +64,43 @@ referensi terkunci yang dilampirkan otomatis, dan `01a` sebagai style anchor set
    | 13 | 12-13,5 | PAYOFF saus disiram, diangkat garpu atau sumpit |
    | 14 | 13,5-15 | PAYOFF karakter menggigit, mata terpejam lalu berkedip, video berhenti di sini |
    Setiap shot punya blok `cel` (lihat anime-cel-motion). Salin `style` dan `continuity` dari `world.json`.
+   Gambar kedua ("b") hanya bila perubahannya terlihat (matang, dibalik, irisan terbuka, gigitan): pasangan yang
+   nyaris sama tidak menambah gerak, gerak datang dari efek. Template: 18 gambar. Region efek di template sudah pas
+   untuk komposisi dapur terkunci; pertahankan bila komposisinya mirip. Isi `caption` (lihat `references/caption.md`).
 3. **Prompt.**
    ```
    python <S>/build_prompts.py <project>/shotsheet.json --frames <project>/frames
    python <R>/refs_prompts.py <project>/PROMPTS.md --world <WORLD_DIR>
-   python <R>/gemini_pack.py <project>/PROMPTS.md --world <WORLD_DIR> --frames <project>/frames --out <project>/gemini_pack.zip
+   python <R>/gemini_pack.py <project>/PROMPTS.md --world <WORLD_DIR> --out <project>/gemini_pack.zip
    ```
-   Perbaiki setiap WARN atau jelaskan (hook 2 dtk dari klip Veo boleh). **Kirim zip-nya, bukan hanya teks:** satu
-   folder per gambar berisi `prompt.txt`, gambar referensi yang wajib diunggah (karakter, dapur) dan `BACA.txt`.
-   Instruksi teks saja membuat Gemini salah terus. Setelah 01a jadi, buat ulang paketnya dengan `--frames` supaya
-   01a ikut di setiap folder.
+   Perbaiki setiap WARN atau jelaskan (hook 2 dtk dari klip Veo boleh). **Kirim zip-nya, bukan hanya teks.** Isinya
+   `CHAT.txt` untuk **satu chat Gemini**: pesan pertama melampirkan karakter dan dapur sekali dan memuat aturan
+   gaya; setiap gambar berikutnya cukup satu pesan pendek di chat yang sama, tanpa unggah ulang. Chat diulang sekali
+   di tengah (lampiran plus 01a) supaya gaya tidak melenceng. Ini bagian paling lama bagi pengguna, jadi jangan
+   kembali ke satu chat per gambar kecuali diminta (`--mode folders`). Jangan menunggu cek 01a kecuali pengguna
+   minta; daftar cek ada di `CHAT.txt`.
 4. **Hook Veo (opsional, disarankan).** `references/hook-veo.md`: satu prompt, simpan sebagai `frames/01.mp4`,
-   atur `clip_start`/`clip_speed`, hapus `cel` dari shot 01, hapus tanda bintang Gemini dengan `delogo`.
+   atur `clip_start`/`clip_speed` (`reel_build.py` melewati `cel` shot yang punya klip), hapus tanda bintang Gemini dengan `delogo`.
 5. **Cek gambar** dari pengguna (zip, Drive atau satu per satu) dalam satu lembar kontak, berdampingan dengan lembar
    karakter: gaya sama, karakter lolos daftar cek (rambut cepak, kacamata persegi, kumis tipis, jaket hijau zaitun),
    gambar "b" berbingkai sama dengan "a". Gambar "b" yang salah: pakai "a" saja dan tambah efek. Pasangan dengan
    gerakan besar (garpu terangkat): `"tween": "hold"`, dipotong seperti anime.
-6. **Gerak.** `python <C>/cel_render.py <project>/shotsheet.json --regions`, pindahkan region api, sizzle dan uap
-   ke tempatnya (api di bawah panggangan, bukan di badan anglo; jangan menutupi tangan), lalu
-   `python <C>/cel_render.py <project>/shotsheet.json --strip` dan lihat strip-nya.
-7. **Rakit.** `python <S>/assemble.py <project>/shotsheet.json --frames <project>/frames --out <project>/out/v.mp4`
-8. **ASMR, nama akun, ukuran.**
+6. **Region, gerak, rakit, ASMR, QA: satu perintah** (sekitar 2,5 menit):
    ```
-   python <R>/asmr_finish.py <project>/out/v.mp4 <project>/shotsheet.json --world <WORLD_DIR> --target-mb 11 --out <project>/out/final.mp4
+   python <R>/reel_build.py <project> --world <WORLD_DIR> --regions   # hanya review_regions.jpg
+   python <R>/reel_build.py <project> --world <WORLD_DIR>             # semua langkah
    ```
-   Tanpa musik, whoosh atau denting. Foley dipilih dari kata di setiap shot (sizzle, fire, knife, pour, water,
-   boil, salt, spoon, chopsticks, slurp, steam), dengan suara ruangan dan kretek arang di bawahnya, plus suara asli
-   klip Veo. -14 LUFS. Jangan pakai `finish.py` video-maker untuk format ini.
-9. **QA.** `python <S>/reverse_short.py <project>/out/final.mp4 --no-whisper --out <project>/qa`: hook di frame
-   pertama, api sebelum detik 5, frame terakhir adalah gigitan. Cek volume:
-   `ffmpeg -i final.mp4 -af ebur128 -f null -` (sekitar -14 LUFS).
-10. **Caption dan hashtag** dari `references/caption.md`.
+   Lihat `out/review_regions.jpg` **satu kali** dan pindahkan hanya region yang meleset (api di bawah panggangan,
+   bukan di badan anglo; jangan menutupi tangan). Lalu jalankan semua langkah dan lihat `out/review_motion.jpg`
+   serta `qa/contact_sheet.jpg`: hook di frame pertama, api sebelum detik 5, frame terakhir adalah gigitan.
+   Script mencetak WARN untuk durasi, volume (-14 LUFS), ukuran dan api yang terlambat. Setelah perubahan kecil,
+   mulai dari langkah yang berubah (`--from assemble`, `--from finish`).
+   Isinya sama dengan menjalankan `cel_render.py`, `assemble.py`, `asmr_finish.py` dan `reverse_short.py` satu per
+   satu. Suara: tanpa musik, whoosh atau denting; foley dipilih dari kata di setiap shot (sizzle, fire, knife, pour,
+   water, boil, salt, spoon, chopsticks, slurp, steam), dengan suara ruangan dan kretek arang di bawahnya, plus suara
+   asli klip Veo. Jangan pakai `finish.py` video-maker untuk format ini.
+7. **Caption dan hashtag**: `reel_build.py` menulis `CAPTION.txt` dari `caption` di shot sheet
+   (`references/caption.md`).
 
 ## Mode B: potong ulang video lama jadi 15 detik
 1. Bedah dulu (`<S>/reverse_short.py <video> --no-whisper`): cari momen paling menggiurkan yang bergerak untuk
@@ -113,6 +119,9 @@ referensi terkunci yang dilampirkan otomatis, dan `01a` sebagai style anchor set
   hook di detik 0 dan akhir yang bergerak lebih baik.
 - Mangkuk di hook harus sama dengan mangkuk di akhir.
 - Gemini kadang membuat gambar "b" yang sudah matang padahal seharusnya masih mentah: periksa sebelum animasi.
+- Satu video dulu makan lebih dari 1 jam, sebagian besar di Gemini (20 chat, unggah ulang setiap gambar), dan
+  07b, 09b dan 13b hampir sama dengan "a"-nya. Satu chat, 18 gambar dan `reel_build.py` memangkas itu.
+- Speedlines di gambar dapur yang lebar muncul sebagai garis putih di atas frame: jangan dipakai di shot meja.
 - Veo di Gemini memberi klip 8-10 dtk dengan suara pelan dan tanda bintang di pojok. Bagian awal biasanya stabil;
   pilih 2 dtk dengan aksi paling jelas.
 - Foley dengan desis di atas 13 kHz hilang saat dikompres AAC (video terdengar lebih pelan dari ukurannya):
@@ -121,12 +130,13 @@ referensi terkunci yang dilampirkan otomatis, dan `01a` sebagai style anchor set
 
 ## File
 - `templates/world.json`: contoh dunia (gaya, karakter, latar, referensi); dunia asli kreator ada di repo privatnya.
-- `templates/picanha.shotsheet.json`: contoh shot sheet 14 shot yang sudah jadi video.
+- `templates/picanha.shotsheet.json`: shot sheet 14 shot, 18 gambar, yang sudah jadi video, dengan region dan caption.
 - `templates/recut.example.json`: contoh daftar potongan 30 jadi 15 detik.
 - `references/character-consistency.md`: prompt lembar karakter dan latar, tips Gemini.
 - `references/hook-veo.md`: prompt Veo hook 3 detik, Gemini vs Flow, membersihkan klip.
 - `references/caption.md`: teks layar, caption global, hashtag, jam posting.
-- `scripts/gemini_pack.py`: zip untuk Gemini, satu folder per gambar dengan prompt dan gambar lampirannya.
+- `scripts/gemini_pack.py`: zip untuk Gemini: `CHAT.txt` untuk satu chat (default) atau satu folder per gambar.
+- `scripts/reel_build.py`: dari gambar Gemini sampai video final, QA dan caption dalam satu perintah.
 - `scripts/refs_prompts.py`: cek dan kunci dunia (`--check`, `--lock`), lampirkan gambar referensi ke `PROMPTS.md`.
 - `scripts/recut.py`: video lama jadi 15 detik dari daftar potongan.
 - `scripts/asmr_finish.py`: foley ASMR, nama akun, -14 LUFS, kompres ke target MB.
