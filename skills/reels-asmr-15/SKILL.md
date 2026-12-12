@@ -73,10 +73,12 @@ referensi terkunci yang dilampirkan otomatis, dan `01a` sebagai style anchor set
    python <R>/refs_prompts.py <project>/PROMPTS.md --world <WORLD_DIR>
    python <R>/gemini_pack.py <project>/PROMPTS.md --world <WORLD_DIR> --out <project>/gemini_pack.zip
    ```
-   Perbaiki setiap WARN atau jelaskan (hook 2 dtk dari klip Veo boleh). **Kirim zip-nya, bukan hanya teks.** Isinya
-   `CHAT.txt` untuk **satu chat Gemini**: pesan pertama melampirkan karakter dan dapur sekali dan memuat aturan
-   gaya; setiap gambar berikutnya cukup satu pesan pendek di chat yang sama, tanpa unggah ulang. Chat diulang sekali
-   di tengah (lampiran plus 01a) supaya gaya tidak melenceng. Ini bagian paling lama bagi pengguna, jadi jangan
+   Perbaiki setiap WARN atau jelaskan (hook 2 dtk dari klip Veo boleh). **Kirim zip-nya, bukan hanya teks.** Zip itu
+   diunggah utuh ke Gemini: `GEMINI_INSTRUCTIONS.txt` berisi gambar referensi (`lampiran/`), aturan gaya dan
+   karakter, lalu semua gambar berurutan; pengguna cukup mengetik "next" (atau "redo ..."). `00_BACA.txt` memuat
+   kalimat yang diketik. Chat baru sekali di tengah (zip plus 01a) supaya gaya tidak melenceng. Bila Gemini tidak
+   bisa membuka gambar di zip: unggah instruksi dan gambar referensinya sebagai file biasa, atau pakai `CHAT.txt`
+   (pesan untuk ditempel satu per satu). Ini bagian paling lama bagi pengguna, jadi jangan
    kembali ke satu chat per gambar kecuali diminta (`--mode folders`). Jangan menunggu cek 01a kecuali pengguna
    minta; daftar cek ada di `CHAT.txt`.
 4. **Hook Veo (opsional, disarankan).** `references/hook-veo.md`: satu prompt, simpan sebagai `frames/01.mp4`,
@@ -135,7 +137,7 @@ referensi terkunci yang dilampirkan otomatis, dan `01a` sebagai style anchor set
 - `references/character-consistency.md`: prompt lembar karakter dan latar, tips Gemini.
 - `references/hook-veo.md`: prompt Veo hook 3 detik, Gemini vs Flow, membersihkan klip.
 - `references/caption.md`: teks layar, caption global, hashtag, jam posting.
-- `scripts/gemini_pack.py`: zip untuk Gemini: `CHAT.txt` untuk satu chat (default) atau satu folder per gambar.
+- `scripts/gemini_pack.py`: satu zip untuk Gemini (instruksi, gambar referensi, semua prompt) atau satu folder per gambar.
 - `scripts/reel_build.py`: dari gambar Gemini sampai video final, QA dan caption dalam satu perintah.
 - `scripts/refs_prompts.py`: cek dan kunci dunia (`--check`, `--lock`), lampirkan gambar referensi ke `PROMPTS.md`.
 - `scripts/recut.py`: video lama jadi 15 detik dari daftar potongan.

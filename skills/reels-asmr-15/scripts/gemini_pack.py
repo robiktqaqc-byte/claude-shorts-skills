@@ -5,12 +5,12 @@ Text alone is not enough for Gemini to keep a character and a kitchen the same, 
 actual reference images (character sheet, kitchen set). The locked world is checked first (same rules as
 refs_prompts.py): no pack without the locked references.
 
---mode chat (default, fastest): CHAT.txt holds the messages for ONE Gemini chat. The first message attaches
-the references once and states the rules (style, character, kitchen); every later image is one short
-message pasted into the same chat, with no new uploads. A second drawing ("b") follows its "a" directly,
-so "the previous image" is the one to change. The chat restarts once at --restart-at (default: the first
-"a" image past the middle), re-attaching the references and 01a, so the style does not drift. pesan/
-holds the same messages as one file each, for copying on a phone.
+--mode chat (default, fastest): the zip is uploaded to Gemini as it is. GEMINI_INSTRUCTIONS.txt tells
+Gemini to study the reference images in lampiran/, keep the rules (style, character, kitchen) and draw the
+images in order, one per reply; the user only types "next" (or "redo ..."). 00_BACA.txt says what to type.
+A second drawing ("b") comes right after its "a", so "the previous image" is the one to change. A new chat
+starts once at --restart-at (default: the first "a" image past the middle), with the zip and 01a, so the
+style does not drift. CHAT.txt is the manual fallback: the same images as messages to paste into one chat.
 
 --mode folders: one folder per image with prompt.txt, its attachments and BACA.txt (a new upload per image).
 
@@ -76,8 +76,68 @@ def rules_text(world, anchor):
     return "\n".join(rules)
 
 
+START = "Open this zip, read GEMINI_INSTRUCTIONS.txt and follow it exactly. Start with image {img}."
+
+
+def instructions(world, items, refs, anchor):
+    """The file Gemini reads from the zip: references, rules, how to take turns, then every image in order."""
+    st = world.get("style", {})
+    man = re.sub(r"^\w+:\s*", "", world.get("character", ""))
+    names = {"karakter": "the character sheet of the man (his face, hair, glasses, skin and clothes)",
+             "dapur": "the kitchen set, the only background of this video"}
+    lines = [f"You are my illustrator for one short vertical cooking video: {len(items)} images, drawn one by one.",
+             "", "REFERENCE IMAGES in this zip (open and study them before drawing anything):"]
+    for r in refs:
+        tag = re.sub(r"^\d+_", "", Path(r).stem)
+        lines.append(f"- {r}: {names.get(tag, tag)}")
+    if anchor:
+        lines.append(f"- {anchor}: image 01a, the style anchor; every image matches its art style")
+    lines += ["",
+              "RULES for EVERY image:",
+              "1. A vertical 9:16 portrait image. No text, letters, logo or watermark in the image.",
+              f"2. Style: {st.get('look', '')}. Light: {st.get('light', '')}. Palette: {st.get('palette', '')}.",
+              f"3. The man and his hands are always exactly the man in the character sheet ({man}). Never change "
+              "his face, hair, glasses, skin or clothes. In hand shots only his hands and forearms show, with the "
+              "same sleeves as in the sheet.",
+              "4. The kitchen is always exactly the kitchen set image: same walls, shelves, window, stove and red table.",
+              "5. Every image matches the art style of image 01a" + (" (" + anchor + ")." if anchor else
+                                                                     ", the first image you draw."),
+              f"6. Avoid: {st.get('negative', '')}.",
+              "",
+              "HOW WE WORK:",
+              "- Draw exactly ONE image per reply, in the order below, starting with the image I name.",
+              "- Under the image write only its name (for example: 01a). No other text.",
+              "- Then wait. When I write \"next\", draw the following image. When I write \"redo\", draw the same",
+              "  image again and fix what I say.",
+              "- A \"b\" image is its \"a\" image (the previous one) with only the described change: same framing,",
+              "  same objects in the same places.",
+              "", "IMAGES:"]
+    for img, _, prompt in items:
+        lines += ["", f"### {img}", chat_text(prompt)]
+    return "\n".join(lines) + "\n"
+
+
+def baca(items, refs, restart_at, zipname):
+    first = items[0][0]
+    out = [f"PAKET GEMINI: {len(items)} gambar. Satu file zip ini berisi instruksi dan gambar referensinya.", "",
+           f"1. Buka chat BARU di Gemini (mode gambar). Unggah file {zipname} ini, lalu ketik:",
+           f"   {START.format(img=first)}",
+           "2. Simpan setiap gambar dengan nama yang Gemini tulis di bawahnya (01a.png, 02a.png, ...).",
+           "3. Ketik  next  untuk gambar berikutnya. Kalau ada yang salah (wajah, jaket, dapur, minuman di meja),",
+           "   ketik misalnya:  redo, the man's jacket must be olive green as in the character sheet"]
+    if restart_at:
+        out += [f"4. Mulai gambar {restart_at}: buka chat BARU, unggah lagi zip ini plus 01a.png, lalu ketik:",
+                f"   {START.format(img=restart_at)} The attached 01a.png is image 01a, the style anchor.",
+                "   Chat baru menjaga gaya tetap sama sampai akhir."]
+    out += ["5. Kirim semua gambar ke Claude dalam satu zip.", "",
+            "Kalau Gemini bilang tidak bisa membuka gambar di dalam zip: unggah tiga file dari zip ini",
+            f"(GEMINI_INSTRUCTIONS.txt, {', '.join(refs)}) lalu ketik kalimat yang sama.",
+            "Cara lama (tempel pesan satu per satu) ada di CHAT.txt."]
+    return "\n".join(out) + "\n"
+
+
 def pack_chat(items, world, ref_files, frames, out, restart_at):
-    """CHAT.txt + pesan/ + lampiran/: one Gemini chat, references uploaded once (twice with the restart)."""
+    """GEMINI_INSTRUCTIONS.txt + 00_BACA.txt + CHAT.txt + lampiran/: the zip is all Gemini needs."""
     ids = [it[0] for it in items]
     if restart_at is None:
         half = len(items) // 2
@@ -97,7 +157,6 @@ def pack_chat(items, world, ref_files, frames, out, restart_at):
     with tempfile.TemporaryDirectory() as td:
         root = Path(td) / out.stem
         (root / "lampiran").mkdir(parents=True)
-        (root / "pesan").mkdir()
         refs = []
         for n, (tag, src) in enumerate(by_label.items(), start=1):
             dst = root / "lampiran" / f"{n}_{tag}.jpg"
@@ -128,10 +187,9 @@ def pack_chat(items, world, ref_files, frames, out, restart_at):
                 body = f"Next image ({img}), same rules, same man, same kitchen:\n" + body
                 head = f"--- PESAN {msg_no} · tanpa lampiran · simpan hasilnya: {img}.png ---"
             blocks.append(head + "\n" + body + "\n")
-            (root / "pesan" / f"{ids.index(img) + 1:02d}_chat{chat_no}_{img}.txt").write_text(body + "\n", encoding="utf-8")
 
         guide = [
-            f"SATU CHAT GEMINI: {len(items)} gambar, {chat_no} chat.",
+            f"CARA MANUAL (bila Gemini tidak bisa membaca zip): {len(items)} gambar, {chat_no} chat.",
             "1. Buka chat baru di Gemini. Tempel PESAN 1 bersama lampirannya (folder lampiran/), kirim.",
             "2. Simpan gambarnya dengan nama yang tertulis. Lanjut ke pesan berikutnya DI CHAT YANG SAMA:",
             "   salin, tempel, kirim. Tidak perlu mengunggah apa pun lagi.",
@@ -143,6 +201,8 @@ def pack_chat(items, world, ref_files, frames, out, restart_at):
             "5. Kirim semua gambar ke Claude dalam satu zip.",
         ]
         (root / "CHAT.txt").write_text("\n".join(guide) + "\n" + "\n".join(blocks), encoding="utf-8")
+        (root / "GEMINI_INSTRUCTIONS.txt").write_text(instructions(world, items, refs, anchor), encoding="utf-8")
+        (root / "00_BACA.txt").write_text(baca(items, refs, restart_at, out.name), encoding="utf-8")
         with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
             for f in sorted(root.rglob("*")):
                 if f.is_file():
