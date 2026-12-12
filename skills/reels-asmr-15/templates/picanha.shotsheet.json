@@ -1,0 +1,682 @@
+{
+ "title": "Picanha bakar arang di anglo, potong merah muda",
+ "size": "1080x1920",
+ "fps": 30,
+ "note": "15 s ASMR Reel, 14 shots. Shot 01 is a 3 s AI video hook (Veo in Gemini or Flow) saved as frames/01.mp4; clip_start/clip_speed pick its best 2 s. Every other shot is cel motion from 1-2 Gemini images. Regions are first guesses: move them after the drawings exist (cel_render.py --regions).",
+ "targets": {
+  "shots": [
+   12,
+   16
+  ],
+  "seconds": [
+   13,
+   16
+  ],
+  "avg": [
+   0.8,
+   1.3
+  ],
+  "max_shot": 1.5
+ },
+ "promise": "the thick fat cap scored and salted, turning golden and crackling over the charcoal (shots 03-07)",
+ "payoff": "chimichurri spooned over a juicy pink slice, the slice lifted, then the first bite (shots 13-14)",
+ "style": {
+  "look": "hand-painted anime watercolor still, thin clean ink line art, warm saturated colors, glossy juicy highlights, visible steam and smoke, cozy rustic village kitchen, highly detailed",
+  "light": "soft golden morning sunlight from a wooden window with a green garden outside, warm orange firelight in the fire shots",
+  "palette": "faded chili-red table, honey wood, rosy medium-rare pink, caramel brown crust, ember orange, olive green",
+  "negative": "text, letters, logo, watermark, brand names, extra fingers, deformed hands, blurry, 3D render, photo"
+ },
+ "continuity": [
+  "table: old wooden table painted faded chili red with peeling paint, beside a rustic wooden window with an open shutter and a sunny green garden outside",
+  "board: thick round end-grain wooden cutting board with a few cracks",
+  "picanha: one thick piece of beef rump cap with a white fat cap as thick as a finger on top",
+  "hands: hands with short nails, olive green hoodie sleeves",
+  "knife: chef's knife with a steel blade and a dark wooden handle",
+  "anglo: small round terracotta clay charcoal stove with a square opening at the front, glowing charcoal inside",
+  "grill: black iron grill grate resting on the anglo",
+  "tongs: long steel tongs",
+  "chimichurri: small white ceramic bowl of chimichurri, chopped parsley, red chili and garlic in golden olive oil, a metal spoon",
+  "farofa: small wooden bowl of golden toasted cassava crumbs with bits of bacon",
+  "sausages: two glossy grilled red sausages",
+  "man: young man with short black hair and black rectangular glasses, olive green hoodie over a black t-shirt",
+  "kitchen: rustic wooden village kitchen with hanging pans, shelves of jars and a beaten earth floor"
+ ],
+ "shots": [
+  {
+   "id": "01",
+   "beat": "HOOK (result first)",
+   "dur": 2.0,
+   "motion": "push_in",
+   "transition": "cut",
+   "angle": "45 degree",
+   "hands": "two hands slicing with the knife",
+   "keyframes": [
+    "Style anchor and hook: the knife slicing the grilled picanha on the board, rosy pink slices fanned out, a bowl of chimichurri and a bowl of farofa behind (also the start frame of the Veo hook clip)"
+   ],
+   "focus": [
+    0.5,
+    0.58
+   ],
+   "clip_start": 2.5,
+   "clip_speed": 1.6
+  },
+  {
+   "id": "02",
+   "beat": "SETUP",
+   "dur": 0.6,
+   "motion": "shake",
+   "transition": "whip",
+   "angle": "top-down",
+   "hands": "two hands dropping the meat onto the board",
+   "keyframes": [
+    "A raw picanha slapped down onto the board on the red table, deep red meat with a thick white fat cap facing up"
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "cel": {
+    "on": 2,
+    "fx": [
+     {
+      "type": "impact",
+      "t": [
+       0.0,
+       0.12
+      ]
+     },
+     {
+      "type": "splash",
+      "at": [
+       0.5,
+       0.55
+      ],
+      "t": [
+       0.0,
+       0.5
+      ],
+      "color": [
+       235,
+       225,
+       215
+      ],
+      "count": 8
+     }
+    ]
+   }
+  },
+  {
+   "id": "03",
+   "beat": "SETUP",
+   "dur": 0.7,
+   "motion": "push_in",
+   "transition": "cut",
+   "angle": "45 degree close-up",
+   "hands": "one hand scoring with the knife, the other holding the meat",
+   "keyframes": [
+    "The knife tip scoring the first lines into the white fat cap of the raw picanha on the board"
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "cel": {
+    "on": 2,
+    "fx": [
+     {
+      "type": "speedlines",
+      "at": [
+       0.5,
+       0.5
+      ],
+      "t": [
+       0.0,
+       0.3
+      ]
+     },
+     {
+      "type": "steam",
+      "region": [
+       0.55,
+       0.3,
+       0.8,
+       0.45
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "beat": "SETUP",
+   "dur": 0.7,
+   "motion": "tilt_down",
+   "transition": "cut",
+   "angle": "45 degree",
+   "hands": "one hand raining salt from high above",
+   "keyframes": [
+    "Coarse sea salt raining from a hand high above onto the scored fat cap of the raw picanha, crystals bouncing"
+   ],
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "cel": {
+    "on": 2,
+    "fx": [
+     {
+      "type": "sparkle",
+      "points": [
+       [
+        0.45,
+        0.55
+       ],
+       [
+        0.55,
+        0.6
+       ],
+       [
+        0.5,
+        0.5
+       ]
+      ],
+      "period": 0.4
+     },
+     {
+      "type": "splash",
+      "at": [
+       0.5,
+       0.58
+      ],
+      "t": [
+       0.0,
+       0.8
+      ],
+      "color": [
+       245,
+       245,
+       240
+      ],
+      "count": 14
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "beat": "ESCALATION (fire)",
+   "dur": 0.9,
+   "motion": "push_in",
+   "transition": "zoom",
+   "angle": "low angle",
+   "hands": "one hand fanning with a woven bamboo fan",
+   "keyframes": [
+    "The anglo on the kitchen floor, charcoal bursting into bright orange flames, the black grill on top, a woven bamboo fan beside it"
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "cel": {
+    "on": 2,
+    "fx": [
+     {
+      "type": "fire",
+      "region": [
+       0.38,
+       0.45,
+       0.7,
+       0.52
+      ]
+     },
+     {
+      "type": "fire",
+      "region": [
+       0.48,
+       0.68,
+       0.64,
+       0.8
+      ]
+     },
+     {
+      "type": "embers",
+      "region": [
+       0.35,
+       0.22,
+       0.72,
+       0.45
+      ]
+     },
+     {
+      "type": "heat_haze",
+      "region": [
+       0.3,
+       0.1,
+       0.75,
+       0.42
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "beat": "CORE (sizzle)",
+   "dur": 1.5,
+   "motion": "shake",
+   "transition": "cut",
+   "angle": "45 degree close-up",
+   "hands": "tongs laying the meat down",
+   "keyframes": [
+    "The picanha laid fat side down on the black grill over the anglo, fat dripping into the coals and a flare-up of flames licking the meat, smoke rising"
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "cel": {
+    "on": 2,
+    "fx": [
+     {
+      "type": "fire",
+      "region": [
+       0.42,
+       0.45,
+       0.8,
+       0.55
+      ]
+     },
+     {
+      "type": "sizzle",
+      "region": [
+       0.35,
+       0.42,
+       0.78,
+       0.56
+      ]
+     },
+     {
+      "type": "smoke",
+      "region": [
+       0.3,
+       0.12,
+       0.78,
+       0.42
+      ]
+     },
+     {
+      "type": "drip",
+      "points": [
+       [
+        0.48,
+        0.56
+       ],
+       [
+        0.62,
+        0.57
+       ]
+      ],
+      "period": 0.5
+     }
+    ]
+   }
+  },
+  {
+   "id": "07",
+   "beat": "CORE (cook change)",
+   "dur": 1.4,
+   "motion": "push_in",
+   "transition": "morph",
+   "angle": "top-down close-up",
+   "hands": "none",
+   "keyframes": [
+    "The scored fat cap on the black grill still pale white and raw-looking, sizzling",
+    "The same fat cap now golden brown, crisp and crackling, the diamond crosshatch charred at the edges, glistening with fat"
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "cel": {
+    "tween": "cook",
+    "spread": "edges",
+    "region": [
+     0.22,
+     0.4,
+     0.72,
+     0.64
+    ],
+    "on": 2,
+    "fx": [
+     {
+      "type": "sizzle",
+      "region": [
+       0.25,
+       0.42,
+       0.7,
+       0.62
+      ]
+     },
+     {
+      "type": "steam",
+      "region": [
+       0.3,
+       0.18,
+       0.7,
+       0.42
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "beat": "ESCALATION",
+   "dur": 0.8,
+   "motion": "pan_right",
+   "transition": "cut",
+   "angle": "45 degree",
+   "hands": "one hand flipping with the tongs",
+   "keyframes": [
+    "The tongs lifting the picanha off the grill mid-flip, the crisp golden fat cap facing the camera",
+    "The picanha landed on its other side on the grill, a deep brown seared crust, sparks rising"
+   ],
+   "focus": [
+    0.5,
+    0.48
+   ],
+   "cel": {
+    "tween": "flow",
+    "ease": 0.6,
+    "on": 2,
+    "fx": [
+     {
+      "type": "embers",
+      "region": [
+       0.5,
+       0.45,
+       0.95,
+       0.7
+      ]
+     },
+     {
+      "type": "smoke",
+      "region": [
+       0.55,
+       0.12,
+       0.9,
+       0.42
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "beat": "DETAIL",
+   "dur": 0.8,
+   "motion": "shake",
+   "transition": "cut",
+   "angle": "45 degree close-up",
+   "hands": "one hand rocking the knife, the other on the herbs",
+   "keyframes": [
+    "The knife chopping fresh parsley, red chili and garlic into small pieces on the board",
+    "The same herbs chopped finer, the knife lifted"
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "cel": {
+    "draw_fps": 8,
+    "loop": true,
+    "on": 2,
+    "fx": [
+     {
+      "type": "speedlines",
+      "at": [
+       0.5,
+       0.5
+      ],
+      "t": [
+       0.0,
+       0.8
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "beat": "DETAIL",
+   "dur": 0.8,
+   "motion": "tilt_down",
+   "transition": "cut",
+   "angle": "top-down",
+   "hands": "one hand pouring from a small jug",
+   "keyframes": [
+    "Golden olive oil poured in a glossy stream onto the chopped parsley, chili and garlic in the white chimichurri bowl"
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "cel": {
+    "on": 1,
+    "fx": [
+     {
+      "type": "shimmer",
+      "region": [
+       0.32,
+       0.62,
+       0.58,
+       0.8
+      ],
+      "period": 0.7
+     },
+     {
+      "type": "ripple",
+      "at": [
+       0.45,
+       0.68
+      ],
+      "t": [
+       0.1,
+       0.8
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "beat": "RESULT (rest)",
+   "dur": 0.9,
+   "motion": "push_in",
+   "transition": "cut",
+   "angle": "45 degree",
+   "hands": "none",
+   "keyframes": [
+    "The whole grilled picanha resting on the board on the red table by the window, crackling golden fat cap, juices pooling, steam rising"
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "cel": {
+    "on": 2,
+    "fx": [
+     {
+      "type": "steam",
+      "region": [
+       0.35,
+       0.22,
+       0.75,
+       0.45
+      ]
+     },
+     {
+      "type": "shimmer",
+      "region": [
+       0.3,
+       0.45,
+       0.75,
+       0.62
+      ],
+      "period": 0.9
+     }
+    ]
+   }
+  },
+  {
+   "id": "12",
+   "beat": "REVEAL",
+   "dur": 1.0,
+   "motion": "push_in",
+   "transition": "flash",
+   "angle": "close-up",
+   "hands": "one hand holding the knife, the other steadying the meat",
+   "keyframes": [
+    "The knife cutting into the grilled picanha, the first slice still closed",
+    "The first slice falls open showing a rosy pink medium-rare inside and a golden crust, juice running"
+   ],
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "cel": {
+    "tween": "flow",
+    "ease": 0.5,
+    "times": [
+     0.0,
+     0.55
+    ],
+    "on": 2,
+    "fx": [
+     {
+      "type": "drip",
+      "points": [
+       [
+        0.55,
+        0.6
+       ]
+      ],
+      "period": 0.5
+     },
+     {
+      "type": "sparkle",
+      "points": [
+       [
+        0.55,
+        0.52
+       ]
+      ],
+      "t": [
+       0.55,
+       1.0
+      ],
+      "period": 0.5
+     }
+    ]
+   }
+  },
+  {
+   "id": "13",
+   "beat": "PAYOFF (chimichurri)",
+   "dur": 1.4,
+   "motion": "push_in",
+   "transition": "cut",
+   "angle": "close-up",
+   "hands": "one hand spooning chimichurri, then a fork lifting the slice",
+   "keyframes": [
+    "A spoon of chimichurri drizzled over a rosy pink picanha slice on the board, oil and herbs running down",
+    "A fork lifting the dripping picanha slice with chimichurri toward the camera, steam curling"
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "cel": {
+    "tween": "hold",
+    "ease": 0.6,
+    "on": 2,
+    "fx": [
+     {
+      "type": "drip",
+      "points": [
+       [
+        0.5,
+        0.42
+       ]
+      ],
+      "period": 0.45
+     },
+     {
+      "type": "steam",
+      "region": [
+       0.35,
+       0.2,
+       0.7,
+       0.42
+      ]
+     }
+    ],
+    "times": [
+     0.0,
+     0.6
+    ]
+   }
+  },
+  {
+   "id": "14",
+   "beat": "PAYOFF (first bite)",
+   "dur": 1.3,
+   "motion": "push_in",
+   "transition": "cut",
+   "angle": "front, medium close-up",
+   "hands": "one hand holding a fork",
+   "keyframes": [
+    "The man at the red table bringing a forkful of pink picanha with chimichurri to his mouth, eyes closed with happiness, the board of slices in front of him",
+    "The man mid-bite, cheeks full, one eye winking, steam rising from the board"
+   ],
+   "focus": [
+    0.5,
+    0.42
+   ],
+   "cel": {
+    "tween": "flow",
+    "ease": 0.5,
+    "times": [
+     0.0,
+     0.5
+    ],
+    "on": 2,
+    "fx": [
+     {
+      "type": "steam",
+      "region": [
+       0.3,
+       0.65,
+       0.7,
+       0.85
+      ]
+     },
+     {
+      "type": "sparkle",
+      "points": [
+       [
+        0.62,
+        0.35
+       ]
+      ],
+      "t": [
+       0.5,
+       1.0
+      ],
+      "period": 0.5
+     }
+    ]
+   }
+  }
+ ]
+}
